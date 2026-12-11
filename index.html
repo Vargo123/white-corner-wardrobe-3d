@@ -1010,20 +1010,20 @@
     opaque.addBox(dx0 + fw + 3, 99, 1.0, dx0 + fw + 6.5, 105, 3.2, COLORS.SILVER, { edges: false, obj: false });
     opaque.addBox(dx0 + fw + 4, 101.2, 3.2, dx0 + fw + 15.5, 102.8, 4.8, COLORS.SILVER, { edges: false, obj: false });
 
-    // REAL ROOM OBSTACLE 2: Light Switch on Left wall (starts right at z = 170 cm, height ~108 cm)
-    const swZ = ROOM.LEFT_MAX;
-    // Dark wall-shadow backing ring so switch stands out clearly against white wall
-    opaque.addBox(0, 103.5, swZ, 0.7, 114.5, swZ + 11.0, COLORS.SWITCH_BASE, { edges: false, obj: false });
-    // Outer switch frame plate (10 × 10 cm)
-    opaque.addBox(0.7, 104.2, swZ + 0.5, 2.0, 113.8, swZ + 10.5, COLORS.SWITCH_PLATE, { obj: false });
+    // REAL ROOM OBSTACLE 2: Exact 9 × 9 cm Light Switch on Left wall (starts right at z = 170 cm)
+    const swZ = ROOM.LEFT_MAX, swY0 = 105.0, swSize = 9.0;
+    // Crisp dark shadow backing (exact 9.0 × 9.0 cm footprint)
+    opaque.addBox(0, swY0, swZ, 0.5, swY0 + swSize, swZ + swSize, COLORS.SWITCH_BASE, { edges: false, obj: false });
+    // Outer 9 × 9 cm switch frame plate
+    opaque.addBox(0.5, swY0 + 0.2, swZ + 0.2, 1.8, swY0 + swSize - 0.2, swZ + swSize - 0.2, COLORS.SWITCH_PLATE, { obj: false });
     // Inner dark recess bezel
-    opaque.addBox(2.0, 105.6, swZ + 1.9, 2.4, 112.4, swZ + 9.1, COLORS.SWITCH_BASE, { edges: false, obj: false });
-    // Left & right rocker paddles (European double light switch look)
-    opaque.addBox(2.4, 106.0, swZ + 2.3, 3.4, 112.0, swZ + 5.3, COLORS.SWITCH_ROCKER, { obj: false });
-    opaque.addBox(2.4, 106.0, swZ + 5.7, 3.4, 112.0, swZ + 8.7, COLORS.SWITCH_ROCKER, { obj: false });
-    // Subtle amber indicator line on switch
-    opaque.addBox(3.4, 108.6, swZ + 3.2, 3.7, 109.4, swZ + 4.4, COLORS.SWITCH_LED, { edges: false, obj: false });
-    opaque.addBox(3.4, 108.6, swZ + 6.6, 3.7, 109.4, swZ + 7.8, COLORS.SWITCH_LED, { edges: false, obj: false });
+    opaque.addBox(1.8, swY0 + 1.4, swZ + 1.4, 2.2, swY0 + swSize - 1.4, swZ + swSize - 1.4, COLORS.SWITCH_BASE, { edges: false, obj: false });
+    // Left & right rocker paddles inside the 9 × 9 cm switch
+    opaque.addBox(2.2, swY0 + 1.8, swZ + 1.8, 3.1, swY0 + swSize - 1.8, swZ + 4.3, COLORS.SWITCH_ROCKER, { obj: false });
+    opaque.addBox(2.2, swY0 + 1.8, swZ + 4.7, 3.1, swY0 + swSize - 1.8, swZ + 7.2, COLORS.SWITCH_ROCKER, { obj: false });
+    // Subtle amber indicator dots on switch paddles
+    opaque.addBox(3.1, swY0 + 4.2, swZ + 2.6, 3.4, swY0 + 4.8, swZ + 3.5, COLORS.SWITCH_LED, { edges: false, obj: false });
+    opaque.addBox(3.1, swY0 + 4.2, swZ + 5.5, 3.4, swY0 + 4.8, swZ + 6.4, COLORS.SWITCH_LED, { edges: false, obj: false });
 
     const T = DIM.T, D = DIM.D, H = DIM.H, P = DIM.PLINTH;
 
@@ -1398,7 +1398,7 @@
       // Real room obstacle limits
       const swGap = (ROOM.LEFT_MAX - DIM.LEFT_W).toFixed(1);
       drawDimLine(hudCtx, vp, w, h, [0, 134, 0], [0, 134, ROOM.LEFT_MAX], 'Max 170', '#b45309');
-      drawCallout(hudCtx, vp, w, h, [3.6, 109, ROOM.LEFT_MAX + 5.5], [14, 109, ROOM.LEFT_MAX + 36], `Light Switch (${swGap} cm gap)`, '#b45309');
+      drawCallout(hudCtx, vp, w, h, [3.3, 109.5, ROOM.LEFT_MAX + 4.5], [14, 109.5, ROOM.LEFT_MAX + 36], `Switch 9×9 (${swGap} cm gap)`, '#b45309');
       drawDimLine(hudCtx, vp, w, h, [0, ROOM.CEILING_H + 6, 0], [ROOM.RIGHT_MAX, ROOM.CEILING_H + 6, 0], 'Max 181', '#b45309');
       drawDimLine(hudCtx, vp, w, h, [ROOM.RIGHT_MAX, ROOM.DOOR_H + 6, 2], [ROOM.RIGHT_MAX + ROOM.DOOR_W, ROOM.DOOR_H + 6, 2], 'Door 96', '#0369a1');
       drawDimLine(hudCtx, vp, w, h, [ROOM.RIGHT_MAX + ROOM.DOOR_W + 8, 0, 2], [ROOM.RIGHT_MAX + ROOM.DOOR_W + 8, ROOM.DOOR_H, 2], '202', '#0369a1');
