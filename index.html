@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>White Corner Wardrobe — 3D Viewer (185.5 × 160.4 × 201.2 cm)</title>
+  <title>White Corner Wardrobe — 3D Room Planner (170 × 181 × 261 cm)</title>
   <style>
     :root {
       --bg: #f6f5f2;
@@ -187,10 +187,12 @@
 <body>
   <header>
     <div class="title-wrap">
-      <h1 class="title">White Corner Wardrobe 3D</h1>
-      <p class="subtitle">185.5 × 160.4 × 201.2 cm · 60.4 cm deep · White Wood</p>
+      <h1 class="title">White Corner Wardrobe — Your Room 3D</h1>
+      <p id="header-sub" class="subtitle">Room: 170 max (switch) × 181 max (door 96×202 + 59 = 261 ceiling) · Wardrobe: 160.4 × 160.4 × 201.2 cm</p>
     </div>
     <div class="toolbar">
+      <button id="btn-fit" class="btn active" title="Switch between standard IKEA PAX and custom max-fit">Fit: PAX 160×160</button>
+      <button id="btn-height" class="btn active" title="Cycle wardrobe height: 201 cm / 236 cm / 260 cm ceiling">Height: 201 cm</button>
       <button id="btn-draw" class="btn">✏️ Draw</button>
       <button id="btn-write-nav" class="btn">📝 Write Next Design</button>
       <button id="btn-dims" class="btn active">Dimensions</button>
@@ -239,10 +241,10 @@
       <div id="toast" class="toast"></div>
 
       <div class="cam-bar">
-        <button data-cam="default" class="btn cam-btn active">3/4 View</button>
-        <button data-cam="left" class="btn cam-btn">Left Bay</button>
+        <button data-cam="default" class="btn cam-btn active">Room 3/4</button>
+        <button data-cam="left" class="btn cam-btn">Left + Switch</button>
         <button data-cam="corner" class="btn cam-btn">Corner</button>
-        <button data-cam="right" class="btn cam-btn">Right Bay</button>
+        <button data-cam="right" class="btn cam-btn">Right + Door</button>
         <button data-cam="top" class="btn cam-btn">Top Plan</button>
       </div>
     </main>
@@ -325,20 +327,40 @@
 
 <script>
 (() => {
+  const ROOM = {
+    LEFT_MAX: 170.0,     // Light switch starts at 170 cm on left wall
+    RIGHT_MAX: 181.0,    // Room door starts at 181 cm on right wall
+    DOOR_W: 96.0,        // Room door width = 96 cm (181..277 cm)
+    DOOR_H: 202.0,       // Room door height = 202 cm
+    ABOVE_DOOR: 59.0,    // Space above door to ceiling = 59 cm
+    CEILING_H: 261.0,    // 202 + 59 = 261 cm total ceiling height
+  };
+
+  const FIT_MODES = [
+    { id: 'pax', label: 'Fit: PAX 160×160', leftW: 160.4, rightW: 160.4, leftBayLabel: 'Left (50 cm)', rightBayLabel: 'Right (50 cm)' },
+    { id: 'max', label: 'Fit: Max 168×179', leftW: 168.0, rightW: 179.0, leftBayLabel: 'Left (57.6 cm)', rightBayLabel: 'Right (68.6 cm)' },
+  ];
+
+  const HEIGHT_MODES = [
+    { id: '201', label: 'Height: 201 cm', h: 201.2 },
+    { id: '236', label: 'Height: 236 cm', h: 236.4 },
+    { id: '260', label: 'Height: 260 cm (Ceil)', h: 260.0 },
+  ];
+
   const DIM = {
-    LEFT_W: 185.5,
+    LEFT_W: 160.4,
     RIGHT_W: 160.4,
     H: 201.2,
     D: 58.0,
     TOTAL_D: 60.4,
     T: 1.8,
     PLINTH: 7.5,
-    LEFT_Z0: 110.5,
+    LEFT_Z0: 110.4,
     CORNER_TOWER_X0: 74.0,
     RIGHT_X0: 110.4,
   };
-  const Y_BOT = DIM.PLINTH + DIM.T;
-  const Y_TOP = DIM.H - DIM.T;
+  let Y_BOT = DIM.PLINTH + DIM.T;
+  let Y_TOP = DIM.H - DIM.T;
 
   const VARIATIONS = [
     {
@@ -637,25 +659,27 @@
 
   const state = {
     varId: 'simple_original',
+    fitIdx: 0,
+    heightIdx: 0,
     showDims: true,
     ledsOn: false,
     doorMode: 0,
-    yaw: 0.72,
-    pitch: 0.31,
-    dist: 410,
-    target: [68, 96, 82],
-    tYaw: 0.72,
-    tPitch: 0.31,
-    tDist: 410,
-    tTarget: [68, 96, 82],
+    yaw: 0.64,
+    pitch: 0.24,
+    dist: 485,
+    target: [96, 118, 86],
+    tYaw: 0.64,
+    tPitch: 0.24,
+    tDist: 485,
+    tTarget: [96, 118, 86],
   };
 
   const CAM_PRESETS = {
-    default: { yaw: 0.72, pitch: 0.31, dist: 410, target: [68, 96, 82] },
-    left:    { yaw: 1.48, pitch: 0.12, dist: 270, target: [35, 100, 145] },
-    corner:  { yaw: 0.78, pitch: 0.16, dist: 255, target: [45, 102, 55] },
-    right:   { yaw: 0.08, pitch: 0.12, dist: 270, target: [120, 100, 35] },
-    top:     { yaw: 0.78, pitch: 1.38, dist: 380, target: [76, 60, 86] },
+    default: { yaw: 0.64, pitch: 0.24, dist: 485, target: [96, 118, 86] },
+    left:    { yaw: 1.48, pitch: 0.11, dist: 310, target: [32, 112, 138] },
+    corner:  { yaw: 0.78, pitch: 0.15, dist: 270, target: [48, 112, 55] },
+    right:   { yaw: 0.06, pitch: 0.10, dist: 345, target: [162, 118, 32] },
+    top:     { yaw: 0.78, pitch: 1.38, dist: 430, target: [95, 60, 88] },
   };
 
   const glCanvas = document.getElementById('glCanvas');
@@ -714,6 +738,7 @@
     uniform float uUseTex;
     uniform float uLedsOn;
     uniform vec3 uCamPos;
+    uniform vec3 uWardDims;
     void main() {
       vec3 N = normalize(vNorm);
       vec3 baseCol = vCol.rgb;
@@ -732,13 +757,13 @@
                  + vec3(0.95, 0.95, 0.94) * diffRim * 0.07;
       float ao = vAo;
       if (uUseTex > 0.5) {
-        bool underL = (vPos.x < 61.0 && vPos.z < 188.0);
-        bool underR = (vPos.x < 163.0 && vPos.z < 61.0);
+        bool underL = (vPos.x < 61.0 && vPos.z < uWardDims.x + 2.5);
+        bool underR = (vPos.x < uWardDims.z + 2.5 && vPos.z < 61.0);
         if (underL || underR) {
           ao *= 0.72;
         } else {
-          float dL = max(max(vPos.x - 58.0, 0.0), max(vPos.z - 185.5, 0.0));
-          float dR = max(max(vPos.z - 58.0, 0.0), max(vPos.x - 160.4, 0.0));
+          float dL = max(max(vPos.x - 58.0, 0.0), max(vPos.z - uWardDims.x, 0.0));
+          float dR = max(max(vPos.z - 58.0, 0.0), max(vPos.x - uWardDims.z, 0.0));
           float d = min(dL, dR);
           ao *= mix(0.84, 1.0, smoothstep(0.0, 26.0, d));
         }
@@ -747,11 +772,11 @@
       vec3 H = normalize(keyDir + V);
       float spec = pow(max(dot(N, H), 0.0), 36.0) * (vCol.a < 0.99 ? 0.45 : 0.06);
       vec3 ledBounce = vec3(0.0);
-      if (uLedsOn > 0.5 && uUseTex < 0.5 && vPos.y > 6.0 && vPos.y < 200.5) {
-        bool insideL = (vPos.x > 0.5 && vPos.x < 57.5 && vPos.z > 0.5 && vPos.z < 184.5);
-        bool insideR = (vPos.x > 0.5 && vPos.x < 159.5 && vPos.z > 0.5 && vPos.z < 57.5);
+      if (uLedsOn > 0.5 && uUseTex < 0.5 && vPos.y > 6.0 && vPos.y < uWardDims.y - 0.5) {
+        bool insideL = (vPos.x > 0.5 && vPos.x < 57.5 && vPos.z > 0.5 && vPos.z < uWardDims.x - 1.0);
+        bool insideR = (vPos.x > 0.5 && vPos.x < uWardDims.z - 1.0 && vPos.z > 0.5 && vPos.z < 57.5);
         if (insideL || insideR) {
-          float topGlow = smoothstep(70.0, 198.0, vPos.y);
+          float topGlow = smoothstep(70.0, uWardDims.y - 2.0, vPos.y);
           ledBounce = vec3(1.0, 0.84, 0.56) * 0.20 * (0.25 + 0.75 * topGlow);
         }
       }
@@ -928,13 +953,32 @@
     SMOKED_GLASS: [0.26,  0.29,  0.32,  0.42],
     DOOR_GLASS:   [0.85,  0.90,  0.92,  0.24],
     WALL:         [0.925, 0.922, 0.908, 1.0],
+    CEIL_LINE:    [0.84,  0.835, 0.82,  1.0],
+    DOOR_FRAME:   [0.94,  0.935, 0.92,  1.0],
+    DOOR_LEAF:    [0.88,  0.855, 0.81,  1.0],
+    SWITCH:       [0.98,  0.98,  0.975, 1.0],
     FLOOR_TINT:   [1.0,   1.0,   1.0,   1.0],
     LED:          [1.0,   0.92,  0.74,  1.0],
   };
 
   let sceneMeshes = null;
 
+  function syncDimsFromModes() {
+    const fm = FIT_MODES[state.fitIdx];
+    const hm = HEIGHT_MODES[state.heightIdx];
+    DIM.LEFT_W = fm.leftW;
+    DIM.RIGHT_W = fm.rightW;
+    DIM.H = hm.h;
+    Y_BOT = DIM.PLINTH + DIM.T;
+    Y_TOP = DIM.H - DIM.T;
+    document.getElementById('btn-fit').textContent = fm.label;
+    document.getElementById('btn-height').textContent = hm.label;
+    document.getElementById('header-sub').textContent =
+      `Room: 170 max (switch) × 181 max (door 96×202 + 59 = 261 ceiling) · Wardrobe: ${DIM.LEFT_W} × ${DIM.RIGHT_W} × ${DIM.H} cm`;
+  }
+
   function buildScene() {
+    syncDimsFromModes();
     const v = VARIATIONS.find(x => x.id === state.varId) || VARIATIONS[0];
     const hwColor = v.hardware === 'black' ? COLORS.BLACK
                   : v.hardware === 'chrome' ? COLORS.CHROME
@@ -945,19 +989,38 @@
     const opaque = new MeshBuilder();
     const trans = new MeshBuilder();
 
-    floorMesh.addBox(-90, -2, -90, 340, 0, 340, COLORS.FLOOR_TINT, { edges: false, obj: false, uvScale: 92 });
-    opaque.addBox(-4, 0, -4, 0, 265, 340, COLORS.WALL, { edges: false, obj: false, ao: 0.96 });
-    opaque.addBox(-4, 0, -4, 340, 265, 0, COLORS.WALL, { edges: false, obj: false, ao: 0.99 });
+    // Room floor & walls up to exact 261 cm ceiling (202 cm door + 59 cm above door)
+    floorMesh.addBox(-80, -2, -80, 360, 0, 320, COLORS.FLOOR_TINT, { edges: false, obj: false, uvScale: 92 });
+    opaque.addBox(-4, 0, -4, 0, ROOM.CEILING_H, 260, COLORS.WALL, { edges: false, obj: false, ao: 0.96 });
+    opaque.addBox(-4, 0, -4, 330, ROOM.CEILING_H, 0, COLORS.WALL, { edges: false, obj: false, ao: 0.99 });
+    // Subtle ceiling edge line at 261 cm
+    opaque.addBox(-1, ROOM.CEILING_H - 1.5, -1, 330, ROOM.CEILING_H, 2.5, COLORS.CEIL_LINE, { edges: true, obj: false });
+    opaque.addBox(-1, ROOM.CEILING_H - 1.5, -1, 2.5, ROOM.CEILING_H, 260, COLORS.CEIL_LINE, { edges: true, obj: false });
+
+    // REAL ROOM OBSTACLE 1: Room Door on Right wall (starts at x = 181 cm, width = 96 cm, height = 202 cm)
+    const dx0 = ROOM.RIGHT_MAX, dx1 = ROOM.RIGHT_MAX + ROOM.DOOR_W, dh = ROOM.DOOR_H;
+    const fw = 6.5;
+    opaque.addBox(dx0, 0, 0, dx0 + fw, dh, 2.2, COLORS.DOOR_FRAME, { obj: false });
+    opaque.addBox(dx1 - fw, 0, 0, dx1, dh, 2.2, COLORS.DOOR_FRAME, { obj: false });
+    opaque.addBox(dx0, dh - fw, 0, dx1, dh, 2.2, COLORS.DOOR_FRAME, { obj: false });
+    opaque.addBox(dx0 + fw, 0, 0, dx1 - fw, dh - fw, 1.0, COLORS.DOOR_LEAF, { obj: false, ao: 0.94 });
+    opaque.addBox(dx0 + fw + 3, 99, 1.0, dx0 + fw + 6.5, 105, 3.2, COLORS.SILVER, { edges: false, obj: false });
+    opaque.addBox(dx0 + fw + 4, 101.2, 3.2, dx0 + fw + 15.5, 102.8, 4.8, COLORS.SILVER, { edges: false, obj: false });
+
+    // REAL ROOM OBSTACLE 2: Light Switch on Left wall (starts right at z = 170 cm, height ~110 cm)
+    const swZ = ROOM.LEFT_MAX;
+    opaque.addBox(0, 106, swZ, 1.1, 114.5, swZ + 8.5, COLORS.SWITCH, { obj: false });
+    opaque.addBox(1.1, 107.6, swZ + 1.6, 1.9, 112.9, swZ + 6.9, COLORS.WHITE_INNER, { obj: false });
 
     const T = DIM.T, D = DIM.D, H = DIM.H, P = DIM.PLINTH;
 
-    // Left Straight Unit
-    opaque.addBox(0, 0, 185.5 - T, D, H, 185.5, COLORS.WHITE);
+    // Left Straight Unit: z [LEFT_Z0 .. LEFT_W]
+    opaque.addBox(0, 0, DIM.LEFT_W - T, D, H, DIM.LEFT_W, COLORS.WHITE);
     opaque.addBox(0, 0, DIM.LEFT_Z0, D, H, DIM.LEFT_Z0 + T, COLORS.WHITE);
-    opaque.addBox(0, H - T, DIM.LEFT_Z0, D, H, 185.5, COLORS.WHITE);
-    opaque.addBox(0, P, DIM.LEFT_Z0 + T, D, P + T, 185.5 - T, COLORS.WHITE_INNER);
-    opaque.addBox(D - 2.5, 0, DIM.LEFT_Z0 + T, D - 0.5, P, 185.5 - T, COLORS.WHITE);
-    opaque.addBox(0, P, DIM.LEFT_Z0, 1.0, H, 185.5, COLORS.WHITE_BACK, { edges: false, ao: 0.88 });
+    opaque.addBox(0, H - T, DIM.LEFT_Z0, D, H, DIM.LEFT_W, COLORS.WHITE);
+    opaque.addBox(0, P, DIM.LEFT_Z0 + T, D, P + T, DIM.LEFT_W - T, COLORS.WHITE_INNER);
+    opaque.addBox(D - 2.5, 0, DIM.LEFT_Z0 + T, D - 0.5, P, DIM.LEFT_W - T, COLORS.WHITE);
+    opaque.addBox(0, P, DIM.LEFT_Z0, 1.0, H, DIM.LEFT_W, COLORS.WHITE_BACK, { edges: false, ao: 0.88 });
 
     // Corner Unit
     opaque.addBox(0, H - T, 0, DIM.RIGHT_X0, H, D, COLORS.WHITE);
@@ -1099,6 +1162,18 @@
     }
     for (const item of v.right) drawBayItem('right', item);
 
+    // Extra upper storage shelf tier(s) automatically added when choosing 236 cm or 260 cm height
+    if (DIM.H > 220) {
+      const topLevels = DIM.H > 250 ? [201.2, 231.0] : [201.2];
+      for (const ty of topLevels) {
+        opaque.addBox(1.2, ty, LZ0, D - 0.6, ty + T, LZ1, COLORS.WHITE_INNER, { inner: true });
+        opaque.addBox(1.2, ty, 1.2, DIM.CORNER_TOWER_X0 - 0.1, ty + T, D, COLORS.WHITE_INNER, { inner: true });
+        opaque.addBox(1.2, ty, D, D, ty + T, DIM.LEFT_Z0 - 0.1, COLORS.WHITE_INNER, { inner: true });
+        opaque.addBox(DIM.CORNER_TOWER_X0 + T + 0.1, ty, 1.2, DIM.RIGHT_X0 - T - 0.1, ty + T, D - 0.6, COLORS.WHITE_INNER, { inner: true });
+        opaque.addBox(DIM.RIGHT_X0 + T + 0.1, ty, 1.2, DIM.RIGHT_W - T - 0.1, ty + T, D - 0.6, COLORS.WHITE_INNER, { inner: true });
+      }
+    }
+
     if (state.ledsOn) {
       opaque.addBox(D - 4.5, Y_TOP - 1.2, LZ0 + 2, D - 2.5, Y_TOP, LZ1 - 2, COLORS.LED, { edges: false, em: 1.0, obj: false });
       opaque.addBox(D - 4.5, Y_TOP - 1.2, 4, D - 2.5, Y_TOP, DIM.LEFT_Z0 - 2, COLORS.LED, { edges: false, em: 1.0, obj: false });
@@ -1117,8 +1192,7 @@
       const targetMesh = state.doorMode === 1 ? trans : opaque;
       const dc = state.doorMode === 1 ? COLORS.DOOR_GLASS : COLORS.WHITE_DRAW;
       const dThick = 2.0;
-      targetMesh.addBox(D + 0.2, 0.5, DIM.LEFT_Z0 + 0.3, D + 0.2 + dThick, H - 0.5, DIM.LEFT_Z0 + 49.7, dc);
-      targetMesh.addBox(D + 0.2, 0.5, DIM.LEFT_Z0 + 50.2, D + 0.2 + dThick, H - 0.5, DIM.LEFT_W - 0.3, dc);
+      targetMesh.addBox(D + 0.2, 0.5, DIM.LEFT_Z0 + 0.3, D + 0.2 + dThick, H - 0.5, DIM.LEFT_W - 0.3, dc);
       targetMesh.addBox(D + 0.2, 0.5, D + 0.3, D + 0.2 + dThick, H - 0.5, DIM.LEFT_Z0 - 0.3, dc);
       targetMesh.addBox(D + 0.3, 0.5, D + 0.2, DIM.RIGHT_X0 - 0.3, H - 0.5, D + 0.2 + dThick, dc);
       targetMesh.addBox(DIM.RIGHT_X0 + 0.3, 0.5, D + 0.2, DIM.RIGHT_W - 0.3, H - 0.5, D + 0.2 + dThick, dc);
@@ -1183,10 +1257,10 @@
     gl.drawArrays(gl.LINES, 0, mesh.lineCount);
   }
 
-  function drawDimLine(ctx, vp, w, h, pA, pB, label) {
+  function drawDimLine(ctx, vp, w, h, pA, pB, label, pillBg = '#18181b') {
     const a = project(pA, vp, w, h), b = project(pB, vp, w, h);
     if (!a || !b) return;
-    ctx.strokeStyle = 'rgba(25,25,25,0.82)';
+    ctx.strokeStyle = pillBg === '#18181b' ? 'rgba(25,25,25,0.82)' : pillBg;
     ctx.lineWidth = 1.25;
     ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
     const dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy) || 1;
@@ -1196,9 +1270,9 @@
     ctx.moveTo(b[0]-nx, b[1]-ny); ctx.lineTo(b[0]+nx, b[1]+ny);
     ctx.stroke();
     const mx = (a[0]+b[0])/2, my = (a[1]+b[1])/2;
-    ctx.font = '600 12px ui-monospace, SFMono-Regular, Menlo, monospace';
-    const pw = ctx.measureText(label).width + 12, ph = 20;
-    ctx.fillStyle = '#18181b';
+    ctx.font = '600 11.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+    const pw = ctx.measureText(label).width + 12, ph = 19;
+    ctx.fillStyle = pillBg;
     ctx.beginPath(); ctx.roundRect(mx - pw/2, my - ph/2, pw, ph, 4); ctx.fill();
     ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(label, mx, my + 0.5);
@@ -1250,6 +1324,7 @@
     gl.useProgram(mainProg);
     gl.uniformMatrix4fv(gl.getUniformLocation(mainProg, 'uVP'), false, vp);
     gl.uniform3fv(gl.getUniformLocation(mainProg, 'uCamPos'), eye);
+    gl.uniform3fv(gl.getUniformLocation(mainProg, 'uWardDims'), [DIM.LEFT_W, DIM.H, DIM.RIGHT_W]);
     gl.uniform1f(gl.getUniformLocation(mainProg, 'uLedsOn'), state.ledsOn ? 1.0 : 0.0);
     gl.enable(gl.POLYGON_OFFSET_FILL);
     gl.polygonOffset(1.0, 1.0);
@@ -1287,12 +1362,17 @@
 
     hudCtx.clearRect(0, 0, w, h);
     if (state.showDims) {
-      drawDimLine(hudCtx, vp, w, h, [0, DIM.H + 10, 0], [0, DIM.H + 10, DIM.LEFT_W], '185.5');
-      drawDimLine(hudCtx, vp, w, h, [0, DIM.H + 10, 0], [DIM.RIGHT_W, DIM.H + 10, 0], '160.4');
-      drawDimLine(hudCtx, vp, w, h, [0, 0, DIM.LEFT_W + 10], [0, DIM.H, DIM.LEFT_W + 10], '201.2');
-      drawDimLine(hudCtx, vp, w, h, [DIM.RIGHT_W + 10, 0, 0], [DIM.RIGHT_W + 10, DIM.H, 0], '201.2');
-      drawDimLine(hudCtx, vp, w, h, [0, 0, DIM.LEFT_W + 8], [DIM.TOTAL_D, 0, DIM.LEFT_W + 8], '60.4');
-      drawDimLine(hudCtx, vp, w, h, [DIM.RIGHT_W + 8, 0, 0], [DIM.RIGHT_W + 8, 0, DIM.TOTAL_D], '60.4');
+      // Wardrobe dimensions (dark charcoal pills)
+      drawDimLine(hudCtx, vp, w, h, [0, DIM.H + 8, 0], [0, DIM.H + 8, DIM.LEFT_W], DIM.LEFT_W.toFixed(1));
+      drawDimLine(hudCtx, vp, w, h, [0, DIM.H + 8, 0], [DIM.RIGHT_W, DIM.H + 8, 0], DIM.RIGHT_W.toFixed(1));
+      drawDimLine(hudCtx, vp, w, h, [0, 0, DIM.LEFT_W + 7], [0, DIM.H, DIM.LEFT_W + 7], DIM.H.toFixed(1));
+      drawDimLine(hudCtx, vp, w, h, [0, 0, DIM.LEFT_W + 7], [DIM.TOTAL_D, 0, DIM.LEFT_W + 7], '60.4');
+      // Real room obstacle limits
+      drawDimLine(hudCtx, vp, w, h, [0, 128, 0], [0, 128, ROOM.LEFT_MAX], 'Max 170 (Switch)', '#b45309');
+      drawDimLine(hudCtx, vp, w, h, [0, ROOM.CEILING_H + 6, 0], [ROOM.RIGHT_MAX, ROOM.CEILING_H + 6, 0], 'Max 181', '#b45309');
+      drawDimLine(hudCtx, vp, w, h, [ROOM.RIGHT_MAX, ROOM.DOOR_H + 6, 2], [ROOM.RIGHT_MAX + ROOM.DOOR_W, ROOM.DOOR_H + 6, 2], 'Door 96', '#0369a1');
+      drawDimLine(hudCtx, vp, w, h, [ROOM.RIGHT_MAX + ROOM.DOOR_W + 8, 0, 2], [ROOM.RIGHT_MAX + ROOM.DOOR_W + 8, ROOM.DOOR_H, 2], '202', '#0369a1');
+      drawDimLine(hudCtx, vp, w, h, [ROOM.RIGHT_MAX + ROOM.DOOR_W + 8, ROOM.DOOR_H, 2], [ROOM.RIGHT_MAX + ROOM.DOOR_W + 8, ROOM.CEILING_H, 2], '+59 (261)', '#0369a1');
     }
     requestAnimationFrame(render);
   }
@@ -1366,10 +1446,11 @@
     document.getElementById('detail-title').textContent = v.name;
     document.getElementById('detail-badge').textContent = v.group === 'simple' ? 'Simple' : 'Styled';
     document.getElementById('detail-desc').textContent = v.desc;
+    const fm = FIT_MODES[state.fitIdx];
     document.getElementById('detail-sections').innerHTML = `
-      <div class="detail-cell"><div class="detail-cell-k">Left (75 cm)</div><div class="detail-cell-v">${v.summary.left}</div></div>
+      <div class="detail-cell"><div class="detail-cell-k">${fm.leftBayLabel}</div><div class="detail-cell-v">${v.summary.left}</div></div>
       <div class="detail-cell"><div class="detail-cell-k">Corner</div><div class="detail-cell-v">${v.summary.corner}</div></div>
-      <div class="detail-cell"><div class="detail-cell-k">Right (50 cm)</div><div class="detail-cell-v">${v.summary.right}</div></div>
+      <div class="detail-cell"><div class="detail-cell-k">${fm.rightBayLabel}</div><div class="detail-cell-v">${v.summary.right}</div></div>
     `;
     buildScene();
   }
@@ -1387,6 +1468,16 @@
     }
   }
 
+  document.getElementById('btn-fit').addEventListener('click', () => {
+    state.fitIdx = (state.fitIdx + 1) % FIT_MODES.length;
+    selectVariation(state.varId);
+    showToast(FIT_MODES[state.fitIdx].label);
+  });
+  document.getElementById('btn-height').addEventListener('click', () => {
+    state.heightIdx = (state.heightIdx + 1) % HEIGHT_MODES.length;
+    buildScene();
+    showToast(HEIGHT_MODES[state.heightIdx].label);
+  });
   document.getElementById('btn-dims').addEventListener('click', e => {
     state.showDims = !state.showDims;
     e.target.classList.toggle('active', state.showDims);
@@ -1709,7 +1800,8 @@
     const b = getBriefFields();
     const labels = drawState.items.filter(i => i.type === 'text').map(i => i.text);
     const lines = [
-      `Next White Corner Wardrobe Design Request (185.5 × 160.4 × 201.2 cm, White Wood)`,
+      `Next White Corner Wardrobe Design Request (Room: 170 max switch × 181 max door, 261 cm ceiling)`,
+      `Wardrobe size: ${DIM.LEFT_W} × ${DIM.RIGHT_W} × ${DIM.H} cm (${FIT_MODES[state.fitIdx].label}, ${HEIGHT_MODES[state.heightIdx].label})`,
       `Starting from: ${v.name} | LEDs: ${state.ledsOn ? 'ON' : 'OFF'} | Doors: ${['Open','Glass','Closed'][state.doorMode]}`,
     ];
     if (b.main) lines.push(`\nWhat I want:\n${b.main}`);
