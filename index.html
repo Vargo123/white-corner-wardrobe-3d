@@ -105,9 +105,42 @@
       height: 46%; max-height: 46%; border-top: 1px solid var(--border); background: var(--card);
     }
     .side-tabs {
-      flex-shrink: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+      flex-shrink: 0; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px;
       padding: 8px 10px; border-bottom: 1px solid var(--border); background: var(--card);
     }
+    .cust-card {
+      padding: 9px 10px; border-radius: 9px; background: var(--bg);
+      border: 1px solid var(--border); display: flex; flex-direction: column; gap: 7px;
+    }
+    .cust-head { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .cust-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .cust-label { font-size: 12px; font-weight: 500; color: var(--fg); }
+    .cust-val { font-size: 12px; font-weight: 600; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--fg); }
+    .stepper { display: inline-flex; align-items: center; gap: 4px; }
+    .step-btn {
+      width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--card); color: var(--fg); font-weight: 700; font-size: 14px;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .step-btn:hover { border-color: var(--primary); }
+    .step-num { min-width: 24px; text-align: center; font-size: 13px; font-weight: 700; font-family: ui-monospace, monospace; }
+    .cust-select {
+      border: 1px solid var(--border); border-radius: 7px; padding: 5px 7px;
+      font-size: 12px; background: var(--card); color: var(--fg); max-width: 185px; cursor: pointer;
+    }
+    .cust-range { width: 100%; accent-color: var(--primary); cursor: pointer; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 4px; }
+    .mini-pill {
+      padding: 4px 8px; font-size: 11.5px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--card); color: var(--fg); cursor: pointer; font-weight: 500;
+    }
+    .mini-pill.active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+    .share-banner {
+      display: none; position: absolute; top: 46px; left: 10px; z-index: 15;
+      padding: 6px 10px; border-radius: 8px; background: #15803d; color: #fff;
+      font-size: 12px; font-weight: 600; box-shadow: 0 3px 12px rgba(0,0,0,0.16);
+    }
+    .share-banner.show { display: block; }
     .side-tab {
       border: 1px solid var(--border); background: var(--bg); color: var(--fg);
       border-radius: 8px; padding: 6px 8px; font-size: 12px; font-weight: 600;
@@ -191,11 +224,12 @@
       <p id="header-sub" class="subtitle">Custom: Left 185.5×60.4 · Right 166.4×40.4 (3.6 cm to switch) · Full Ceiling 260 cm</p>
     </div>
     <div class="toolbar">
-      <button id="btn-fit" class="btn active" title="Switch between your Slim-Right custom fit and PAX Deep-Right">Fit: Slim-Right 166.4×38</button>
-      <button id="btn-height" class="btn active" title="Cycle wardrobe height: 210+50 Separate Top Box / 236 cm / 201 cm">Height: 210 + 50 Top Box</button>
-      <button id="btn-topdoors" class="btn active" title="Cycle separate 50 cm top cabinet doors: Closed (L/R) / Swung Open / Inside Only">Top Box: Closed (L/R)</button>
+      <button id="btn-clothes" class="btn" title="Show sample clothes, folded stacks & shoes inside">👕 Clothes</button>
+      <button id="btn-pulldrawers" class="btn" title="Slide drawers & trays out in 3D">Slide Drawers</button>
+      <button id="btn-topdoors" class="btn active" title="Swing separate top cabinet L/R double doors">Top Box: Closed (L/R)</button>
+      <button id="btn-customize-nav" class="btn">🛠️ Customize</button>
+      <button id="btn-share" class="btn active" title="Copy a direct link to your exact custom wardrobe">🔗 Share Link</button>
       <button id="btn-draw" class="btn">✏️ Draw</button>
-      <button id="btn-write-nav" class="btn">📝 Write Next Design</button>
       <button id="btn-dims" class="btn active">Dimensions</button>
       <button id="btn-leds" class="btn">Warm LEDs</button>
       <button id="btn-doors" class="btn">Doors: Open</button>
@@ -208,7 +242,8 @@
       <canvas id="glCanvas"></canvas>
       <canvas id="hudCanvas"></canvas>
       <canvas id="drawCanvas"></canvas>
-      <div id="hint-badge" class="hint-badge">Drag to orbit · Scroll / pinch to zoom · Click ✏️ Draw &amp; Write to sketch</div>
+      <div id="hint-badge" class="hint-badge">Drag to orbit · Scroll / pinch to zoom · Try 🛠️ Customize, 👕 Clothes or Slide Drawers!</div>
+      <div id="share-banner" class="share-banner">Viewing shared custom design · Edit freely &amp; click 🔗 Share Link to send back!</div>
 
       <!-- Floating Draw & Write Toolbar -->
       <div id="draw-bar" class="draw-bar">
@@ -252,8 +287,9 @@
 
     <aside class="sidebar">
       <div class="side-tabs">
-        <button id="tab-layouts" class="side-tab active">18 Variations</button>
-        <button id="tab-brief" class="side-tab">📝 Next Design</button>
+        <button id="tab-layouts" class="side-tab active">18 Presets</button>
+        <button id="tab-custom" class="side-tab">🛠️ Customize</button>
+        <button id="tab-brief" class="side-tab">📝 Notes</button>
       </div>
 
       <!-- Panel 1: 18 Tailored Variations -->
@@ -269,7 +305,7 @@
           <div class="divider">
             <div class="group-head">
               <span class="group-title">Part 2 — Fresh Ideas (10–18)</span>
-              <span class="group-count">New!</span>
+              <span class="group-count">More layouts</span>
             </div>
             <div id="more-list" class="var-grid"></div>
           </div>
@@ -282,6 +318,136 @@
           </div>
           <p id="detail-desc" class="detail-desc"></p>
           <div id="detail-sections" class="detail-grid"></div>
+        </div>
+      </div>
+
+      <!-- Panel 2: Interactive No-Code Live Customizer -->
+      <div id="panel-custom" class="side-panel">
+        <div class="brief-scroll">
+          <div class="cust-card">
+            <div class="cust-head">Left Bay (75 × 58 cm · Deep)</div>
+            <div class="cust-row">
+              <span class="cust-label">Šuflíky (Drawers)</span>
+              <div class="stepper">
+                <button id="c-draw-minus" class="step-btn">−</button>
+                <span id="c-draw-val" class="step-num">4</span>
+                <button id="c-draw-plus" class="step-btn">+</button>
+              </div>
+            </div>
+            <div class="cust-row">
+              <span class="cust-label">Drawer style</span>
+              <select id="c-draw-style" class="cust-select">
+                <option value="white">Handleless White</option>
+                <option value="glass">Glass-Front</option>
+                <option value="black">Matte Black Pulls</option>
+              </select>
+            </div>
+            <div class="cust-row">
+              <span class="cust-label">Above drawers</span>
+              <select id="c-left-top" class="cust-select">
+                <option value="rail_shelf">Hanging Rail + Top Shelf</option>
+                <option value="rail_only">Tall Hanging Rail</option>
+                <option value="trouser">Shirt Rail + Trouser Rack</option>
+                <option value="felt_tray">Glass + Felt Watch Tray</option>
+                <option value="shelves">Deep Folded Shelves</option>
+                <option value="double_rail">Double Hanging Rails</option>
+              </select>
+            </div>
+            <div class="cust-row">
+              <span class="cust-label">Pull drawers out</span>
+              <span id="c-pull-val" class="cust-val">0%</span>
+            </div>
+            <input id="c-pull-range" class="cust-range" type="range" min="0" max="100" value="0" />
+          </div>
+
+          <div class="cust-card">
+            <div class="cust-head">Corner &amp; Right Side (Poličky Only)</div>
+            <div class="cust-row">
+              <span class="cust-label">Corner hanging</span>
+              <select id="c-corner" class="cust-select">
+                <option value="double">Double Rails</option>
+                <option value="single">Single Tall Rail (Open Floor)</option>
+                <option value="top_shelf">Top Shelf + Coat Rail</option>
+              </select>
+            </div>
+            <div class="cust-row">
+              <span class="cust-label">Middle poličky</span>
+              <div class="stepper">
+                <button id="c-mid-minus" class="step-btn">−</button>
+                <span id="c-mid-val" class="step-num">5</span>
+                <button id="c-mid-plus" class="step-btn">+</button>
+              </div>
+            </div>
+            <div class="cust-row">
+              <span class="cust-label">Far-right style</span>
+              <select id="c-right-style" class="cust-select">
+                <option value="shelves">Only Poličky</option>
+                <option value="shoes">Poličky + 3 Shoe Trays</option>
+                <option value="niche">Tall Display Niche</option>
+                <option value="tall_base">Tall Bottom Bag Cubby</option>
+              </select>
+            </div>
+            <div class="cust-row" id="c-right-count-row">
+              <span class="cust-label">Far-right poličky</span>
+              <div class="stepper">
+                <button id="c-right-minus" class="step-btn">−</button>
+                <span id="c-right-val" class="step-num">5</span>
+                <button id="c-right-plus" class="step-btn">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="cust-card">
+            <div class="cust-head">Height, Top Box &amp; Dimensions</div>
+            <div class="cust-row">
+              <span class="cust-label">Height split</span>
+              <select id="c-height" class="cust-select">
+                <option value="0">210 Main + 50 Top Box</option>
+                <option value="1">220 Main + 40 Top Box</option>
+                <option value="2">236 cm (1-Piece)</option>
+                <option value="3">201 cm (PAX)</option>
+              </select>
+            </div>
+            <div class="cust-row">
+              <span class="cust-label">Bridge top box over door</span>
+              <button id="c-bridge" class="mini-pill">OFF</button>
+            </div>
+            <div>
+              <div class="cust-row">
+                <span class="cust-label">Right depth (slim vs deep)</span>
+                <span id="c-rdepth-val" class="cust-val">38 cm</span>
+              </div>
+              <input id="c-rdepth" class="cust-range" type="range" min="35" max="58" step="1" value="38" />
+            </div>
+            <div>
+              <div class="cust-row">
+                <span class="cust-label">Right length (max 170 switch)</span>
+                <span id="c-rlen-val" class="cust-val">166.4 cm</span>
+              </div>
+              <input id="c-rlen" class="cust-range" type="range" min="160" max="168" step="0.4" value="166.4" />
+            </div>
+          </div>
+
+          <div class="cust-card">
+            <div class="cust-head">Hardware &amp; Preview</div>
+            <div class="cust-row">
+              <span class="cust-label">Rods &amp; handles</span>
+              <div class="pill-row">
+                <button data-hw="silver" class="mini-pill hw-pill active">Silver</button>
+                <button data-hw="chrome" class="mini-pill hw-pill">Chrome</button>
+                <button data-hw="black" class="mini-pill hw-pill">Black</button>
+                <button data-hw="white" class="mini-pill hw-pill">White</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="brief-actions">
+          <button id="btn-cust-share" class="btn active btn-full">🔗 Copy Link to My Custom Design</button>
+          <div class="brief-row">
+            <button id="btn-cust-png" class="btn btn-full">💾 Save PNG</button>
+            <button id="btn-cust-reset" class="btn btn-full">↺ Reset Preset</button>
+          </div>
         </div>
       </div>
 
@@ -367,6 +533,7 @@
 
   const HEIGHT_MODES = [
     { id: '210_sep', label: 'Height: 210 + 50 Top Box', mainH: 210.0, totalH: 260.0, separateTop: true },
+    { id: '220_sep', label: 'Height: 220 + 40 Top Box', mainH: 220.0, totalH: 260.0, separateTop: true },
     { id: '236',     label: 'Height: 236 cm (1-Piece)', mainH: 236.4, totalH: 236.4, separateTop: false },
     { id: '201',     label: 'Height: 201 cm (PAX)',     mainH: 201.2, totalH: 201.2, separateTop: false },
   ];
@@ -958,9 +1125,27 @@
 
   const state = {
     varId: 'v1_balanced',
+    useCustom: false,
+    custom: {
+      leftDrawers: 4,
+      drawerStyle: 'white',   // 'white' | 'glass' | 'black'
+      leftTop: 'rail_shelf',  // 'rail_shelf' | 'rail_only' | 'trouser' | 'felt_tray' | 'shelves' | 'double_rail'
+      cornerMode: 'double',   // 'double' | 'single' | 'top_shelf'
+      midShelves: 5,
+      rightStyle: 'shelves',  // 'shelves' | 'shoes' | 'niche' | 'tall_base'
+      rightShelves: 5,
+      bridgeOverDoor: false,
+      hardware: 'silver',
+      rightDepth: 38.0,
+      rightLen: 166.4,
+    },
     fitIdx: 0,
     heightIdx: 0,
     topDoorMode: 0, // 0 = Closed (L/R center-split), 1 = Swung Open (L/R 55°), 2 = Inside Only
+    animTopAngle: 0,
+    targetDrawerPull: 0,
+    animDrawerPull: 0,
+    showClothes: false,
     showDims: true,
     ledsOn: false,
     doorMode: 0,
@@ -973,6 +1158,125 @@
     tDist: 525,
     tTarget: [104, 134, 88],
   };
+
+  function evenShelves(count, yMin = 10, yMax = DIM.MAIN_H - 2) {
+    const out = [];
+    const step = (yMax - yMin) / (count + 1);
+    for (let i = count; i >= 1; i--) out.push(Math.round(yMin + step * i));
+    return out;
+  }
+
+  function buildCustomVariation() {
+    const c = state.custom;
+    const hMax = DIM.MAIN_H - 2;
+    const left = [];
+    // Graduated drawer heights
+    const dPresets = {
+      0: [],
+      1: [22],
+      2: [18, 22],
+      3: [15, 19, 22],
+      4: [13, 16, 18, 21],
+      5: [12, 12, 16, 16, 23],
+      6: [11, 11, 14, 16, 18, 21],
+    };
+    const heights = dPresets[Math.max(0, Math.min(6, c.leftDrawers))] || [];
+    let curY = 10;
+    const drawItems = [];
+    for (let i = heights.length - 1; i >= 0; i--) {
+      const dh = heights[i];
+      drawItems.push({
+        type: c.drawerStyle === 'glass' ? 'glass_drawer' : 'drawer',
+        y0: curY,
+        h: dh,
+        pull: c.drawerStyle === 'black' ? 'black' : undefined,
+      });
+      curY += dh + 1.5;
+    }
+    const drawCapY = heights.length ? Math.round(curY + 1) : 10;
+    if (heights.length) {
+      left.push({
+        type: c.leftTop === 'felt_tray' ? 'glass_shelf' : (c.drawerStyle === 'black' ? 'smoked_glass_shelf' : 'shelf'),
+        y: c.leftTop === 'felt_tray' ? drawCapY + 14 : drawCapY
+      });
+    }
+    if (c.leftTop === 'felt_tray') {
+      left.push({ type: 'felt_tray', y0: drawCapY + 2, h: 7, felt: c.drawerStyle === 'black' ? 'dark' : 'light' });
+      left.push({ type: 'rod', y: hMax - 10 });
+    } else if (c.leftTop === 'rail_shelf') {
+      left.push({ type: 'shelf', y: hMax - 24 });
+      left.push({ type: 'rod', y: hMax - 32 });
+    } else if (c.leftTop === 'rail_only') {
+      left.push({ type: 'rod', y: hMax - 10 });
+    } else if (c.leftTop === 'trouser') {
+      left.push({ type: 'rod', y: hMax - 10 });
+      left.push({ type: 'trouser_rack', y: Math.max(drawCapY + 34, Math.round((drawCapY + hMax) * 0.52)) });
+    } else if (c.leftTop === 'double_rail') {
+      left.push({ type: 'rod', y: hMax - 10 });
+      const midR = Math.round((drawCapY + hMax - 10) / 2);
+      if (midR - drawCapY > 36) left.push({ type: 'rod', y: midR });
+    } else if (c.leftTop === 'shelves') {
+      for (const sy of evenShelves(3, drawCapY + 2, hMax)) left.push({ type: 'shelf', y: sy });
+    }
+    left.push(...drawItems);
+
+    const cornerRod = c.cornerMode === 'double' ? [hMax - 10, Math.round(hMax * 0.50)]
+                    : c.cornerMode === 'top_shelf' ? [hMax - 40]
+                    : [hMax - 10];
+    const cornerTopShelf = c.cornerMode === 'top_shelf' ? (hMax - 32) : null;
+    const cornerShelves = evenShelves(c.midShelves, 10, hMax);
+
+    let right = [];
+    if (c.rightStyle === 'shelves') {
+      right = evenShelves(c.rightShelves, 10, hMax).map(y => ({ type: 'shelf', y }));
+    } else if (c.rightStyle === 'shoes') {
+      right = [
+        ...evenShelves(3, 78, hMax).map(y => ({ type: 'shelf', y })),
+        { type: 'shelf', y: 76 },
+        { type: 'shoe_shelf', y: 54 },
+        { type: 'shoe_shelf', y: 34 },
+        { type: 'shoe_shelf', y: 14 },
+      ];
+    } else if (c.rightStyle === 'niche') {
+      right = [
+        { type: 'shelf', y: hMax - 30 },
+        { type: 'shelf', y: hMax - 60 },
+        { type: 'shelf', y: 80 },
+        { type: 'shelf', y: 45 },
+      ];
+    } else if (c.rightStyle === 'tall_base') {
+      right = [
+        ...evenShelves(3, 58, hMax).map(y => ({ type: 'shelf', y })),
+        { type: 'shelf', y: 58 },
+      ];
+    }
+
+    return {
+      id: 'custom_live',
+      group: 'custom',
+      badge: 'Live Custom',
+      name: '🛠️ Your Custom Build',
+      short: 'Live customized layout',
+      desc: 'Live custom wardrobe built with your interactive controls.',
+      defaultLeds: state.ledsOn,
+      hardware: c.hardware,
+      bridgeOverDoor: c.bridgeOverDoor,
+      summary: {
+        left: `${c.leftDrawers} šuflíky + ${c.leftTop.replace('_', ' ')}`,
+        corner: `${c.cornerMode} hang + ${c.midShelves} poličky`,
+        right: `${c.rightStyle} (${c.bridgeOverDoor ? 'over-door' : 'standard'})`,
+      },
+      left,
+      cornerRod,
+      cornerTopShelf,
+      cornerShelves,
+      right,
+    };
+  }
+
+  function getActiveVariation() {
+    return state.useCustom ? buildCustomVariation() : (VARIATIONS.find(x => x.id === state.varId) || VARIATIONS[0]);
+  }
 
   const CAM_PRESETS = {
     default: { yaw: 0.64, pitch: 0.22, dist: 520, target: [98, 134, 88] },
@@ -1286,24 +1590,23 @@
   let sceneMeshes = null;
 
   function syncDimsFromModes() {
-    const fm = FIT_MODES[state.fitIdx];
     const hm = HEIGHT_MODES[state.heightIdx];
-    DIM.LEFT_W = fm.leftW;
-    DIM.RIGHT_W = fm.rightW;
-    DIM.D_L = fm.dL;
-    DIM.D_R = fm.dR;
-    DIM.D = fm.dL;
-    DIM.TOTAL_D_L = fm.dL + 2.4;
-    DIM.TOTAL_D_R = fm.dR + 2.4;
-    DIM.CORNER_TOWER_X0 = fm.towerX0;
-    DIM.RIGHT_X0 = fm.rightX0;
+    const dR = state.custom.rightDepth;
+    const rLen = state.custom.rightLen;
+    DIM.LEFT_W = 185.5;
+    DIM.RIGHT_W = rLen;
+    DIM.D_L = 58.0;
+    DIM.D_R = dR;
+    DIM.D = 58.0;
+    DIM.TOTAL_D_L = 60.4;
+    DIM.TOTAL_D_R = dR + 2.4;
+    DIM.CORNER_TOWER_X0 = dR < 50 ? 58.0 : 74.0;
+    DIM.RIGHT_X0 = Math.round((DIM.CORNER_TOWER_X0 + (rLen - DIM.CORNER_TOWER_X0) * 0.46) * 10) / 10;
     DIM.MAIN_H = hm.mainH;
     DIM.H = hm.totalH;
     DIM.SEPARATE_TOP = hm.separateTop;
     Y_BOT = DIM.PLINTH + DIM.T;
     Y_TOP = DIM.MAIN_H - DIM.T;
-    document.getElementById('btn-fit').textContent = fm.label;
-    document.getElementById('btn-height').textContent = hm.label;
     const topBtn = document.getElementById('btn-topdoors');
     topBtn.style.display = DIM.SEPARATE_TOP ? '' : 'none';
     const topLabels = ['Top Box: Closed (L/R)', 'Top Box: Swung Open', 'Top Box: Inside Only'];
@@ -1311,14 +1614,14 @@
     topBtn.classList.toggle('active', state.topDoorMode < 2);
     const swGap = (ROOM.SWITCH_X - DIM.RIGHT_W).toFixed(1);
     const topBoxH = Math.round(DIM.H - DIM.MAIN_H);
-    const hDesc = DIM.SEPARATE_TOP ? `${DIM.MAIN_H} main + ${topBoxH} separate top = 260 cm` : `${DIM.H} cm`;
+    const hDesc = DIM.SEPARATE_TOP ? `${DIM.MAIN_H} main + ${topBoxH} top box` : `${DIM.H} cm`;
     document.getElementById('header-sub').textContent =
-      `Left: ${DIM.LEFT_W}×${DIM.TOTAL_D_L.toFixed(1)} · Right: ${DIM.RIGHT_W}×${DIM.TOTAL_D_R.toFixed(1)} (${swGap} cm to switch) · ${hDesc}`;
+      `Left: ${DIM.LEFT_W}×60.4 · Right: ${DIM.RIGHT_W.toFixed(1)}×${DIM.TOTAL_D_R.toFixed(1)} (${swGap} cm to switch) · ${hDesc}`;
   }
 
   function buildScene() {
     syncDimsFromModes();
-    const v = VARIATIONS.find(x => x.id === state.varId) || VARIATIONS[0];
+    const v = getActiveVariation();
     const hwColor = v.hardware === 'black' ? COLORS.BLACK
                   : v.hardware === 'chrome' ? COLORS.CHROME
                   : v.hardware === 'white' ? COLORS.WHITE
@@ -1435,45 +1738,52 @@
         }
       } else if (item.type === 'drawer' || item.type === 'glass_drawer') {
         const y0 = item.y0, y1 = item.y0 + item.h;
+        const slide = state.animDrawerPull * 28.0; // Smooth 3D pull-out up to 28 cm!
         if (isLeft) {
-          // Recessed drawer box on soft-close side runners
-          opaque.addBox(x0 + 2.2, y0 + 0.4, z0 + 1.0, x1 - 2.3, y1 - 1.2, z1 - 1.0, COLORS.WHITE_INNER, { inner: true, ao: 0.92 });
+          // Recessed drawer box on soft-close side runners (slides along +X)
+          opaque.addBox(x0 + 2.2 + slide, y0 + 0.4, z0 + 1.0, x1 - 2.3 + slide, y1 - 1.2, z1 - 1.0, COLORS.WHITE_INNER, { inner: true, ao: 0.92 });
+          if (slide > 2) {
+            // Subtle folded items inside opened drawer when Clothes preview is on
+            if (state.showClothes) {
+              opaque.addBox(x0 + 6 + slide, y0 + 1.6, z0 + 5, x1 - 5 + slide, y1 - 3.0, z0 + 28, [0.76,0.74,0.70,1], { edges: false, obj: false });
+              opaque.addBox(x0 + 6 + slide, y0 + 1.6, z0 + 32, x1 - 5 + slide, y1 - 3.0, z1 - 5, [0.24,0.31,0.40,1], { edges: false, obj: false });
+            }
+          }
           if (item.type === 'drawer') {
             if (item.pull === 'black') {
-              opaque.addBox(x1 - 2.1, y0, z0 + 0.4, x1, y1, z1 - 0.4, COLORS.WHITE_DRAW);
+              opaque.addBox(x1 - 2.1 + slide, y0, z0 + 0.4, x1 + slide, y1, z1 - 0.4, COLORS.WHITE_DRAW);
               const zm = (z0 + z1) / 2, ym = (y0 + y1) / 2;
-              opaque.addBox(x1, ym - 0.7, zm - 7.5, x1 + 2.0, ym + 0.7, zm + 7.5, COLORS.BLACK, { edges: false });
+              opaque.addBox(x1 + slide, ym - 0.7, zm - 7.5, x1 + 2.0 + slide, ym + 0.7, zm + 7.5, COLORS.BLACK, { edges: false });
             } else {
-              // Crisp handleless drawer front with recessed top finger-pull groove (J-pull)
-              opaque.addBox(x1 - 2.1, y0, z0 + 0.4, x1, y1 - 1.6, z1 - 0.4, COLORS.WHITE_DRAW);
-              opaque.addBox(x1 - 2.1, y1 - 1.6, z0 + 0.4, x1 - 0.6, y1, z1 - 0.4, COLORS.WHITE_BACK, { edges: false, ao: 0.80 });
+              opaque.addBox(x1 - 2.1 + slide, y0, z0 + 0.4, x1 + slide, y1 - 1.6, z1 - 0.4, COLORS.WHITE_DRAW);
+              opaque.addBox(x1 - 2.1 + slide, y1 - 1.6, z0 + 0.4, x1 - 0.6 + slide, y1, z1 - 0.4, COLORS.WHITE_BACK, { edges: false, ao: 0.80 });
               const zm = (z0 + z1) / 2;
-              opaque.addBox(x1 - 0.7, y1 - 1.5, zm - 9.0, x1 + 0.05, y1 - 0.3, zm + 9.0, COLORS.SWITCH_BASE, { edges: false, ao: 0.75 });
+              opaque.addBox(x1 - 0.7 + slide, y1 - 1.5, zm - 9.0, x1 + 0.05 + slide, y1 - 0.3, zm + 9.0, COLORS.SWITCH_BASE, { edges: false, ao: 0.75 });
             }
           } else {
-            opaque.addBox(x1 - 2.0, y0, z0 + 0.3, x1, y0 + 2.8, z1 - 0.3, COLORS.WHITE_DRAW);
-            opaque.addBox(x1 - 2.0, y1 - 2.8, z0 + 0.3, x1, y1, z1 - 0.3, COLORS.WHITE_DRAW);
-            opaque.addBox(x1 - 2.0, y0 + 2.8, z0 + 0.3, x1, y1 - 2.8, z0 + 3.2, COLORS.WHITE_DRAW);
-            opaque.addBox(x1 - 2.0, y0 + 2.8, z1 - 3.2, x1, y1 - 2.8, z1 - 0.3, COLORS.WHITE_DRAW);
-            trans.addBox(x1 - 1.2, y0 + 2.8, z0 + 3.2, x1 - 0.4, y1 - 2.8, z1 - 3.2, COLORS.GLASS);
+            opaque.addBox(x1 - 2.0 + slide, y0, z0 + 0.3, x1 + slide, y0 + 2.8, z1 - 0.3, COLORS.WHITE_DRAW);
+            opaque.addBox(x1 - 2.0 + slide, y1 - 2.8, z0 + 0.3, x1 + slide, y1, z1 - 0.3, COLORS.WHITE_DRAW);
+            opaque.addBox(x1 - 2.0 + slide, y0 + 2.8, z0 + 0.3, x1 + slide, y1 - 2.8, z0 + 3.2, COLORS.WHITE_DRAW);
+            opaque.addBox(x1 - 2.0 + slide, y0 + 2.8, z1 - 3.2, x1 + slide, y1 - 2.8, z1 - 0.3, COLORS.WHITE_DRAW);
+            trans.addBox(x1 - 1.2 + slide, y0 + 2.8, z0 + 3.2, x1 - 0.4 + slide, y1 - 2.8, z1 - 3.2, COLORS.GLASS);
           }
         } else {
-          opaque.addBox(x0 + 1.0, y0 + 0.4, z0 + 2.2, x1 - 1.0, y1 - 1.2, z1 - 2.3, COLORS.WHITE_INNER, { inner: true, ao: 0.92 });
+          opaque.addBox(x0 + 1.0, y0 + 0.4, z0 + 2.2 + slide*0.7, x1 - 1.0, y1 - 1.2, z1 - 2.3 + slide*0.7, COLORS.WHITE_INNER, { inner: true, ao: 0.92 });
           if (item.type === 'drawer') {
-            opaque.addBox(x0 + 0.4, y0, z1 - 2.1, x1 - 0.4, y1 - 1.6, z1, COLORS.WHITE_DRAW);
-            opaque.addBox(x0 + 0.4, y1 - 1.6, z1 - 2.1, x1 - 0.4, y1, z1 - 0.6, COLORS.WHITE_BACK, { edges: false, ao: 0.80 });
+            opaque.addBox(x0 + 0.4, y0, z1 - 2.1 + slide*0.7, x1 - 0.4, y1 - 1.6, z1 + slide*0.7, COLORS.WHITE_DRAW);
+            opaque.addBox(x0 + 0.4, y1 - 1.6, z1 - 2.1 + slide*0.7, x1 - 0.4, y1, z1 - 0.6 + slide*0.7, COLORS.WHITE_BACK, { edges: false, ao: 0.80 });
             const xm = (x0 + x1) / 2;
-            opaque.addBox(xm - 8.0, y1 - 1.5, z1 - 0.7, xm + 8.0, y1 - 0.3, z1 + 0.05, COLORS.SWITCH_BASE, { edges: false, ao: 0.75 });
+            opaque.addBox(xm - 8.0, y1 - 1.5, z1 - 0.7 + slide*0.7, xm + 8.0, y1 - 0.3, z1 + 0.05 + slide*0.7, COLORS.SWITCH_BASE, { edges: false, ao: 0.75 });
             if (item.pull === 'black') {
               const ym = (y0 + y1) / 2;
-              opaque.addBox(xm - 6.5, ym - 0.65, z1, xm + 6.5, ym + 0.65, z1 + 1.8, COLORS.BLACK, { edges: false });
+              opaque.addBox(xm - 6.5, ym - 0.65, z1 + slide*0.7, xm + 6.5, ym + 0.65, z1 + 1.8 + slide*0.7, COLORS.BLACK, { edges: false });
             }
           } else {
-            opaque.addBox(x0 + 0.3, y0, z1 - 2.0, x1 - 0.3, y0 + 2.8, z1, COLORS.WHITE_DRAW);
-            opaque.addBox(x0 + 0.3, y1 - 2.8, z1 - 2.0, x1 - 0.3, y1, z1, COLORS.WHITE_DRAW);
-            opaque.addBox(x0 + 0.3, y0 + 2.8, z1 - 2.0, x0 + 3.2, y1 - 2.8, z1, COLORS.WHITE_DRAW);
-            opaque.addBox(x1 - 3.2, y0 + 2.8, z1 - 2.0, x1 - 0.3, y1 - 2.8, z1, COLORS.WHITE_DRAW);
-            trans.addBox(x0 + 3.2, y0 + 2.8, z1 - 1.2, x1 - 3.2, y1 - 2.8, z1 - 0.4, COLORS.GLASS);
+            opaque.addBox(x0 + 0.3, y0, z1 - 2.0 + slide*0.7, x1 - 0.3, y0 + 2.8, z1 + slide*0.7, COLORS.WHITE_DRAW);
+            opaque.addBox(x0 + 0.3, y1 - 2.8, z1 - 2.0 + slide*0.7, x1 - 0.3, y1, z1 + slide*0.7, COLORS.WHITE_DRAW);
+            opaque.addBox(x0 + 0.3, y0 + 2.8, z1 - 2.0 + slide*0.7, x0 + 3.2, y1 - 2.8, z1 + slide*0.7, COLORS.WHITE_DRAW);
+            opaque.addBox(x1 - 3.2, y0 + 2.8, z1 - 2.0 + slide*0.7, x1 - 0.3, y1 - 2.8, z1 + slide*0.7, COLORS.WHITE_DRAW);
+            trans.addBox(x0 + 3.2, y0 + 2.8, z1 - 1.2 + slide*0.7, x1 - 3.2, y1 - 2.8, z1 - 0.4 + slide*0.7, COLORS.GLASS);
           }
         }
       } else if (item.type === 'felt_tray') {
@@ -1611,7 +1921,7 @@
         const dTh = 1.9;
         const dy0 = ty0 + 0.3, dy1 = ty1 - 0.3;
         const ym = (dy0 + dy1) / 2;
-        const ang = state.topDoorMode === 1 ? (52 * Math.PI / 180) : 0; // 0 = Closed (L/R), 52° = Swung Open Left & Right!
+        const ang = state.animTopAngle; // Smoothly animated 0° -> 55° Left/Right hinge swing!
         const ca = Math.cos(ang), sa = Math.sin(ang);
 
         // Paired Left/Right double doors on Left/Corner face (x = DL, opening toward +X)
@@ -1697,6 +2007,94 @@
       targetMesh.addBox(DL + 0.2, 0.5, DR + 0.3, DL + 0.2 + dThick, H - 0.5, DIM.LEFT_Z0 - 0.3, dc);
       targetMesh.addBox(DIM.CORNER_TOWER_X0 + 0.3, 0.5, DR + 0.2, DIM.RIGHT_X0 - 0.3, H - 0.5, DR + 0.2 + dThick, dc);
       targetMesh.addBox(DIM.RIGHT_X0 + 0.3, 0.5, DR + 0.2, DIM.RIGHT_W - 0.3, H - 0.5, DR + 0.2 + dThick, dc);
+    }
+
+    // =========================================================================
+    // OPTIONAL 👕 CLOTHES & STORAGE PREVIEW (helps family visualize real scale!)
+    // =========================================================================
+    if (state.showClothes) {
+      const palette = [
+        [0.20, 0.27, 0.36, 1.0], // Navy
+        [0.84, 0.80, 0.74, 1.0], // Cream
+        [0.44, 0.49, 0.43, 1.0], // Sage
+        [0.24, 0.24, 0.26, 1.0], // Charcoal
+        [0.68, 0.56, 0.44, 1.0], // Camel
+        [0.36, 0.45, 0.56, 1.0], // Denim
+      ];
+      // Hanging clothes helper along a Z rod
+      const hangAlongZ = (rodY, zStart, zEnd, dropH) => {
+        const span = zEnd - zStart - 10;
+        const n = Math.max(4, Math.min(9, Math.floor(span / 8.5)));
+        for (let i = 0; i < n; i++) {
+          const zc = zStart + 6 + (i + 0.5) * (span / n);
+          const col = palette[(i * 7 + Math.round(rodY)) % palette.length];
+          const gh = Math.min(dropH, 68 + (i % 3) * 8);
+          opaque.addBox(12, rodY - 4 - gh, zc - 2.3, 50, rodY - 4, zc + 2.3, col, { edges: false, obj: false, ao: 0.94 });
+        }
+      };
+      // Folded sweater stack helper on a shelf
+      const foldedStack = (xA, xB, yTop, zA, zB, seed) => {
+        const w = xB - xA, d = zB - zA;
+        if (w < 18 || d < 18) return;
+        const padX = Math.min(6, w * 0.14);
+        const padZ = Math.min(5, d * 0.14);
+        const cols = w > 48 ? 2 : 1;
+        const colW = (w - padX * (cols + 1)) / cols;
+        for (let cIdx = 0; cIdx < cols; cIdx++) {
+          const sx0 = xA + padX + cIdx * (colW + padX);
+          const sx1 = sx0 + colW;
+          let cy = yTop + 0.2;
+          const layers = 2 + ((seed + cIdx) % 2);
+          for (let l = 0; l < layers; l++) {
+            const lh = 4.6;
+            const col = palette[(seed + cIdx * 3 + l) % palette.length];
+            opaque.addBox(sx0 + l*0.4, cy, zA + padZ, sx1 - l*0.4, cy + lh, zB - padZ, col, { edges: false, obj: false, ao: 0.96 });
+            cy += lh + 0.4;
+          }
+        }
+      };
+
+      // Left bay rods & shelves
+      const leftFloorY = v.left.reduce((m, it) => (it.type === 'shelf' || it.type === 'glass_shelf' || it.type === 'smoked_glass_shelf') && it.y < 120 ? Math.max(m, it.y + 4) : m, Y_BOT + 4);
+      for (const it of v.left) {
+        if (it.type === 'rod') {
+          const ry = Math.min(it.y, Y_TOP - 8);
+          hangAlongZ(ry, LZ0 + 2, LZ1 - 2, Math.max(40, ry - leftFloorY - 8));
+        } else if (it.type === 'shelf' && it.y > 100) {
+          foldedStack(8, DL - 6, Math.min(it.y, Y_TOP - 10) + T, LZ0 + 6, LZ1 - 6, Math.round(it.y));
+        }
+      }
+      // Corner hanging rods
+      for (let i = 0; i < v.cornerRod.length; i++) {
+        const ry = Math.min(v.cornerRod[i], Y_TOP - 8);
+        const drop = v.cornerRod.length > 1 ? 74 : 115;
+        hangAlongZ(ry, 12, DIM.LEFT_Z0 - 6, drop);
+      }
+      // Middle-right open poličky folded stacks
+      for (const rawSy of v.cornerShelves) {
+        const sy = Math.min(rawSy, Y_TOP - 14);
+        foldedStack(DIM.CORNER_TOWER_X0 + T + 1, DIM.RIGHT_X0 - T - 1, sy + T, 4, DR - 4, Math.round(sy));
+      }
+      // Far-right open poličky & shoe trays
+      for (const it of v.right) {
+        if (it.type === 'shelf') {
+          const sy = Math.min(it.y, Y_TOP - 10);
+          foldedStack(DIM.RIGHT_X0 + T + 1, DIM.RIGHT_W - T - 1, sy + T, 4, DR - 4, Math.round(sy) + 2);
+        } else if (it.type === 'shoe_shelf') {
+          // Two minimalist pairs of sneakers on angled tray
+          for (let p = 0; p < 2; p++) {
+            const bx = DIM.RIGHT_X0 + 8 + p * 23;
+            opaque.addBox(bx, it.y + 1.5, 8, bx + 8.5, it.y + 8.5, DR - 6, [0.93,0.93,0.92,1], { edges: false, obj: false });
+            opaque.addBox(bx + 10, it.y + 1.5, 8, bx + 18.5, it.y + 8.5, DR - 6, [0.93,0.93,0.92,1], { edges: false, obj: false });
+          }
+        }
+      }
+      // Carry-on suitcase & storage boxes inside open top box
+      if (DIM.SEPARATE_TOP && state.topDoorMode > 0) {
+        const ty = DIM.MAIN_H + 0.5 + T;
+        opaque.addBox(12, ty + 0.4, DIM.LEFT_Z0 + 8, 48, ty + 32, DIM.LEFT_Z0 + 36, [0.30,0.34,0.40,1], { obj: false });
+        opaque.addBox(DIM.RIGHT_X0 + 6, ty + 0.4, 5, DIM.RIGHT_X0 + 28, ty + 24, DR - 5, [0.80,0.75,0.68,1], { obj: false });
+      }
     }
 
     sceneMeshes = { floor: floorMesh.upload(), opaque: opaque.upload(), trans: trans.upload() };
@@ -1812,11 +2210,27 @@
 
   function render() {
     resize();
+    // Smooth camera damping
     const k = 0.14;
     state.yaw += (state.tYaw - state.yaw) * k;
     state.pitch += (state.tPitch - state.pitch) * k;
     state.dist += (state.tDist - state.dist) * k;
     for (let i = 0; i < 3; i++) state.target[i] += (state.tTarget[i] - state.target[i]) * k;
+
+    // Smooth 3D animations for swinging L/R top cabinet doors & sliding drawers!
+    const targetTopAngle = state.topDoorMode === 1 ? (55 * Math.PI / 180) : 0;
+    let needRebuild = false;
+    if (Math.abs(state.animTopAngle - targetTopAngle) > 0.004) {
+      state.animTopAngle += (targetTopAngle - state.animTopAngle) * 0.18;
+      if (Math.abs(state.animTopAngle - targetTopAngle) <= 0.004) state.animTopAngle = targetTopAngle;
+      needRebuild = true;
+    }
+    if (Math.abs(state.animDrawerPull - state.targetDrawerPull) > 0.004) {
+      state.animDrawerPull += (state.targetDrawerPull - state.animDrawerPull) * 0.18;
+      if (Math.abs(state.animDrawerPull - state.targetDrawerPull) <= 0.004) state.animDrawerPull = state.targetDrawerPull;
+      needRebuild = true;
+    }
+    if (needRebuild) buildScene();
 
     const cp = Math.cos(state.pitch), sp = Math.sin(state.pitch);
     const sy = Math.sin(state.yaw), cy = Math.cos(state.yaw);
@@ -1962,22 +2376,149 @@
     state.tDist = Math.max(150, Math.min(720, state.tDist * (1 + e.deltaY * 0.0012)));
   }, { passive: false });
 
+  function syncCustomizerUIFromState() {
+    const c = state.custom;
+    document.getElementById('c-draw-val').textContent = c.leftDrawers;
+    document.getElementById('c-draw-style').value = c.drawerStyle;
+    document.getElementById('c-left-top').value = c.leftTop;
+    document.getElementById('c-corner').value = c.cornerMode;
+    document.getElementById('c-mid-val').textContent = c.midShelves;
+    document.getElementById('c-right-style').value = c.rightStyle;
+    document.getElementById('c-right-val').textContent = c.rightShelves;
+    document.getElementById('c-right-count-row').style.display = c.rightStyle === 'shelves' ? '' : 'none';
+    document.getElementById('c-height').value = String(state.heightIdx);
+    const bBtn = document.getElementById('c-bridge');
+    bBtn.textContent = c.bridgeOverDoor ? 'ON (Over Door)' : 'OFF';
+    bBtn.classList.toggle('active', c.bridgeOverDoor);
+    document.getElementById('c-rdepth').value = c.rightDepth;
+    document.getElementById('c-rdepth-val').textContent = `${c.rightDepth} cm`;
+    document.getElementById('c-rlen').value = c.rightLen;
+    document.getElementById('c-rlen-val').textContent = `${Number(c.rightLen).toFixed(1)} cm`;
+    document.getElementById('c-pull-range').value = Math.round(state.targetDrawerPull * 100);
+    document.getElementById('c-pull-val').textContent = `${Math.round(state.targetDrawerPull * 100)}%`;
+    document.querySelectorAll('.hw-pill').forEach(p => p.classList.toggle('active', p.dataset.hw === c.hardware));
+    document.getElementById('btn-clothes').classList.toggle('active', state.showClothes);
+    document.getElementById('btn-pulldrawers').classList.toggle('active', state.targetDrawerPull > 0.1);
+  }
+
+  function inferCustomFromVariation(v) {
+    const drawers = v.left.filter(i => i.type === 'drawer' || i.type === 'glass_drawer');
+    state.custom.leftDrawers = drawers.length;
+    state.custom.drawerStyle = drawers.some(d => d.type === 'glass_drawer') ? 'glass'
+                             : drawers.some(d => d.pull === 'black') ? 'black' : 'white';
+    state.custom.leftTop = v.left.some(i => i.type === 'felt_tray') ? 'felt_tray'
+                         : v.left.some(i => i.type === 'trouser_rack') ? 'trouser'
+                         : v.left.filter(i => i.type === 'rod').length >= 2 ? 'double_rail'
+                         : v.left.filter(i => i.type === 'rod').length === 0 ? 'shelves'
+                         : v.left.some(i => i.type === 'shelf' && i.y > 160) ? 'rail_shelf' : 'rail_only';
+    state.custom.cornerMode = v.cornerRod.length >= 2 ? 'double' : (v.cornerTopShelf ? 'top_shelf' : 'single');
+    state.custom.midShelves = v.cornerShelves.length;
+    state.custom.rightStyle = v.right.some(i => i.type === 'shoe_shelf') ? 'shoes'
+                            : (v.right.length === 4 && v.right.some(i => i.y === 148)) ? 'niche'
+                            : (v.right.length === 4 && v.right.some(i => i.y === 58)) ? 'tall_base' : 'shelves';
+    state.custom.rightShelves = Math.max(3, Math.min(7, v.right.filter(i => i.type === 'shelf').length));
+    state.custom.bridgeOverDoor = !!v.bridgeOverDoor;
+    state.custom.hardware = v.hardware || 'silver';
+    syncCustomizerUIFromState();
+  }
+
   function selectVariation(id) {
     state.varId = id;
-    const v = VARIATIONS.find(x => x.id === id);
+    state.useCustom = false;
+    const v = VARIATIONS.find(x => x.id === id) || VARIATIONS[0];
     state.ledsOn = !!v.defaultLeds;
     document.getElementById('btn-leds').classList.toggle('active', state.ledsOn);
     document.querySelectorAll('.var-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.id === id));
     document.getElementById('detail-title').textContent = v.name;
     document.getElementById('detail-badge').textContent = v.badge || 'Custom';
     document.getElementById('detail-desc').textContent = v.desc;
-    const fm = FIT_MODES[state.fitIdx];
     document.getElementById('detail-sections').innerHTML = `
-      <div class="detail-cell"><div class="detail-cell-k">${fm.leftBayLabel}</div><div class="detail-cell-v">${v.summary.left}</div></div>
+      <div class="detail-cell"><div class="detail-cell-k">Left (75×58)</div><div class="detail-cell-v">${v.summary.left}</div></div>
       <div class="detail-cell"><div class="detail-cell-k">Corner</div><div class="detail-cell-v">${v.summary.corner}</div></div>
-      <div class="detail-cell"><div class="detail-cell-k">${fm.rightBayLabel}</div><div class="detail-cell-v">${v.summary.right}</div></div>
+      <div class="detail-cell"><div class="detail-cell-k">Right (Slim)</div><div class="detail-cell-v">${v.summary.right}</div></div>
     `;
+    inferCustomFromVariation(v);
     buildScene();
+  }
+
+  function applyCustomEdit() {
+    state.useCustom = true;
+    document.querySelectorAll('.var-btn').forEach(btn => btn.classList.remove('active'));
+    syncCustomizerUIFromState();
+    buildScene();
+  }
+
+  function encodeShareHash() {
+    const payload = {
+      v: state.varId,
+      u: state.useCustom ? 1 : 0,
+      c: state.custom,
+      h: state.heightIdx,
+      td: state.topDoorMode,
+      l: state.ledsOn ? 1 : 0,
+      d: state.doorMode,
+      cl: state.showClothes ? 1 : 0,
+      dp: Math.round(state.targetDrawerPull * 100),
+    };
+    const json = JSON.stringify(payload);
+    return '#cfg=' + btoa(unescape(encodeURIComponent(json))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  }
+
+  function tryLoadShareHash() {
+    if (!location.hash.startsWith('#cfg=')) return false;
+    try {
+      let b64 = location.hash.slice(5).replace(/-/g,'+').replace(/_/g,'/');
+      while (b64.length % 4) b64 += '=';
+      const data = JSON.parse(decodeURIComponent(escape(atob(b64))));
+      if (data.v) state.varId = data.v;
+      if (data.c) Object.assign(state.custom, data.c);
+      if (typeof data.h === 'number') state.heightIdx = Math.max(0, Math.min(HEIGHT_MODES.length - 1, data.h));
+      if (typeof data.td === 'number') {
+        state.topDoorMode = data.td;
+        state.animTopAngle = data.td === 1 ? (55 * Math.PI / 180) : 0;
+      }
+      state.ledsOn = !!data.l;
+      if (typeof data.d === 'number') state.doorMode = data.d;
+      state.showClothes = !!data.cl;
+      if (typeof data.dp === 'number') {
+        state.targetDrawerPull = data.dp / 100;
+        state.animDrawerPull = state.targetDrawerPull;
+      }
+      state.useCustom = !!data.u;
+      document.getElementById('btn-leds').classList.toggle('active', state.ledsOn);
+      document.getElementById('btn-doors').textContent = ['Doors: Open', 'Doors: Glass', 'Doors: Closed'][state.doorMode];
+      document.getElementById('btn-doors').classList.toggle('active', state.doorMode > 0);
+      if (!state.useCustom) {
+        selectVariation(state.varId);
+        // Restore overrides after selectVariation
+        state.ledsOn = !!data.l;
+        document.getElementById('btn-leds').classList.toggle('active', state.ledsOn);
+      } else {
+        syncCustomizerUIFromState();
+        buildScene();
+        setSideTab('custom');
+      }
+      document.getElementById('share-banner').classList.add('show');
+      setTimeout(() => document.getElementById('share-banner').classList.remove('show'), 7000);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  async function copyShareLink() {
+    const hash = encodeShareHash();
+    try { history.replaceState(null, '', hash); } catch {}
+    const url = location.origin + location.pathname + hash;
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast('Share link copied! Send to family or paste in chat');
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = url; document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta);
+      showToast('Share link copied!');
+    }
   }
 
   function renderVariationLists() {
@@ -1993,21 +2534,102 @@
     }
   }
 
-  document.getElementById('btn-fit').addEventListener('click', () => {
-    state.fitIdx = (state.fitIdx + 1) % FIT_MODES.length;
-    selectVariation(state.varId);
-    showToast(FIT_MODES[state.fitIdx].label);
-  });
-  document.getElementById('btn-height').addEventListener('click', () => {
-    state.heightIdx = (state.heightIdx + 1) % HEIGHT_MODES.length;
+  document.getElementById('btn-clothes').addEventListener('click', () => {
+    state.showClothes = !state.showClothes;
+    document.getElementById('btn-clothes').classList.toggle('active', state.showClothes);
     buildScene();
-    showToast(HEIGHT_MODES[state.heightIdx].label);
+    showToast(state.showClothes ? 'Clothes & shoes preview ON' : 'Empty wardrobe view');
+  });
+  document.getElementById('btn-pulldrawers').addEventListener('click', () => {
+    state.targetDrawerPull = state.targetDrawerPull > 0.1 ? 0 : 1;
+    syncCustomizerUIFromState();
+    showToast(state.targetDrawerPull > 0.1 ? 'Sliding drawers open!' : 'Closing drawers');
   });
   document.getElementById('btn-topdoors').addEventListener('click', () => {
     state.topDoorMode = (state.topDoorMode + 1) % 3;
     buildScene();
-    const msgs = ['Top Box: Closed (L/R double doors)', 'Top Box: Swung Open Left & Right!', 'Top Box: Inside Only (no doors)'];
+    const msgs = ['Top Box: Closed (L/R double doors)', 'Top Box: Swinging Open Left & Right!', 'Top Box: Inside Only (no doors)'];
     showToast(msgs[state.topDoorMode]);
+  });
+  document.getElementById('btn-share').addEventListener('click', copyShareLink);
+  document.getElementById('btn-cust-share').addEventListener('click', copyShareLink);
+
+  // Live Customizer Controls Wiring
+  document.getElementById('c-draw-minus').addEventListener('click', () => {
+    state.custom.leftDrawers = Math.max(0, state.custom.leftDrawers - 1);
+    applyCustomEdit();
+  });
+  document.getElementById('c-draw-plus').addEventListener('click', () => {
+    state.custom.leftDrawers = Math.min(6, state.custom.leftDrawers + 1);
+    applyCustomEdit();
+  });
+  document.getElementById('c-draw-style').addEventListener('change', e => {
+    state.custom.drawerStyle = e.target.value;
+    applyCustomEdit();
+  });
+  document.getElementById('c-left-top').addEventListener('change', e => {
+    state.custom.leftTop = e.target.value;
+    applyCustomEdit();
+  });
+  document.getElementById('c-pull-range').addEventListener('input', e => {
+    state.targetDrawerPull = Number(e.target.value) / 100;
+    state.animDrawerPull = state.targetDrawerPull;
+    syncCustomizerUIFromState();
+    buildScene();
+  });
+  document.getElementById('c-corner').addEventListener('change', e => {
+    state.custom.cornerMode = e.target.value;
+    applyCustomEdit();
+  });
+  document.getElementById('c-mid-minus').addEventListener('click', () => {
+    state.custom.midShelves = Math.max(3, state.custom.midShelves - 1);
+    applyCustomEdit();
+  });
+  document.getElementById('c-mid-plus').addEventListener('click', () => {
+    state.custom.midShelves = Math.min(7, state.custom.midShelves + 1);
+    applyCustomEdit();
+  });
+  document.getElementById('c-right-style').addEventListener('change', e => {
+    state.custom.rightStyle = e.target.value;
+    applyCustomEdit();
+  });
+  document.getElementById('c-right-minus').addEventListener('click', () => {
+    state.custom.rightShelves = Math.max(3, state.custom.rightShelves - 1);
+    applyCustomEdit();
+  });
+  document.getElementById('c-right-plus').addEventListener('click', () => {
+    state.custom.rightShelves = Math.min(7, state.custom.rightShelves + 1);
+    applyCustomEdit();
+  });
+  document.getElementById('c-height').addEventListener('change', e => {
+    state.heightIdx = Number(e.target.value);
+    applyCustomEdit();
+  });
+  document.getElementById('c-bridge').addEventListener('click', () => {
+    state.custom.bridgeOverDoor = !state.custom.bridgeOverDoor;
+    applyCustomEdit();
+  });
+  document.getElementById('c-rdepth').addEventListener('input', e => {
+    state.custom.rightDepth = Number(e.target.value);
+    applyCustomEdit();
+  });
+  document.getElementById('c-rlen').addEventListener('input', e => {
+    state.custom.rightLen = Number(e.target.value);
+    applyCustomEdit();
+  });
+  document.querySelectorAll('.hw-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.custom.hardware = btn.dataset.hw;
+      applyCustomEdit();
+    });
+  });
+  document.getElementById('btn-cust-reset').addEventListener('click', () => {
+    state.custom.rightDepth = 38.0;
+    state.custom.rightLen = 166.4;
+    state.heightIdx = 0;
+    state.targetDrawerPull = 0;
+    selectVariation(state.varId);
+    showToast('Reset to preset');
   });
   document.getElementById('btn-dims').addEventListener('click', e => {
     state.showDims = !state.showDims;
@@ -2327,18 +2949,20 @@
   }
 
   function buildTextBrief() {
-    const v = VARIATIONS.find(x => x.id === state.varId) || VARIATIONS[0];
+    const v = getActiveVariation();
     const b = getBriefFields();
     const labels = drawState.items.filter(i => i.type === 'text').map(i => i.text);
+    const shareUrl = location.origin + location.pathname + encodeShareHash();
     const lines = [
-      `Next White Corner Wardrobe Design Request (Right wall: 170 max to 9×9 switch, 181 to 96×202 door, 261 cm ceiling)`,
-      `Wardrobe size: ${DIM.LEFT_W} × ${DIM.RIGHT_W} × ${DIM.H} cm (${FIT_MODES[state.fitIdx].label}, ${HEIGHT_MODES[state.heightIdx].label})`,
-      `Starting from: ${v.name} | LEDs: ${state.ledsOn ? 'ON' : 'OFF'} | Doors: ${['Open','Glass','Closed'][state.doorMode]}`,
+      `White Corner Wardrobe Design (Right wall: 170 max to 9×9 switch, 181 to 96×202 door, 261 cm ceiling)`,
+      `Size: Left ${DIM.LEFT_W}×${DIM.D_L} cm · Right ${DIM.RIGHT_W.toFixed(1)}×${DIM.D_R} cm · ${HEIGHT_MODES[state.heightIdx].label}`,
+      `Layout: ${v.name} | Over-door bridge: ${v.bridgeOverDoor ? 'YES' : 'NO'} | LEDs: ${state.ledsOn ? 'ON' : 'OFF'}`,
+      `3D Share Link: ${shareUrl}`,
     ];
-    if (b.main) lines.push(`\nWhat I want:\n${b.main}`);
-    if (b.left) lines.push(`- Left bay (75 cm): ${b.left}`);
+    if (b.main) lines.push(`\nNotes:\n${b.main}`);
+    if (b.left) lines.push(`- Left bay: ${b.left}`);
     if (b.corner) lines.push(`- Corner section: ${b.corner}`);
-    if (b.right) lines.push(`- Right bay (50 cm): ${b.right}`);
+    if (b.right) lines.push(`- Right bay: ${b.right}`);
     if (b.quickNote && b.quickNote !== b.main) lines.push(`- Extra note: ${b.quickNote}`);
     if (labels.length) lines.push(`- Labels placed on 3D view: ${labels.join(', ')}`);
     return lines.join('\n');
@@ -2407,20 +3031,22 @@
   }
 
   function setSideTab(tab) {
-    const isBrief = tab === 'brief';
-    document.getElementById('tab-layouts').classList.toggle('active', !isBrief);
-    document.getElementById('tab-brief').classList.toggle('active', isBrief);
-    document.getElementById('panel-layouts').classList.toggle('active', !isBrief);
-    document.getElementById('panel-brief').classList.toggle('active', isBrief);
-    document.getElementById('btn-write-nav').classList.toggle('active', isBrief);
-    if (isBrief) setTimeout(() => document.getElementById('brief-main').focus(), 20);
+    document.getElementById('tab-layouts').classList.toggle('active', tab === 'layouts');
+    document.getElementById('tab-custom').classList.toggle('active', tab === 'custom');
+    document.getElementById('tab-brief').classList.toggle('active', tab === 'brief');
+    document.getElementById('panel-layouts').classList.toggle('active', tab === 'layouts');
+    document.getElementById('panel-custom').classList.toggle('active', tab === 'custom');
+    document.getElementById('panel-brief').classList.toggle('active', tab === 'brief');
+    document.getElementById('btn-customize-nav').classList.toggle('active', tab === 'custom');
+    if (tab === 'brief') setTimeout(() => document.getElementById('brief-main').focus(), 20);
   }
 
   document.getElementById('tab-layouts').addEventListener('click', () => setSideTab('layouts'));
+  document.getElementById('tab-custom').addEventListener('click', () => setSideTab('custom'));
   document.getElementById('tab-brief').addEventListener('click', () => setSideTab('brief'));
-  document.getElementById('btn-write-nav').addEventListener('click', () => {
-    const isCurrentlyBrief = document.getElementById('panel-brief').classList.contains('active');
-    setSideTab(isCurrentlyBrief ? 'layouts' : 'brief');
+  document.getElementById('btn-customize-nav').addEventListener('click', () => {
+    const isCustom = document.getElementById('panel-custom').classList.contains('active');
+    setSideTab(isCustom ? 'layouts' : 'custom');
   });
 
   ['note-input', 'brief-main', 'brief-left', 'brief-corner', 'brief-right'].forEach(id => {
@@ -2463,6 +3089,7 @@
 
   document.getElementById('btn-brief-copy-img').addEventListener('click', copyCompositePng);
   document.getElementById('btn-brief-save-img').addEventListener('click', saveCompositePng);
+  document.getElementById('btn-cust-png').addEventListener('click', saveCompositePng);
   document.getElementById('btn-brief-clear').addEventListener('click', () => {
     ['note-input', 'brief-main', 'brief-left', 'brief-corner', 'brief-right'].forEach(id => {
       document.getElementById(id).value = '';
@@ -2518,7 +3145,9 @@
   loadBriefFromStorage();
   updateStampsPreview();
   renderVariationLists();
-  selectVariation('v1_balanced');
+  if (!tryLoadShareHash()) {
+    selectVariation('v1_balanced');
+  }
   requestAnimationFrame(render);
 })();
 </script>
