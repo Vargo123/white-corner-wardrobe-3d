@@ -287,15 +287,22 @@
 
     <aside class="sidebar">
       <div class="side-tabs">
-        <button id="tab-layouts" class="side-tab active">18 Presets</button>
+        <button id="tab-layouts" class="side-tab active">21 Presets</button>
         <button id="tab-custom" class="side-tab">🛠️ Customize</button>
         <button id="tab-brief" class="side-tab">📝 Notes</button>
       </div>
 
-      <!-- Panel 1: 18 Tailored Variations -->
+      <!-- Panel 1: Tailored Variations -->
       <div id="panel-layouts" class="side-panel active">
         <div class="list-scroll">
           <div>
+            <div class="group-head">
+              <span class="group-title">★ Recommended — Max Vešiaky + Long Coats</span>
+              <span class="group-count">Top 3</span>
+            </div>
+            <div id="hanger-list" class="var-grid"></div>
+          </div>
+          <div class="divider">
             <div class="group-head">
               <span class="group-title">Part 1 — Clean Classics (1–9)</span>
               <span class="group-count">210 + 50 cm</span>
@@ -376,6 +383,14 @@
                 <button id="c-mid-minus" class="step-btn">−</button>
                 <span id="c-mid-val" class="step-num">5</span>
                 <button id="c-mid-plus" class="step-btn">+</button>
+              </div>
+            </div>
+            <div class="cust-row">
+              <span class="cust-label">Middle šuflíky (38 cm)</span>
+              <div class="stepper">
+                <button id="c-middraw-minus" class="step-btn">−</button>
+                <span id="c-middraw-val" class="step-num">0</span>
+                <button id="c-middraw-plus" class="step-btn">+</button>
               </div>
             </div>
             <div class="cust-row">
@@ -562,6 +577,103 @@
   // 9 TAILORED VARIATIONS (210 Main + 50 L/R Top Box · Right = Poličky Only!)
   // =========================================================================
   const VARIATIONS = [
+    // --- ★ RECOMMENDED: MAX VEŠIAKY (HANGERS) + LONG COATS + ŠUFLÍKY ---
+    {
+      id: 'h1_max_vesiaky_mid_drawers',
+      group: 'hanger',
+      badge: '★ Best Pick',
+      name: '★ H1. Max Vešiaky + Long Coats + 3 Middle Šuflíky',
+      short: 'Left = double hanging (2×75cm), Corner = long coats (185cm), Mid = 3 šuflíky, Door = poličky only',
+      desc: 'Built around your 3 priorities: frees the ENTIRE deep left wall for double-tier hanging (~60 shirts/hoodies/jeans), gives the corner a full 185 cm drop for long winter coats + open luggage floor, tucks 3 slim šuflíky (socks & underwear) into the middle 50×38 cm column, and keeps the column next to the door 100% open poličky.',
+      defaultLeds: false,
+      hardware: 'silver',
+      bridgeOverDoor: false,
+      summary: { left: 'Double hanging (2×75 cm!)', corner: 'Long coats (185cm) + floor', right: 'Mid: 3 šuflíky · Door: poličky' },
+      left: [
+        { type: 'rod', y: 198 },
+        { type: 'shelf', y: 106 },
+        { type: 'rod', y: 98 },
+      ],
+      cornerRod: [198],
+      cornerTopShelf: null,
+      cornerShelves: [175, 140, 105, 70],
+      midDrawers: [
+        { type: 'drawer', y0: 54, h: 14 },
+        { type: 'drawer', y0: 35, h: 17 },
+        { type: 'drawer', y0: 10, h: 23 },
+      ],
+      right: [
+        { type: 'shelf', y: 175 },
+        { type: 'shelf', y: 142 },
+        { type: 'shelf', y: 109 },
+        { type: 'shelf', y: 76 },
+        { type: 'shelf', y: 43 },
+      ]
+    },
+    {
+      id: 'h2_max_vesiaky_over_door',
+      group: 'hanger',
+      badge: '★ Max Space',
+      name: '★ H2. Max Vešiaky + Over-Door 50cm Box + Shoe Base',
+      short: 'Double left hang + long coats corner + 4 mid šuflíky + doorway shoes + over-door box',
+      desc: 'Maximum-capacity hanger-first build: full double hanging on the left, full-height long coat rail in the corner, 4 slim šuflíky + 3 poličky in the middle column, 3 poličky + 3 angled shoe trays right by the door, and the 50 cm L/R top box bridged over the 96 cm door.',
+      defaultLeds: false,
+      hardware: 'silver',
+      bridgeOverDoor: true,
+      summary: { left: 'Double hanging (2×75 cm!)', corner: 'Long coats (185cm) + floor', right: '4 mid šuflíky · Door: poličky + shoes' },
+      left: [
+        { type: 'rod', y: 198 },
+        { type: 'shelf', y: 106 },
+        { type: 'rod', y: 98 },
+      ],
+      cornerRod: [198],
+      cornerTopShelf: null,
+      cornerShelves: [176, 145, 114, 82],
+      midDrawers: [
+        { type: 'drawer', y0: 68, h: 13 },
+        { type: 'drawer', y0: 51, h: 16 },
+        { type: 'drawer', y0: 32, h: 18 },
+        { type: 'drawer', y0: 10, h: 21 },
+      ],
+      right: [
+        { type: 'shelf', y: 175 },
+        { type: 'shelf', y: 142 },
+        { type: 'shelf', y: 109 },
+        { type: 'shelf', y: 76 },
+        { type: 'shoe_shelf', y: 54 },
+        { type: 'shoe_shelf', y: 34 },
+        { type: 'shoe_shelf', y: 14 },
+      ]
+    },
+    {
+      id: 'h3_coat_left_double_corner',
+      group: 'hanger',
+      badge: '★ Pure Right',
+      name: '★ H3. Long Coats Left + 2 Wide Šuflíky + Double Corner Hang',
+      short: 'Left = 152cm long coats + 2 big bottom drawers, Corner = double hang, ALL Right = poličky only',
+      desc: 'Keeps the ENTIRE right wall (both middle and doorway columns) 100% open poličky with zero drawers on the right! Left bay gives 152 cm clear hanging for long coats above 2 wide deep šuflíky (plenty for all socks & underwear), while the corner gives 2 full tiers (~190 cm) of everyday hanging.',
+      defaultLeds: false,
+      hardware: 'silver',
+      bridgeOverDoor: false,
+      summary: { left: 'Long coats (152cm) + 2 big šuflíky', corner: 'Double hanging (~190 cm!)', right: '100% open poličky (6 + 6)' },
+      left: [
+        { type: 'rod', y: 198 },
+        { type: 'shelf', y: 46 },
+        { type: 'drawer', y0: 29, h: 15 },
+        { type: 'drawer', y0: 10, h: 17 },
+      ],
+      cornerRod: [198, 104],
+      cornerTopShelf: null,
+      cornerShelves: [175, 142, 109, 76, 43],
+      right: [
+        { type: 'shelf', y: 175 },
+        { type: 'shelf', y: 142 },
+        { type: 'shelf', y: 109 },
+        { type: 'shelf', y: 76 },
+        { type: 'shelf', y: 43 },
+      ]
+    },
+
     {
       id: 'v1_balanced',
       group: 'custom',
@@ -1124,14 +1236,15 @@
   ];
 
   const state = {
-    varId: 'v1_balanced',
+    varId: 'h1_max_vesiaky_mid_drawers',
     useCustom: false,
     custom: {
-      leftDrawers: 4,
+      leftDrawers: 0,
       drawerStyle: 'white',   // 'white' | 'glass' | 'black'
-      leftTop: 'rail_shelf',  // 'rail_shelf' | 'rail_only' | 'trouser' | 'felt_tray' | 'shelves' | 'double_rail'
-      cornerMode: 'double',   // 'double' | 'single' | 'top_shelf'
-      midShelves: 5,
+      leftTop: 'double_rail', // 'rail_shelf' | 'rail_only' | 'trouser' | 'felt_tray' | 'shelves' | 'double_rail'
+      cornerMode: 'single',   // 'double' | 'single' | 'top_shelf'
+      midShelves: 3,
+      midDrawers: 3,
       rightStyle: 'shelves',  // 'shelves' | 'shoes' | 'niche' | 'tall_base'
       rightShelves: 5,
       bridgeOverDoor: false,
@@ -1224,7 +1337,20 @@
                     : c.cornerMode === 'top_shelf' ? [hMax - 40]
                     : [hMax - 10];
     const cornerTopShelf = c.cornerMode === 'top_shelf' ? (hMax - 32) : null;
-    const cornerShelves = evenShelves(c.midShelves, 10, hMax);
+    // Optional middle-right slim drawers (0..4) + poličky above
+    const mdPresets = { 0: [], 1: [22], 2: [16, 20], 3: [14, 17, 23], 4: [13, 16, 18, 21] };
+    const mdHeights = mdPresets[Math.max(0, Math.min(4, c.midDrawers || 0))] || [];
+    let mY = 10;
+    const midDrawers = [];
+    for (let i = mdHeights.length - 1; i >= 0; i--) {
+      const dh = mdHeights[i];
+      midDrawers.push({ type: c.drawerStyle === 'glass' ? 'glass_drawer' : 'drawer', y0: mY, h: dh, pull: c.drawerStyle === 'black' ? 'black' : undefined });
+      mY += dh + 1.5;
+    }
+    const midCapY = mdHeights.length ? Math.round(mY + 1) : 10;
+    const cornerShelves = mdHeights.length
+      ? [...evenShelves(Math.max(2, c.midShelves), midCapY + 2, hMax), midCapY]
+      : evenShelves(c.midShelves, 10, hMax);
 
     let right = [];
     if (c.rightStyle === 'shelves') {
@@ -1270,6 +1396,7 @@
       cornerRod,
       cornerTopShelf,
       cornerShelves,
+      midDrawers,
       right,
     };
   }
@@ -1713,8 +1840,9 @@
     const LZ0 = DIM.LEFT_Z0 + T + 0.1, LZ1 = DIM.LEFT_W - T - 0.1;
     const drawBayItem = (bay, item) => {
       const isLeft = bay === 'left';
-      const x0 = isLeft ? 1.2 : DIM.RIGHT_X0 + T + 0.1;
-      const x1 = isLeft ? DL - 0.6 : DIM.RIGHT_W - T - 0.1;
+      const isMid = bay === 'mid';
+      const x0 = isLeft ? 1.2 : (isMid ? DIM.CORNER_TOWER_X0 + T + 0.1 : DIM.RIGHT_X0 + T + 0.1);
+      const x1 = isLeft ? DL - 0.6 : (isMid ? DIM.RIGHT_X0 - T - 0.1 : DIM.RIGHT_W - T - 0.1);
       const z0 = isLeft ? LZ0 : 1.2;
       const z1 = isLeft ? LZ1 : DR - 0.6;
 
@@ -1866,6 +1994,9 @@
     for (const rawSy of v.cornerShelves) {
       const sy = Math.min(rawSy, Y_TOP - 14);
       opaque.addBox(DIM.CORNER_TOWER_X0 + T + 0.1, sy, 1.2, DIM.RIGHT_X0 - T - 0.1, sy + T, DR - 0.6, COLORS.WHITE_INNER, { inner: true });
+    }
+    if (v.midDrawers && v.midDrawers.length) {
+      for (const md of v.midDrawers) drawBayItem('mid', md);
     }
     for (const item of v.right) drawBayItem('right', item);
 
@@ -2054,20 +2185,23 @@
         }
       };
 
-      // Left bay rods & shelves
-      const leftFloorY = v.left.reduce((m, it) => (it.type === 'shelf' || it.type === 'glass_shelf' || it.type === 'smoked_glass_shelf') && it.y < 120 ? Math.max(m, it.y + 4) : m, Y_BOT + 4);
+      // Left bay rods & shelves (each rod computes exact clear drop to nearest obstacle below it!)
       for (const it of v.left) {
         if (it.type === 'rod') {
           const ry = Math.min(it.y, Y_TOP - 8);
-          hangAlongZ(ry, LZ0 + 2, LZ1 - 2, Math.max(40, ry - leftFloorY - 8));
-        } else if (it.type === 'shelf' && it.y > 100) {
+          const floorBelow = v.left.reduce((m, o) => {
+            const oy = o.type === 'drawer' || o.type === 'glass_drawer' ? (o.y0 + o.h) : (o.y || 0);
+            return (oy < ry - 18) ? Math.max(m, oy + 3) : m;
+          }, Y_BOT + 3);
+          hangAlongZ(ry, LZ0 + 2, LZ1 - 2, Math.max(48, Math.min(130, ry - floorBelow - 6)));
+        } else if (it.type === 'shelf' && it.y > 125) {
           foldedStack(8, DL - 6, Math.min(it.y, Y_TOP - 10) + T, LZ0 + 6, LZ1 - 6, Math.round(it.y));
         }
       }
-      // Corner hanging rods
+      // Corner hanging rods (longer coats when single tall rail!)
       for (let i = 0; i < v.cornerRod.length; i++) {
         const ry = Math.min(v.cornerRod[i], Y_TOP - 8);
-        const drop = v.cornerRod.length > 1 ? 74 : 115;
+        const drop = v.cornerRod.length > 1 ? 74 : 132;
         hangAlongZ(ry, 12, DIM.LEFT_Z0 - 6, drop);
       }
       // Middle-right open poličky folded stacks
@@ -2383,6 +2517,7 @@
     document.getElementById('c-left-top').value = c.leftTop;
     document.getElementById('c-corner').value = c.cornerMode;
     document.getElementById('c-mid-val').textContent = c.midShelves;
+    document.getElementById('c-middraw-val').textContent = c.midDrawers || 0;
     document.getElementById('c-right-style').value = c.rightStyle;
     document.getElementById('c-right-val').textContent = c.rightShelves;
     document.getElementById('c-right-count-row').style.display = c.rightStyle === 'shelves' ? '' : 'none';
@@ -2412,7 +2547,8 @@
                          : v.left.filter(i => i.type === 'rod').length === 0 ? 'shelves'
                          : v.left.some(i => i.type === 'shelf' && i.y > 160) ? 'rail_shelf' : 'rail_only';
     state.custom.cornerMode = v.cornerRod.length >= 2 ? 'double' : (v.cornerTopShelf ? 'top_shelf' : 'single');
-    state.custom.midShelves = v.cornerShelves.length;
+    state.custom.midDrawers = (v.midDrawers || []).length;
+    state.custom.midShelves = state.custom.midDrawers ? Math.max(2, v.cornerShelves.length - 1) : v.cornerShelves.length;
     state.custom.rightStyle = v.right.some(i => i.type === 'shoe_shelf') ? 'shoes'
                             : (v.right.length === 4 && v.right.some(i => i.y === 148)) ? 'niche'
                             : (v.right.length === 4 && v.right.some(i => i.y === 58)) ? 'tall_base' : 'shelves';
@@ -2522,6 +2658,7 @@
   }
 
   function renderVariationLists() {
+    const hangerEl = document.getElementById('hanger-list');
     const customEl = document.getElementById('custom-list');
     const moreEl = document.getElementById('more-list');
     for (const v of VARIATIONS) {
@@ -2530,7 +2667,7 @@
       btn.className = 'var-btn';
       btn.innerHTML = `<div class="var-name">${v.name}</div><div class="var-short">${v.short}</div>`;
       btn.addEventListener('click', () => selectVariation(v.id));
-      (v.group === 'more' ? moreEl : customEl).appendChild(btn);
+      (v.group === 'hanger' ? hangerEl : (v.group === 'more' ? moreEl : customEl)).appendChild(btn);
     }
   }
 
@@ -2587,6 +2724,14 @@
   });
   document.getElementById('c-mid-plus').addEventListener('click', () => {
     state.custom.midShelves = Math.min(7, state.custom.midShelves + 1);
+    applyCustomEdit();
+  });
+  document.getElementById('c-middraw-minus').addEventListener('click', () => {
+    state.custom.midDrawers = Math.max(0, (state.custom.midDrawers || 0) - 1);
+    applyCustomEdit();
+  });
+  document.getElementById('c-middraw-plus').addEventListener('click', () => {
+    state.custom.midDrawers = Math.min(4, (state.custom.midDrawers || 0) + 1);
     applyCustomEdit();
   });
   document.getElementById('c-right-style').addEventListener('change', e => {
@@ -3146,7 +3291,7 @@
   updateStampsPreview();
   renderVariationLists();
   if (!tryLoadShareHash()) {
-    selectVariation('v1_balanced');
+    selectVariation('h1_max_vesiaky_mid_drawers');
   }
   requestAnimationFrame(render);
 })();
