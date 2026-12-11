@@ -43,7 +43,49 @@
     canvas { display: block; width: 100%; height: 100%; touch-action: none; }
     #glCanvas { cursor: grab; }
     #glCanvas:active { cursor: grabbing; }
-    #hudCanvas { position: absolute; inset: 0; pointer-events: none; }
+    #hudCanvas, #drawCanvas { position: absolute; inset: 0; pointer-events: none; }
+    #drawCanvas.drawing { pointer-events: auto; cursor: crosshair; }
+    #drawCanvas.tool-text { cursor: text; }
+    #drawCanvas.tool-eraser { cursor: cell; }
+
+    .draw-bar {
+      position: absolute; top: 10px; left: 10px; right: 10px; z-index: 20;
+      display: none; flex-wrap: wrap; align-items: center; gap: 6px; padding: 7px 9px;
+      background: rgba(255,255,255,0.95); backdrop-filter: blur(8px);
+      border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 4px 16px rgba(0,0,0,0.10);
+    }
+    .draw-bar.open { display: flex; }
+    .draw-sep { width: 1px; height: 20px; background: var(--border); margin: 0 2px; }
+    .color-dot {
+      width: 20px; height: 20px; border-radius: 999px; border: 2px solid transparent;
+      cursor: pointer; padding: 0; transition: transform 100ms ease;
+    }
+    .color-dot:hover { transform: scale(1.12); }
+    .color-dot.active { border-color: #18181b; box-shadow: 0 0 0 2px #fff inset; transform: scale(1.12); }
+    .note-input {
+      flex: 1; min-width: 150px; border: 1px solid var(--border); border-radius: 7px;
+      padding: 5px 8px; font-size: 12px; background: var(--bg); color: var(--fg); outline: none;
+    }
+    .note-input:focus { border-color: var(--primary); background: #fff; }
+    .text-pop {
+      position: absolute; z-index: 30; display: none; align-items: center; gap: 4px;
+      padding: 4px; border-radius: 8px; background: #fff; border: 1.5px solid var(--primary);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.16);
+    }
+    .text-pop.open { display: flex; }
+    .text-pop input {
+      border: 0; outline: none; font-size: 13px; padding: 3px 6px; width: 165px;
+      background: transparent; color: var(--fg);
+    }
+    .toast {
+      position: absolute; bottom: 56px; left: 50%; transform: translateX(-50%); z-index: 35;
+      padding: 7px 13px; border-radius: 999px; background: #18181b; color: #fff;
+      font-size: 12px; font-weight: 500; opacity: 0; pointer-events: none; transition: opacity 180ms ease;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+    }
+    .toast.show { opacity: 1; }
+    .btn-accent { background: #ef4444; color: #fff; border-color: #ef4444; }
+    .btn-accent:hover { background: #dc2626; border-color: #dc2626; }
 
     .hint-badge {
       position: absolute; top: 10px; left: 10px; padding: 5px 9px; border-radius: 7px;
@@ -114,6 +156,7 @@
       <p class="subtitle">185.5 × 160.4 × 201.2 cm · 60.4 cm deep · White Wood</p>
     </div>
     <div class="toolbar">
+      <button id="btn-draw" class="btn">✏️ Draw &amp; Write</button>
       <button id="btn-dims" class="btn active">Dimensions</button>
       <button id="btn-leds" class="btn">Warm LEDs</button>
       <button id="btn-doors" class="btn">Doors: Open</button>
@@ -125,7 +168,40 @@
     <main class="viewport">
       <canvas id="glCanvas"></canvas>
       <canvas id="hudCanvas"></canvas>
-      <div class="hint-badge">Drag to orbit · Scroll / pinch to zoom · Right-drag to pan</div>
+      <canvas id="drawCanvas"></canvas>
+      <div id="hint-badge" class="hint-badge">Drag to orbit · Scroll / pinch to zoom · Click ✏️ Draw &amp; Write to sketch</div>
+
+      <!-- Floating Draw & Write Toolbar -->
+      <div id="draw-bar" class="draw-bar">
+        <button data-tool="pen" class="btn tool-btn active">Pen</button>
+        <button data-tool="line" class="btn tool-btn">Line</button>
+        <button data-tool="box" class="btn tool-btn">Box</button>
+        <button data-tool="text" class="btn tool-btn">Text</button>
+        <button data-tool="eraser" class="btn tool-btn">Eraser</button>
+        <span class="draw-sep"></span>
+        <button data-color="#ef4444" class="color-dot active" style="background:#ef4444" title="Red"></button>
+        <button data-color="#2563eb" class="color-dot" style="background:#2563eb" title="Blue"></button>
+        <button data-color="#16a34a" class="color-dot" style="background:#16a34a" title="Green"></button>
+        <button data-color="#18181b" class="color-dot" style="background:#18181b" title="Black"></button>
+        <span class="draw-sep"></span>
+        <button id="btn-size" class="btn" title="Stroke thickness">Size: M</button>
+        <button id="btn-undo" class="btn">Undo</button>
+        <button id="btn-clear" class="btn">Clear</button>
+        <span class="draw-sep"></span>
+        <input id="note-input" class="note-input" type="text" placeholder="Optional note (baked into saved image)..." />
+        <button id="btn-copy-img" class="btn active" title="Copy wardrobe + drawing to clipboard">Copy Image</button>
+        <button id="btn-save-img" class="btn" title="Download PNG with your drawing & notes">Save PNG</button>
+        <button id="btn-done-draw" class="btn">Orbit 3D</button>
+      </div>
+
+      <!-- Inline Text Stamp Popup -->
+      <div id="text-pop" class="text-pop">
+        <input id="text-pop-input" type="text" placeholder="Type label (e.g. 2 drawers)..." />
+        <button id="text-pop-ok" class="btn active">Add</button>
+      </div>
+
+      <div id="toast" class="toast"></div>
+
       <div class="cam-bar">
         <button data-cam="default" class="btn cam-btn active">3/4 View</button>
         <button data-cam="left" class="btn cam-btn">Left Bay</button>
@@ -501,8 +577,10 @@
 
   const glCanvas = document.getElementById('glCanvas');
   const hudCanvas = document.getElementById('hudCanvas');
+  const drawCanvas = document.getElementById('drawCanvas');
   const hudCtx = hudCanvas.getContext('2d');
-  const gl = glCanvas.getContext('webgl', { antialias: true, alpha: false });
+  const drawCtx = drawCanvas.getContext('2d');
+  const gl = glCanvas.getContext('webgl', { antialias: true, alpha: false, preserveDrawingBuffer: true });
   if (!gl) {
     document.body.innerHTML = '<div style="padding:24px;font-family:sans-serif">WebGL is unavailable in this browser.</div>';
     return;
@@ -1052,6 +1130,10 @@
       hudCanvas.width = Math.round(w * dpr);
       hudCanvas.height = Math.round(h * dpr);
       hudCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawCanvas.width = Math.round(w * dpr);
+      drawCanvas.height = Math.round(h * dpr);
+      drawCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      redrawSketch();
     }
   }
 
@@ -1259,6 +1341,330 @@
     const a = document.createElement('a');
     a.href = url; a.download = `white-wardrobe-${v.id}.obj`; a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+
+  // =========================================================================
+  // DRAW & WRITE ANNOTATION LAYER (PEN, LINE, BOX, TEXT, ERASER, SNAPSHOT)
+  // =========================================================================
+  const drawState = {
+    active: false,
+    tool: 'pen',
+    color: '#ef4444',
+    sizeIdx: 1, // 0=S(2.5), 1=M(4.5), 2=L(7.5)
+    sizes: [2.5, 4.5, 7.5],
+    sizeLabels: ['S', 'M', 'L'],
+    items: [],
+    current: null,
+    pendingTextPos: null,
+  };
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => el.classList.remove('show'), 2400);
+  }
+
+  function renderItemToCtx(ctx, item, w, h) {
+    ctx.save();
+    ctx.strokeStyle = item.color;
+    ctx.fillStyle = item.color;
+    ctx.lineWidth = item.size || 4;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    if (item.type === 'pen' && item.pts.length > 0) {
+      ctx.beginPath();
+      ctx.moveTo(item.pts[0][0] * w, item.pts[0][1] * h);
+      for (let i = 1; i < item.pts.length; i++) {
+        ctx.lineTo(item.pts[i][0] * w, item.pts[i][1] * h);
+      }
+      if (item.pts.length === 1) ctx.lineTo(item.pts[0][0] * w + 0.1, item.pts[0][1] * h);
+      ctx.stroke();
+    } else if (item.type === 'line') {
+      ctx.beginPath();
+      ctx.moveTo(item.x0 * w, item.y0 * h);
+      ctx.lineTo(item.x1 * w, item.y1 * h);
+      ctx.stroke();
+    } else if (item.type === 'box') {
+      const x = Math.min(item.x0, item.x1) * w;
+      const y = Math.min(item.y0, item.y1) * h;
+      const bw = Math.abs(item.x1 - item.x0) * w;
+      const bh = Math.abs(item.y1 - item.y0) * h;
+      ctx.fillStyle = item.color + '1a';
+      ctx.fillRect(x, y, bw, bh);
+      ctx.strokeRect(x, y, bw, bh);
+    } else if (item.type === 'text') {
+      const x = item.x * w, y = item.y * h;
+      ctx.font = '600 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      const padX = 9, ph = 24;
+      const tw = ctx.measureText(item.text).width;
+      const pw = tw + padX * 2;
+      ctx.fillStyle = 'rgba(255,255,255,0.95)';
+      ctx.strokeStyle = item.color;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(x - pw / 2, y - ph / 2, pw, ph, 6);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = item.color;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(item.text, x, y + 0.5);
+    }
+    ctx.restore();
+  }
+
+  function redrawSketch() {
+    const w = drawCanvas.clientWidth, h = drawCanvas.clientHeight;
+    if (!w || !h) return;
+    drawCtx.clearRect(0, 0, w, h);
+    for (const item of drawState.items) renderItemToCtx(drawCtx, item, w, h);
+    if (drawState.current) renderItemToCtx(drawCtx, drawState.current, w, h);
+  }
+
+  function hitTestAndErase(px, py) {
+    const w = drawCanvas.clientWidth, h = drawCanvas.clientHeight;
+    const thresh = 18;
+    const distToSeg = (x, y, x1, y1, x2, y2) => {
+      const dx = x2 - x1, dy = y2 - y1;
+      const l2 = dx*dx + dy*dy;
+      let t = l2 ? ((x - x1)*dx + (y - y1)*dy) / l2 : 0;
+      t = Math.max(0, Math.min(1, t));
+      return Math.hypot(x - (x1 + t*dx), y - (y1 + t*dy));
+    };
+    const before = drawState.items.length;
+    drawState.items = drawState.items.filter(item => {
+      if (item.type === 'pen') {
+        for (let i = 0; i < item.pts.length; i++) {
+          const [ax, ay] = [item.pts[i][0]*w, item.pts[i][1]*h];
+          if (Math.hypot(px - ax, py - ay) < thresh) return false;
+          if (i > 0) {
+            const [bx, by] = [item.pts[i-1][0]*w, item.pts[i-1][1]*h];
+            if (distToSeg(px, py, bx, by, ax, ay) < thresh) return false;
+          }
+        }
+        return true;
+      }
+      if (item.type === 'line') {
+        return distToSeg(px, py, item.x0*w, item.y0*h, item.x1*w, item.y1*h) >= thresh;
+      }
+      if (item.type === 'box') {
+        const x0 = Math.min(item.x0, item.x1)*w, x1 = Math.max(item.x0, item.x1)*w;
+        const y0 = Math.min(item.y0, item.y1)*h, y1 = Math.max(item.y0, item.y1)*h;
+        const nearEdge = distToSeg(px,py,x0,y0,x1,y0)<thresh || distToSeg(px,py,x1,y0,x1,y1)<thresh
+                      || distToSeg(px,py,x1,y1,x0,y1)<thresh || distToSeg(px,py,x0,y1,x0,y0)<thresh;
+        return !nearEdge;
+      }
+      if (item.type === 'text') {
+        return Math.hypot(px - item.x*w, py - item.y*h) >= 34;
+      }
+      return true;
+    });
+    if (drawState.items.length !== before) redrawSketch();
+  }
+
+  function setDrawMode(on) {
+    drawState.active = on;
+    document.getElementById('btn-draw').classList.toggle('btn-accent', on);
+    document.getElementById('btn-draw').textContent = on ? '✏️ Drawing ON' : '✏️ Draw & Write';
+    document.getElementById('draw-bar').classList.toggle('open', on);
+    document.getElementById('hint-badge').style.display = on ? 'none' : '';
+    drawCanvas.classList.toggle('drawing', on);
+    closeTextPop();
+    updateDrawCursor();
+  }
+
+  function updateDrawCursor() {
+    drawCanvas.classList.toggle('tool-text', drawState.active && drawState.tool === 'text');
+    drawCanvas.classList.toggle('tool-eraser', drawState.active && drawState.tool === 'eraser');
+  }
+
+  function closeTextPop() {
+    document.getElementById('text-pop').classList.remove('open');
+    drawState.pendingTextPos = null;
+  }
+
+  function openTextPop(px, py) {
+    const w = drawCanvas.clientWidth, h = drawCanvas.clientHeight;
+    drawState.pendingTextPos = [px / w, py / h];
+    const pop = document.getElementById('text-pop');
+    const inp = document.getElementById('text-pop-input');
+    pop.style.left = Math.max(10, Math.min(w - 235, px - 90)) + 'px';
+    pop.style.top = Math.max(58, Math.min(h - 52, py - 18)) + 'px';
+    pop.classList.add('open');
+    inp.value = '';
+    setTimeout(() => inp.focus(), 10);
+  }
+
+  function commitTextPop() {
+    const inp = document.getElementById('text-pop-input');
+    const txt = inp.value.trim();
+    if (txt && drawState.pendingTextPos) {
+      drawState.items.push({
+        type: 'text',
+        color: drawState.color,
+        x: drawState.pendingTextPos[0],
+        y: drawState.pendingTextPos[1],
+        text: txt,
+      });
+      redrawSketch();
+    }
+    closeTextPop();
+  }
+
+  let isSketching = false;
+  drawCanvas.addEventListener('pointerdown', e => {
+    if (!drawState.active) return;
+    const rect = drawCanvas.getBoundingClientRect();
+    const px = e.clientX - rect.left, py = e.clientY - rect.top;
+    const nx = px / rect.width, ny = py / rect.height;
+
+    if (drawState.tool === 'text') {
+      openTextPop(px, py);
+      return;
+    }
+    closeTextPop();
+    isSketching = true;
+    drawCanvas.setPointerCapture(e.pointerId);
+
+    if (drawState.tool === 'eraser') {
+      hitTestAndErase(px, py);
+      return;
+    }
+    const sz = drawState.sizes[drawState.sizeIdx];
+    if (drawState.tool === 'pen') {
+      drawState.current = { type: 'pen', color: drawState.color, size: sz, pts: [[nx, ny]] };
+    } else if (drawState.tool === 'line' || drawState.tool === 'box') {
+      drawState.current = { type: drawState.tool, color: drawState.color, size: sz, x0: nx, y0: ny, x1: nx, y1: ny };
+    }
+    redrawSketch();
+  });
+
+  drawCanvas.addEventListener('pointermove', e => {
+    if (!isSketching || !drawState.active) return;
+    const rect = drawCanvas.getBoundingClientRect();
+    const px = e.clientX - rect.left, py = e.clientY - rect.top;
+    const nx = px / rect.width, ny = py / rect.height;
+    if (drawState.tool === 'eraser') {
+      hitTestAndErase(px, py);
+      return;
+    }
+    if (!drawState.current) return;
+    if (drawState.current.type === 'pen') {
+      const pts = drawState.current.pts;
+      const last = pts[pts.length - 1];
+      if (Math.hypot((nx - last[0])*rect.width, (ny - last[1])*rect.height) >= 2.5) {
+        pts.push([nx, ny]);
+        redrawSketch();
+      }
+    } else {
+      drawState.current.x1 = nx;
+      drawState.current.y1 = ny;
+      redrawSketch();
+    }
+  });
+
+  const finishSketch = e => {
+    if (!isSketching) return;
+    isSketching = false;
+    if (drawState.current) {
+      drawState.items.push(drawState.current);
+      drawState.current = null;
+      redrawSketch();
+    }
+    try { drawCanvas.releasePointerCapture(e.pointerId); } catch {}
+  };
+  drawCanvas.addEventListener('pointerup', finishSketch);
+  drawCanvas.addEventListener('pointercancel', finishSketch);
+
+  function buildCompositeCanvas() {
+    const out = document.createElement('canvas');
+    const note = document.getElementById('note-input').value.trim();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const barH = note ? Math.round(44 * dpr) : 0;
+    out.width = glCanvas.width;
+    out.height = glCanvas.height + barH;
+    const ctx = out.getContext('2d');
+    ctx.drawImage(glCanvas, 0, 0);
+    ctx.drawImage(hudCanvas, 0, 0);
+    ctx.drawImage(drawCanvas, 0, 0);
+    if (note) {
+      ctx.fillStyle = '#18181b';
+      ctx.fillRect(0, glCanvas.height, out.width, barH);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = `600 ${Math.round(14 * dpr)}px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
+      ctx.textBaseline = 'middle';
+      ctx.fillText('Note: ' + note, Math.round(16 * dpr), glCanvas.height + barH / 2);
+    }
+    return out;
+  }
+
+  document.getElementById('btn-draw').addEventListener('click', () => setDrawMode(!drawState.active));
+  document.getElementById('btn-done-draw').addEventListener('click', () => setDrawMode(false));
+
+  document.querySelectorAll('.tool-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      drawState.tool = btn.dataset.tool;
+      document.querySelectorAll('.tool-btn').forEach(b => b.classList.toggle('active', b === btn));
+      closeTextPop();
+      updateDrawCursor();
+    });
+  });
+
+  document.querySelectorAll('.color-dot').forEach(btn => {
+    btn.addEventListener('click', () => {
+      drawState.color = btn.dataset.color;
+      document.querySelectorAll('.color-dot').forEach(b => b.classList.toggle('active', b === btn));
+    });
+  });
+
+  document.getElementById('btn-size').addEventListener('click', e => {
+    drawState.sizeIdx = (drawState.sizeIdx + 1) % 3;
+    e.target.textContent = 'Size: ' + drawState.sizeLabels[drawState.sizeIdx];
+  });
+
+  document.getElementById('btn-undo').addEventListener('click', () => {
+    drawState.items.pop();
+    redrawSketch();
+  });
+
+  document.getElementById('btn-clear').addEventListener('click', () => {
+    drawState.items = [];
+    redrawSketch();
+    showToast('Drawing cleared');
+  });
+
+  document.getElementById('text-pop-ok').addEventListener('click', commitTextPop);
+  document.getElementById('text-pop-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter') commitTextPop();
+    if (e.key === 'Escape') closeTextPop();
+  });
+
+  document.getElementById('btn-save-img').addEventListener('click', () => {
+    const out = buildCompositeCanvas();
+    const a = document.createElement('a');
+    a.download = `wardrobe-sketch-${state.varId}.png`;
+    a.href = out.toDataURL('image/png');
+    a.click();
+    showToast('Saved PNG — send it back to me!');
+  });
+
+  document.getElementById('btn-copy-img').addEventListener('click', () => {
+    const out = buildCompositeCanvas();
+    out.toBlob(async blob => {
+      try {
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+        showToast('Copied! Paste right into chat (⌘V)');
+      } catch {
+        const a = document.createElement('a');
+        a.download = `wardrobe-sketch-${state.varId}.png`;
+        a.href = out.toDataURL('image/png');
+        a.click();
+        showToast('Downloaded PNG — drop it into chat!');
+      }
+    }, 'image/png');
   });
 
   renderVariationLists();
