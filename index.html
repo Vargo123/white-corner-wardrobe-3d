@@ -287,7 +287,7 @@
 
     <aside class="sidebar">
       <div class="side-tabs">
-        <button id="tab-layouts" class="side-tab active">21 Presets</button>
+        <button id="tab-layouts" class="side-tab active">24 Presets</button>
         <button id="tab-custom" class="side-tab">🛠️ Customize</button>
         <button id="tab-brief" class="side-tab">📝 Notes</button>
       </div>
@@ -297,8 +297,15 @@
         <div class="list-scroll">
           <div>
             <div class="group-head">
-              <span class="group-title">★ Recommended — Max Vešiaky + Long Coats</span>
-              <span class="group-count">Top 3</span>
+              <span class="group-title">★ Golden Mix — Vešiaky + 7–8 Šuflíky</span>
+              <span class="group-count">Best Balance</span>
+            </div>
+            <div id="mix-list" class="var-grid"></div>
+          </div>
+          <div class="divider">
+            <div class="group-head">
+              <span class="group-title">Max Vešiaky (Fewer Drawers)</span>
+              <span class="group-count">H1–H3</span>
             </div>
             <div id="hanger-list" class="var-grid"></div>
           </div>
@@ -577,7 +584,116 @@
   // 9 TAILORED VARIATIONS (210 Main + 50 L/R Top Box · Right = Poličky Only!)
   // =========================================================================
   const VARIATIONS = [
-    // --- ★ RECOMMENDED: MAX VEŠIAKY (HANGERS) + LONG COATS + ŠUFLÍKY ---
+    // --- ★ GOLDEN MIX: LOTS OF VEŠIAKY + 7–8 ŠUFLÍKY + LONG COATS + DOOR = POLIČKY ONLY ---
+    {
+      id: 'm1_golden_mix_7',
+      group: 'mix',
+      badge: '★ Best Mix',
+      name: '★ M1. Golden Mix — 7 Šuflíky + 2.65m Vešiaky + Long Coats',
+      short: '3 deep left + 4 slim mid šuflíky, 130cm left coat rail, double corner hang, door = poličky',
+      desc: 'The sweet spot: 7 total šuflíky (3 deep wide drawers on the left + 4 slim drawers in the middle for socks/underwear), ~2.65 m of hanging (~100 hangers: 130 cm tall long-coat rail on the left + double hanging in the corner), and 100% open poličky next to the door.',
+      defaultLeds: false,
+      hardware: 'silver',
+      bridgeOverDoor: false,
+      summary: { left: '130cm coats + 3 wide šuflíky', corner: 'Double hang (~190cm!)', right: 'Mid: 4 šuflíky · Door: poličky' },
+      left: [
+        { type: 'rod', y: 198 },
+        { type: 'shelf', y: 69 },
+        { type: 'drawer', y0: 53, h: 15 },
+        { type: 'drawer', y0: 33, h: 19 },
+        { type: 'drawer', y0: 10, h: 22 },
+      ],
+      cornerRod: [198, 104],
+      cornerTopShelf: null,
+      cornerShelves: [176, 145, 114, 82],
+      midDrawers: [
+        { type: 'drawer', y0: 68, h: 13 },
+        { type: 'drawer', y0: 51, h: 16 },
+        { type: 'drawer', y0: 32, h: 18 },
+        { type: 'drawer', y0: 10, h: 21 },
+      ],
+      right: [
+        { type: 'shelf', y: 175 },
+        { type: 'shelf', y: 142 },
+        { type: 'shelf', y: 109 },
+        { type: 'shelf', y: 76 },
+        { type: 'shelf', y: 43 },
+      ]
+    },
+    {
+      id: 'm2_golden_mix_8_long_corner',
+      group: 'mix',
+      badge: '★ 8 Šuflíky',
+      name: '★ M2. Aligned 8 Šuflíky + 185cm Long-Coat Corner + Over-Door',
+      short: '4 left + 4 mid aligned šuflíky, 116cm left rail, 185cm corner coat drop, over-door box',
+      desc: 'Ultra-clean horizontal symmetry with 8 aligned šuflíky (4 wide left + 4 slim middle, both capped cleanly at 82 cm), 116 cm hanging above left drawers, full 185 cm long-coat drop + luggage floor in the corner, pure doorway poličky, and over-door 50 cm L/R top box.',
+      defaultLeds: false,
+      hardware: 'silver',
+      bridgeOverDoor: true,
+      summary: { left: '116cm rail + 4 wide šuflíky', corner: '185cm long coats + floor', right: 'Mid: 4 šuflíky · Door: poličky + over-door' },
+      left: [
+        { type: 'rod', y: 198 },
+        { type: 'shelf', y: 82 },
+        { type: 'drawer', y0: 68, h: 13 },
+        { type: 'drawer', y0: 51, h: 16 },
+        { type: 'drawer', y0: 32, h: 18 },
+        { type: 'drawer', y0: 10, h: 21 },
+      ],
+      cornerRod: [198],
+      cornerTopShelf: null,
+      cornerShelves: [176, 145, 114, 82],
+      midDrawers: [
+        { type: 'drawer', y0: 68, h: 13 },
+        { type: 'drawer', y0: 51, h: 16 },
+        { type: 'drawer', y0: 32, h: 18 },
+        { type: 'drawer', y0: 10, h: 21 },
+      ],
+      right: [
+        { type: 'shelf', y: 175 },
+        { type: 'shelf', y: 142 },
+        { type: 'shelf', y: 109 },
+        { type: 'shelf', y: 76 },
+        { type: 'shelf', y: 43 },
+      ]
+    },
+    {
+      id: 'm3_max_mix_8_double',
+      group: 'mix',
+      badge: '★ Max Both',
+      name: '★ M3. Max Mix — 8 Šuflíky + 2.65m Double Hang + Over-Door',
+      short: '8 aligned šuflíky (4+4) + 116cm left rail + double corner hang + pure doorway poličky',
+      desc: 'Maximum of BOTH worlds: 8 full graduated šuflíky aligned at 82 cm (4 deep wide left + 4 slim middle), ~2.65 m of hanging (~100 hangers via left rail + double corner rails), 100% open poličky next to the door, and the 50 cm L/R top box bridged over the 96 cm door.',
+      defaultLeds: false,
+      hardware: 'silver',
+      bridgeOverDoor: true,
+      summary: { left: '116cm rail + 4 wide šuflíky', corner: 'Double hang (~190cm!)', right: 'Mid: 4 šuflíky · Door: poličky + over-door' },
+      left: [
+        { type: 'rod', y: 198 },
+        { type: 'shelf', y: 82 },
+        { type: 'drawer', y0: 68, h: 13 },
+        { type: 'drawer', y0: 51, h: 16 },
+        { type: 'drawer', y0: 32, h: 18 },
+        { type: 'drawer', y0: 10, h: 21 },
+      ],
+      cornerRod: [198, 104],
+      cornerTopShelf: null,
+      cornerShelves: [176, 145, 114, 82],
+      midDrawers: [
+        { type: 'drawer', y0: 68, h: 13 },
+        { type: 'drawer', y0: 51, h: 16 },
+        { type: 'drawer', y0: 32, h: 18 },
+        { type: 'drawer', y0: 10, h: 21 },
+      ],
+      right: [
+        { type: 'shelf', y: 175 },
+        { type: 'shelf', y: 142 },
+        { type: 'shelf', y: 109 },
+        { type: 'shelf', y: 76 },
+        { type: 'shelf', y: 43 },
+      ]
+    },
+
+    // --- MAX VEŠIAKY (FEWER DRAWERS) ---
     {
       id: 'h1_max_vesiaky_mid_drawers',
       group: 'hanger',
@@ -1236,15 +1352,15 @@
   ];
 
   const state = {
-    varId: 'h1_max_vesiaky_mid_drawers',
+    varId: 'm1_golden_mix_7',
     useCustom: false,
     custom: {
-      leftDrawers: 0,
+      leftDrawers: 3,
       drawerStyle: 'white',   // 'white' | 'glass' | 'black'
-      leftTop: 'double_rail', // 'rail_shelf' | 'rail_only' | 'trouser' | 'felt_tray' | 'shelves' | 'double_rail'
-      cornerMode: 'single',   // 'double' | 'single' | 'top_shelf'
+      leftTop: 'rail_only',   // 'rail_shelf' | 'rail_only' | 'trouser' | 'felt_tray' | 'shelves' | 'double_rail'
+      cornerMode: 'double',   // 'double' | 'single' | 'top_shelf'
       midShelves: 3,
-      midDrawers: 3,
+      midDrawers: 4,
       rightStyle: 'shelves',  // 'shelves' | 'shoes' | 'niche' | 'tall_base'
       rightShelves: 5,
       bridgeOverDoor: false,
@@ -2658,6 +2774,7 @@
   }
 
   function renderVariationLists() {
+    const mixEl = document.getElementById('mix-list');
     const hangerEl = document.getElementById('hanger-list');
     const customEl = document.getElementById('custom-list');
     const moreEl = document.getElementById('more-list');
@@ -2667,7 +2784,8 @@
       btn.className = 'var-btn';
       btn.innerHTML = `<div class="var-name">${v.name}</div><div class="var-short">${v.short}</div>`;
       btn.addEventListener('click', () => selectVariation(v.id));
-      (v.group === 'hanger' ? hangerEl : (v.group === 'more' ? moreEl : customEl)).appendChild(btn);
+      const target = v.group === 'mix' ? mixEl : (v.group === 'hanger' ? hangerEl : (v.group === 'more' ? moreEl : customEl));
+      target.appendChild(btn);
     }
   }
 
@@ -3291,7 +3409,7 @@
   updateStampsPreview();
   renderVariationLists();
   if (!tryLoadShareHash()) {
-    selectVariation('h1_max_vesiaky_mid_drawers');
+    selectVariation('m1_golden_mix_7');
   }
   requestAnimationFrame(render);
 })();
