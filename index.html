@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>White Corner Wardrobe — 3D Room Planner (170 × 181 × 261 cm)</title>
+  <title>White Corner Wardrobe — 3D Room Planner (185.5 × 170/181 × 261 cm)</title>
   <style>
     :root {
       --bg: #f6f5f2;
@@ -188,10 +188,10 @@
   <header>
     <div class="title-wrap">
       <h1 class="title">White Corner Wardrobe — Your Room 3D</h1>
-      <p id="header-sub" class="subtitle">Room: 170 max (switch) × 181 max (door 96×202 + 59 = 261 ceiling) · Wardrobe: 160.4 × 160.4 × 201.2 cm</p>
+      <p id="header-sub" class="subtitle">Right wall: 170 max (9×9 switch) · 181 door (96×202 + 59 = 261 ceil) · Wardrobe: 185.5 × 160.4 × 201.2 cm</p>
     </div>
     <div class="toolbar">
-      <button id="btn-fit" class="btn active" title="Switch between standard IKEA PAX and custom max-fit">Fit: PAX 160×160</button>
+      <button id="btn-fit" class="btn active" title="Switch between standard IKEA PAX and custom max-fit">Fit: PAX 185.5×160.4</button>
       <button id="btn-height" class="btn active" title="Cycle wardrobe height: 201 cm / 236 cm / 260 cm ceiling">Height: 201 cm</button>
       <button id="btn-draw" class="btn">✏️ Draw</button>
       <button id="btn-write-nav" class="btn">📝 Write Next Design</button>
@@ -242,9 +242,9 @@
 
       <div class="cam-bar">
         <button data-cam="default" class="btn cam-btn active">Room 3/4</button>
-        <button data-cam="left" class="btn cam-btn">Left + Switch</button>
+        <button data-cam="left" class="btn cam-btn">Left Bay</button>
         <button data-cam="corner" class="btn cam-btn">Corner</button>
-        <button data-cam="right" class="btn cam-btn">Right + Door</button>
+        <button data-cam="right" class="btn cam-btn">Right + Switch + Door</button>
         <button data-cam="top" class="btn cam-btn">Top Plan</button>
       </div>
     </main>
@@ -328,7 +328,8 @@
 <script>
 (() => {
   const ROOM = {
-    LEFT_MAX: 170.0,     // Light switch starts at 170 cm on left wall
+    SWITCH_X: 170.0,     // 9×9 cm light switch starts at 170 cm on right wall (next to door!)
+    SWITCH_SIZE: 9.0,    // Exact 9 × 9 cm light switch (x = 170..179 cm, 2 cm before door at 181)
     RIGHT_MAX: 181.0,    // Room door starts at 181 cm on right wall
     DOOR_W: 96.0,        // Room door width = 96 cm (181..277 cm)
     DOOR_H: 202.0,       // Room door height = 202 cm
@@ -337,8 +338,8 @@
   };
 
   const FIT_MODES = [
-    { id: 'pax', label: 'Fit: PAX 160×160', leftW: 160.4, rightW: 160.4, leftBayLabel: 'Left (50 cm)', rightBayLabel: 'Right (50 cm)' },
-    { id: 'max', label: 'Fit: Max 168×179', leftW: 168.0, rightW: 179.0, leftBayLabel: 'Left (57.6 cm)', rightBayLabel: 'Right (68.6 cm)' },
+    { id: 'pax', label: 'Fit: PAX 185.5×160.4', leftW: 185.5, rightW: 160.4, leftBayLabel: 'Left (75 cm)', rightBayLabel: 'Right (50 cm)' },
+    { id: 'max', label: 'Fit: Max 185.5×168',   leftW: 185.5, rightW: 168.0, leftBayLabel: 'Left (75 cm)', rightBayLabel: 'Right (57.6 cm)' },
   ];
 
   const HEIGHT_MODES = [
@@ -348,14 +349,14 @@
   ];
 
   const DIM = {
-    LEFT_W: 160.4,
+    LEFT_W: 185.5,
     RIGHT_W: 160.4,
     H: 201.2,
     D: 58.0,
     TOTAL_D: 60.4,
     T: 1.8,
     PLINTH: 7.5,
-    LEFT_Z0: 110.4,
+    LEFT_Z0: 110.5,
     CORNER_TOWER_X0: 74.0,
     RIGHT_X0: 110.4,
   };
@@ -675,11 +676,11 @@
   };
 
   const CAM_PRESETS = {
-    default: { yaw: 0.64, pitch: 0.24, dist: 485, target: [96, 118, 86] },
-    left:    { yaw: 1.48, pitch: 0.11, dist: 310, target: [32, 112, 138] },
+    default: { yaw: 0.64, pitch: 0.24, dist: 500, target: [100, 118, 92] },
+    left:    { yaw: 1.48, pitch: 0.11, dist: 300, target: [35, 110, 146] },
     corner:  { yaw: 0.78, pitch: 0.15, dist: 270, target: [48, 112, 55] },
-    right:   { yaw: 0.06, pitch: 0.10, dist: 345, target: [162, 118, 32] },
-    top:     { yaw: 0.78, pitch: 1.38, dist: 430, target: [95, 60, 88] },
+    right:   { yaw: 0.04, pitch: 0.09, dist: 335, target: [176, 116, 26] },
+    top:     { yaw: 0.78, pitch: 1.38, dist: 450, target: [100, 60, 96] },
   };
 
   const glCanvas = document.getElementById('glCanvas');
@@ -977,7 +978,7 @@
     document.getElementById('btn-fit').textContent = fm.label;
     document.getElementById('btn-height').textContent = hm.label;
     document.getElementById('header-sub').textContent =
-      `Room: 170 max (switch) × 181 max (door 96×202 + 59 = 261 ceiling) · Wardrobe: ${DIM.LEFT_W} × ${DIM.RIGHT_W} × ${DIM.H} cm`;
+      `Right wall: 170 max (9×9 switch) · 181 door (96×202 + 59 = 261 ceil) · Wardrobe: ${DIM.LEFT_W} × ${DIM.RIGHT_W} × ${DIM.H} cm`;
   }
 
   function buildScene() {
@@ -1010,20 +1011,20 @@
     opaque.addBox(dx0 + fw + 3, 99, 1.0, dx0 + fw + 6.5, 105, 3.2, COLORS.SILVER, { edges: false, obj: false });
     opaque.addBox(dx0 + fw + 4, 101.2, 3.2, dx0 + fw + 15.5, 102.8, 4.8, COLORS.SILVER, { edges: false, obj: false });
 
-    // REAL ROOM OBSTACLE 2: Exact 9 × 9 cm Light Switch on Left wall (starts right at z = 170 cm)
-    const swZ = ROOM.LEFT_MAX, swY0 = 105.0, swSize = 9.0;
-    // Crisp dark shadow backing (exact 9.0 × 9.0 cm footprint)
-    opaque.addBox(0, swY0, swZ, 0.5, swY0 + swSize, swZ + swSize, COLORS.SWITCH_BASE, { edges: false, obj: false });
+    // REAL ROOM OBSTACLE 2: Exact 9 × 9 cm Light Switch on RIGHT wall right next to the door (x = 170..179 cm, 2 cm before door at 181 cm)
+    const swX = ROOM.SWITCH_X, swY0 = 105.0, swSize = ROOM.SWITCH_SIZE;
+    // Crisp dark shadow backing (exact 9.0 × 9.0 cm footprint on right wall z = 0)
+    opaque.addBox(swX, swY0, 0, swX + swSize, swY0 + swSize, 0.5, COLORS.SWITCH_BASE, { edges: false, obj: false });
     // Outer 9 × 9 cm switch frame plate
-    opaque.addBox(0.5, swY0 + 0.2, swZ + 0.2, 1.8, swY0 + swSize - 0.2, swZ + swSize - 0.2, COLORS.SWITCH_PLATE, { obj: false });
+    opaque.addBox(swX + 0.2, swY0 + 0.2, 0.5, swX + swSize - 0.2, swY0 + swSize - 0.2, 1.8, COLORS.SWITCH_PLATE, { obj: false });
     // Inner dark recess bezel
-    opaque.addBox(1.8, swY0 + 1.4, swZ + 1.4, 2.2, swY0 + swSize - 1.4, swZ + swSize - 1.4, COLORS.SWITCH_BASE, { edges: false, obj: false });
+    opaque.addBox(swX + 1.4, swY0 + 1.4, 1.8, swX + swSize - 1.4, swY0 + swSize - 1.4, 2.2, COLORS.SWITCH_BASE, { edges: false, obj: false });
     // Left & right rocker paddles inside the 9 × 9 cm switch
-    opaque.addBox(2.2, swY0 + 1.8, swZ + 1.8, 3.1, swY0 + swSize - 1.8, swZ + 4.3, COLORS.SWITCH_ROCKER, { obj: false });
-    opaque.addBox(2.2, swY0 + 1.8, swZ + 4.7, 3.1, swY0 + swSize - 1.8, swZ + 7.2, COLORS.SWITCH_ROCKER, { obj: false });
+    opaque.addBox(swX + 1.8, swY0 + 1.8, 2.2, swX + 4.3, swY0 + swSize - 1.8, 3.1, COLORS.SWITCH_ROCKER, { obj: false });
+    opaque.addBox(swX + 4.7, swY0 + 1.8, 2.2, swX + 7.2, swY0 + swSize - 1.8, 3.1, COLORS.SWITCH_ROCKER, { obj: false });
     // Subtle amber indicator dots on switch paddles
-    opaque.addBox(3.1, swY0 + 4.2, swZ + 2.6, 3.4, swY0 + 4.8, swZ + 3.5, COLORS.SWITCH_LED, { edges: false, obj: false });
-    opaque.addBox(3.1, swY0 + 4.2, swZ + 5.5, 3.4, swY0 + 4.8, swZ + 6.4, COLORS.SWITCH_LED, { edges: false, obj: false });
+    opaque.addBox(swX + 2.6, swY0 + 4.2, 3.1, swX + 3.5, swY0 + 4.8, 3.4, COLORS.SWITCH_LED, { edges: false, obj: false });
+    opaque.addBox(swX + 5.5, swY0 + 4.2, 3.1, swX + 6.4, swY0 + 4.8, 3.4, COLORS.SWITCH_LED, { edges: false, obj: false });
 
     const T = DIM.T, D = DIM.D, H = DIM.H, P = DIM.PLINTH;
 
@@ -1205,7 +1206,8 @@
       const targetMesh = state.doorMode === 1 ? trans : opaque;
       const dc = state.doorMode === 1 ? COLORS.DOOR_GLASS : COLORS.WHITE_DRAW;
       const dThick = 2.0;
-      targetMesh.addBox(D + 0.2, 0.5, DIM.LEFT_Z0 + 0.3, D + 0.2 + dThick, H - 0.5, DIM.LEFT_W - 0.3, dc);
+      targetMesh.addBox(D + 0.2, 0.5, DIM.LEFT_Z0 + 0.3, D + 0.2 + dThick, H - 0.5, DIM.LEFT_Z0 + 49.7, dc);
+      targetMesh.addBox(D + 0.2, 0.5, DIM.LEFT_Z0 + 50.2, D + 0.2 + dThick, H - 0.5, DIM.LEFT_W - 0.3, dc);
       targetMesh.addBox(D + 0.2, 0.5, D + 0.3, D + 0.2 + dThick, H - 0.5, DIM.LEFT_Z0 - 0.3, dc);
       targetMesh.addBox(D + 0.3, 0.5, D + 0.2, DIM.RIGHT_X0 - 0.3, H - 0.5, D + 0.2 + dThick, dc);
       targetMesh.addBox(DIM.RIGHT_X0 + 0.3, 0.5, D + 0.2, DIM.RIGHT_W - 0.3, H - 0.5, D + 0.2 + dThick, dc);
@@ -1395,11 +1397,10 @@
       drawDimLine(hudCtx, vp, w, h, [0, DIM.H + 8, 0], [DIM.RIGHT_W, DIM.H + 8, 0], DIM.RIGHT_W.toFixed(1));
       drawDimLine(hudCtx, vp, w, h, [0, 0, DIM.LEFT_W + 7], [0, DIM.H, DIM.LEFT_W + 7], DIM.H.toFixed(1));
       drawDimLine(hudCtx, vp, w, h, [0, 0, DIM.LEFT_W + 7], [DIM.TOTAL_D, 0, DIM.LEFT_W + 7], '60.4');
-      // Real room obstacle limits
-      const swGap = (ROOM.LEFT_MAX - DIM.LEFT_W).toFixed(1);
-      drawDimLine(hudCtx, vp, w, h, [0, 134, 0], [0, 134, ROOM.LEFT_MAX], 'Max 170', '#b45309');
-      drawCallout(hudCtx, vp, w, h, [3.3, 109.5, ROOM.LEFT_MAX + 4.5], [14, 109.5, ROOM.LEFT_MAX + 36], `Switch 9×9 (${swGap} cm gap)`, '#b45309');
-      drawDimLine(hudCtx, vp, w, h, [0, ROOM.CEILING_H + 6, 0], [ROOM.RIGHT_MAX, ROOM.CEILING_H + 6, 0], 'Max 181', '#b45309');
+      // Real room obstacle limits (both Light Switch at 170 and Door at 181 are on the RIGHT wall!)
+      const swGap = (ROOM.SWITCH_X - DIM.RIGHT_W).toFixed(1);
+      drawDimLine(hudCtx, vp, w, h, [0, ROOM.CEILING_H + 6, 0], [ROOM.RIGHT_MAX, ROOM.CEILING_H + 6, 0], '181 to Door', '#b45309');
+      drawCallout(hudCtx, vp, w, h, [ROOM.SWITCH_X + 4.5, 109.5, 3.4], [ROOM.SWITCH_X + 4.5, 140, 22], `Switch 9×9 @ 170 (${swGap} cm gap)`, '#b45309');
       drawDimLine(hudCtx, vp, w, h, [ROOM.RIGHT_MAX, ROOM.DOOR_H + 6, 2], [ROOM.RIGHT_MAX + ROOM.DOOR_W, ROOM.DOOR_H + 6, 2], 'Door 96', '#0369a1');
       drawDimLine(hudCtx, vp, w, h, [ROOM.RIGHT_MAX + ROOM.DOOR_W + 8, 0, 2], [ROOM.RIGHT_MAX + ROOM.DOOR_W + 8, ROOM.DOOR_H, 2], '202', '#0369a1');
       drawDimLine(hudCtx, vp, w, h, [ROOM.RIGHT_MAX + ROOM.DOOR_W + 8, ROOM.DOOR_H, 2], [ROOM.RIGHT_MAX + ROOM.DOOR_W + 8, ROOM.CEILING_H, 2], '+59 (261)', '#0369a1');
@@ -1830,7 +1831,7 @@
     const b = getBriefFields();
     const labels = drawState.items.filter(i => i.type === 'text').map(i => i.text);
     const lines = [
-      `Next White Corner Wardrobe Design Request (Room: 170 max switch × 181 max door, 261 cm ceiling)`,
+      `Next White Corner Wardrobe Design Request (Right wall: 170 max to 9×9 switch, 181 to 96×202 door, 261 cm ceiling)`,
       `Wardrobe size: ${DIM.LEFT_W} × ${DIM.RIGHT_W} × ${DIM.H} cm (${FIT_MODES[state.fitIdx].label}, ${HEIGHT_MODES[state.heightIdx].label})`,
       `Starting from: ${v.name} | LEDs: ${state.ledsOn ? 'ON' : 'OFF'} | Doors: ${['Open','Glass','Closed'][state.doorMode]}`,
     ];
