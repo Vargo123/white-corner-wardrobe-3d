@@ -192,7 +192,8 @@
     </div>
     <div class="toolbar">
       <button id="btn-fit" class="btn active" title="Switch between your Slim-Right custom fit and PAX Deep-Right">Fit: Slim-Right 166.4×38</button>
-      <button id="btn-height" class="btn active" title="Cycle wardrobe height: 260 cm ceiling / 236 cm / 201 cm">Height: 260 cm (Ceil)</button>
+      <button id="btn-height" class="btn active" title="Cycle wardrobe height: 220+40 Separate Top Box / 236 cm / 201 cm">Height: 220 + 40 Top Box</button>
+      <button id="btn-topdoors" class="btn active" title="Open or close the separate 220–260 cm overhead cabinet doors">Top Box: Closed</button>
       <button id="btn-draw" class="btn">✏️ Draw</button>
       <button id="btn-write-nav" class="btn">📝 Write Next Design</button>
       <button id="btn-dims" class="btn active">Dimensions</button>
@@ -372,15 +373,17 @@
   ];
 
   const HEIGHT_MODES = [
-    { id: '260', label: 'Height: 260 cm (Ceil)', h: 260.0 },
-    { id: '236', label: 'Height: 236 cm', h: 236.4 },
-    { id: '201', label: 'Height: 201 cm', h: 201.2 },
+    { id: '220_sep', label: 'Height: 220 + 40 Top Box', mainH: 220.0, totalH: 260.0, separateTop: true },
+    { id: '236',     label: 'Height: 236 cm (1-Piece)', mainH: 236.4, totalH: 236.4, separateTop: false },
+    { id: '201',     label: 'Height: 201 cm (PAX)',     mainH: 201.2, totalH: 201.2, separateTop: false },
   ];
 
   const DIM = {
     LEFT_W: 185.5,
     RIGHT_W: 166.4,
+    MAIN_H: 220.0,
     H: 260.0,
+    SEPARATE_TOP: true,
     D: 58.0,
     D_L: 58.0,
     D_R: 38.0,
@@ -393,66 +396,71 @@
     RIGHT_X0: 108.0,
   };
   let Y_BOT = DIM.PLINTH + DIM.T;
-  let Y_TOP = DIM.H - DIM.T;
+  let Y_TOP = DIM.MAIN_H - DIM.T;
 
   const VARIATIONS = [
-    // --- YOUR CUSTOM SKETCH VARIATIONS (Red + Green + Blue) ---
+    // --- YOUR CUSTOM SKETCH VARIATIONS (220 cm Main + Separate 40 cm Top Cabinet) ---
     {
       id: 'custom_sketch_1',
       group: 'custom',
-      name: '★ Custom 1 — Your Sketch (3 Left Drawers)',
-      short: 'Slim right (+6 cm), full-ceiling polička, 3 left šuflíky',
-      desc: 'Built straight from your drawing: slimmer 38 cm right side extended +6 cm to 166.4 cm (3.6 cm gap to switch), full-ceiling top polička up to 260 cm, and 3 wide white drawers (šuflíky) at the bottom left.',
+      name: '★ Custom 1 — 220 cm Main + Separate Top Box',
+      short: '220 cm main (poličky + šuflíky) + separate 40 cm top cabinet',
+      desc: 'Main wardrobe raised to 220 cm with slim 38 cm right side (+6 cm to 166.4 cm), 4 wide left drawers (šuflíky) + coat rail, 5 open middle shelves (poličky), 4 right shelves + 4 drawers, topped by a completely separate 220–260 cm overhead cabinet for rarely used items.',
       defaultLeds: false,
       hardware: 'silver',
-      topShelves: [201.2],
-      summary: { left: 'Rail + 3 wide drawers + polička', corner: 'Mid rail + 4 shelves + polička', right: '4 shelves, 3 drawers, basket + polička' },
+      bridgeOverDoor: false,
+      summary: { left: 'Polička, rail + 4 šuflíky', corner: 'Double rails + 5 poličky', right: '4 poličky + 4 šuflíky (+ top box)' },
       left: [
-        { type: 'rod', y: 190 },
-        { type: 'shelf', y: 74 },
-        { type: 'drawer', y0: 54, h: 18 },
-        { type: 'drawer', y0: 34, h: 18 },
-        { type: 'drawer', y0: 14, h: 18 },
-      ],
-      cornerRod: [112],
-      cornerTopShelf: null,
-      cornerShelves: [160, 122, 84, 46],
-      right: [
-        { type: 'shelf', y: 170 },
-        { type: 'shelf', y: 142 },
-        { type: 'shelf', y: 114 },
-        { type: 'shelf', y: 86 },
-        { type: 'drawer', y0: 68, h: 16 },
-        { type: 'drawer', y0: 50, h: 16 },
-        { type: 'drawer', y0: 32, h: 16 },
-        { type: 'basket', y0: 14, h: 16 },
-      ]
-    },
-    {
-      id: 'custom_sketch_2',
-      group: 'custom',
-      name: '★ Custom 2 — Clean Solid Drawers (4 Left + 4 Right)',
-      short: 'Same custom slim-right + polička, all solid drawers (no basket)',
-      desc: 'Your exact sketch dimensions with ultra-clean matching handleless white drawers on both sides (4 wide drawers in the blue bottom-left zone + 4 slim drawers on the right) and open top polička to the ceiling.',
-      defaultLeds: false,
-      hardware: 'silver',
-      topShelves: [201.2],
-      summary: { left: 'Rail + 4 wide drawers + polička', corner: 'Tall rail + 4 shelves + polička', right: '4 shelves + 4 solid drawers + polička' },
-      left: [
-        { type: 'rod', y: 190 },
+        { type: 'shelf', y: 194 },
+        { type: 'rod', y: 186 },
         { type: 'shelf', y: 84 },
         { type: 'drawer', y0: 66, h: 16 },
         { type: 'drawer', y0: 48, h: 16 },
         { type: 'drawer', y0: 30, h: 16 },
         { type: 'drawer', y0: 12, h: 16 },
       ],
-      cornerRod: [188],
+      cornerRod: [206, 108],
       cornerTopShelf: null,
-      cornerShelves: [160, 122, 84, 46],
+      cornerShelves: [182, 148, 114, 80, 46],
       right: [
-        { type: 'shelf', y: 172 },
-        { type: 'shelf', y: 144 },
-        { type: 'shelf', y: 116 },
+        { type: 'shelf', y: 184 },
+        { type: 'shelf', y: 154 },
+        { type: 'shelf', y: 124 },
+        { type: 'shelf', y: 94 },
+        { type: 'shelf', y: 84 },
+        { type: 'drawer', y0: 66, h: 16 },
+        { type: 'drawer', y0: 48, h: 16 },
+        { type: 'drawer', y0: 30, h: 16 },
+        { type: 'drawer', y0: 12, h: 16 },
+      ]
+    },
+    {
+      id: 'custom_sketch_2',
+      group: 'custom',
+      name: '★ Custom 2 — Max Space (Top Box Bridged Over Door)',
+      short: 'Same 220 cm main + separate top box extending over the 96 cm door!',
+      desc: 'Maximizes every centimeter of your room: same 220 cm main wardrobe with poličky & šuflíky, while the separate 220–260 cm overhead storage cabinet bridges cleanly over the switch and the 96×202 cm room door (18 cm above the door) for huge extra seasonal storage.',
+      defaultLeds: false,
+      hardware: 'silver',
+      bridgeOverDoor: true,
+      summary: { left: 'Polička, rail + 4 šuflíky', corner: 'Double rails + 5 poličky', right: '4 poličky + 4 šuflíky + over-door box' },
+      left: [
+        { type: 'shelf', y: 194 },
+        { type: 'rod', y: 186 },
+        { type: 'shelf', y: 84 },
+        { type: 'drawer', y0: 66, h: 16 },
+        { type: 'drawer', y0: 48, h: 16 },
+        { type: 'drawer', y0: 30, h: 16 },
+        { type: 'drawer', y0: 12, h: 16 },
+      ],
+      cornerRod: [206, 108],
+      cornerTopShelf: null,
+      cornerShelves: [182, 148, 114, 80, 46],
+      right: [
+        { type: 'shelf', y: 184 },
+        { type: 'shelf', y: 154 },
+        { type: 'shelf', y: 124 },
+        { type: 'shelf', y: 94 },
         { type: 'shelf', y: 84 },
         { type: 'drawer', y0: 66, h: 16 },
         { type: 'drawer', y0: 48, h: 16 },
@@ -463,28 +471,31 @@
     {
       id: 'custom_sketch_3',
       group: 'custom',
-      name: '★ Custom 3 — Double Top Polička + Double Corner Hang',
-      short: '2-tier overhead poličky to 260 cm + 3 left drawers + max hang',
-      desc: 'Maximizes the green overhead zone with two clean polička levels (201 cm + 231 cm) all the way to the ceiling, 3 deep white drawers on the bottom left, and double hanging rails in the corner.',
+      name: '★ Custom 3 — Extra Šuflíky (5 Left + 5 Right) + Top Box',
+      short: '10 pull-out drawers + open poličky + tall coat rail + separate top box',
+      desc: 'Built for maximum socks/underwear/folded-item drawers (5 wide šuflíky on the left + 5 on the right), 5 open poličky in the middle, tall hanging in the corner & upper left, and the separate 220–260 cm overhead cabinet.',
       defaultLeds: false,
       hardware: 'silver',
-      topShelves: [201.2, 231.0],
-      summary: { left: 'Rail + 3 wide drawers + 2 poličky', corner: 'Double rails + 4 shelves + 2 poličky', right: '4 shelves + 4 drawers + 2 poličky' },
+      bridgeOverDoor: false,
+      summary: { left: 'Tall rail + 5 wide šuflíky', corner: 'Tall rail + 5 open poličky', right: '3 poličky + 5 šuflíky (+ top box)' },
       left: [
-        { type: 'rod', y: 190 },
-        { type: 'shelf', y: 74 },
-        { type: 'drawer', y0: 54, h: 18 },
-        { type: 'drawer', y0: 34, h: 18 },
-        { type: 'drawer', y0: 14, h: 18 },
+        { type: 'rod', y: 206 },
+        { type: 'shelf', y: 102 },
+        { type: 'drawer', y0: 84, h: 16 },
+        { type: 'drawer', y0: 66, h: 16 },
+        { type: 'drawer', y0: 48, h: 16 },
+        { type: 'drawer', y0: 30, h: 16 },
+        { type: 'drawer', y0: 12, h: 16 },
       ],
-      cornerRod: [188, 98],
+      cornerRod: [206],
       cornerTopShelf: null,
-      cornerShelves: [160, 122, 84, 46],
+      cornerShelves: [182, 148, 114, 80, 46],
       right: [
-        { type: 'shelf', y: 172 },
-        { type: 'shelf', y: 144 },
-        { type: 'shelf', y: 116 },
-        { type: 'shelf', y: 84 },
+        { type: 'shelf', y: 184 },
+        { type: 'shelf', y: 154 },
+        { type: 'shelf', y: 124 },
+        { type: 'shelf', y: 102 },
+        { type: 'drawer', y0: 84, h: 16 },
         { type: 'drawer', y0: 66, h: 16 },
         { type: 'drawer', y0: 48, h: 16 },
         { type: 'drawer', y0: 30, h: 16 },
@@ -789,17 +800,18 @@
     varId: 'custom_sketch_1',
     fitIdx: 0,
     heightIdx: 0,
+    topDoorsClosed: true,
     showDims: true,
     ledsOn: false,
     doorMode: 0,
     yaw: 0.64,
     pitch: 0.22,
-    dist: 520,
-    target: [98, 134, 88],
+    dist: 525,
+    target: [104, 134, 88],
     tYaw: 0.64,
     tPitch: 0.22,
-    tDist: 520,
-    tTarget: [98, 134, 88],
+    tDist: 525,
+    tTarget: [104, 134, 88],
   };
 
   const CAM_PRESETS = {
@@ -1107,14 +1119,21 @@
     DIM.TOTAL_D_R = fm.dR + 2.4;
     DIM.CORNER_TOWER_X0 = fm.towerX0;
     DIM.RIGHT_X0 = fm.rightX0;
-    DIM.H = hm.h;
+    DIM.MAIN_H = hm.mainH;
+    DIM.H = hm.totalH;
+    DIM.SEPARATE_TOP = hm.separateTop;
     Y_BOT = DIM.PLINTH + DIM.T;
-    Y_TOP = DIM.H - DIM.T;
+    Y_TOP = DIM.MAIN_H - DIM.T;
     document.getElementById('btn-fit').textContent = fm.label;
     document.getElementById('btn-height').textContent = hm.label;
+    const topBtn = document.getElementById('btn-topdoors');
+    topBtn.style.display = DIM.SEPARATE_TOP ? '' : 'none';
+    topBtn.textContent = state.topDoorsClosed ? 'Top Box: Closed' : 'Top Box: Open';
+    topBtn.classList.toggle('active', state.topDoorsClosed);
     const swGap = (ROOM.SWITCH_X - DIM.RIGHT_W).toFixed(1);
+    const hDesc = DIM.SEPARATE_TOP ? `${DIM.MAIN_H} main + 40 separate top = 260 cm` : `${DIM.H} cm`;
     document.getElementById('header-sub').textContent =
-      `Left: ${DIM.LEFT_W}×${DIM.TOTAL_D_L.toFixed(1)} · Right: ${DIM.RIGHT_W}×${DIM.TOTAL_D_R.toFixed(1)} (${swGap} cm to switch) · Height: ${DIM.H} / 261 cm`;
+      `Left: ${DIM.LEFT_W}×${DIM.TOTAL_D_L.toFixed(1)} · Right: ${DIM.RIGHT_W}×${DIM.TOTAL_D_R.toFixed(1)} (${swGap} cm to switch) · ${hDesc}`;
   }
 
   function buildScene() {
@@ -1162,7 +1181,7 @@
     opaque.addBox(swX + 2.6, swY0 + 4.2, 3.1, swX + 3.5, swY0 + 4.8, 3.4, COLORS.SWITCH_LED, { edges: false, obj: false });
     opaque.addBox(swX + 5.5, swY0 + 4.2, 3.1, swX + 6.4, swY0 + 4.8, 3.4, COLORS.SWITCH_LED, { edges: false, obj: false });
 
-    const T = DIM.T, DL = DIM.D_L, DR = DIM.D_R, H = DIM.H, P = DIM.PLINTH;
+    const T = DIM.T, DL = DIM.D_L, DR = DIM.D_R, H = DIM.MAIN_H, TOTAL_H = DIM.H, P = DIM.PLINTH;
 
     // Left Straight Unit: x [0..DL], z [LEFT_Z0 .. LEFT_W]
     opaque.addBox(0, 0, DIM.LEFT_W - T, DL, H, DIM.LEFT_W, COLORS.WHITE);
@@ -1217,19 +1236,22 @@
       const z1 = isLeft ? LZ1 : DR - 0.6;
 
       if (item.type === 'shelf') {
-        opaque.addBox(x0, item.y, z0, x1, item.y + T, z1, COLORS.WHITE_INNER, { inner: true });
+        const sy = Math.min(item.y, Y_TOP - 10);
+        opaque.addBox(x0, sy, z0, x1, sy + T, z1, COLORS.WHITE_INNER, { inner: true });
       } else if (item.type === 'glass_shelf' || item.type === 'smoked_glass_shelf') {
-        trans.addBox(x0 + 0.3, item.y, z0 + 0.3, x1 - 0.3, item.y + 0.9, z1 - 0.3, item.type === 'smoked_glass_shelf' ? COLORS.SMOKED_GLASS : COLORS.GLASS);
+        const sy = Math.min(item.y, Y_TOP - 10);
+        trans.addBox(x0 + 0.3, sy, z0 + 0.3, x1 - 0.3, sy + 0.9, z1 - 0.3, item.type === 'smoked_glass_shelf' ? COLORS.SMOKED_GLASS : COLORS.GLASS);
       } else if (item.type === 'rod') {
+        const ry = Math.min(item.y, Y_TOP - 8);
         if (isLeft) {
-          opaque.addRod('z', z0, z1, 31, item.y, 1.3, hwColor);
-          opaque.addBox(29, item.y - 2, z0, 33, item.y + 2, z0 + 1.4, hwColor, { edges: false });
-          opaque.addBox(29, item.y - 2, z1 - 1.4, 33, item.y + 2, z1, hwColor, { edges: false });
+          opaque.addRod('z', z0, z1, 31, ry, 1.3, hwColor);
+          opaque.addBox(29, ry - 2, z0, 33, ry + 2, z0 + 1.4, hwColor, { edges: false });
+          opaque.addBox(29, ry - 2, z1 - 1.4, 33, ry + 2, z1, hwColor, { edges: false });
         } else {
           const rz = Math.round(DR * 0.52);
-          opaque.addRod('x', x0, x1, item.y, rz, 1.3, hwColor);
-          opaque.addBox(x0, item.y - 2, rz - 2, x0 + 1.4, item.y + 2, rz + 2, hwColor, { edges: false });
-          opaque.addBox(x1 - 1.4, item.y - 2, rz - 2, x1, item.y + 2, rz + 2, hwColor, { edges: false });
+          opaque.addRod('x', x0, x1, ry, rz, 1.3, hwColor);
+          opaque.addBox(x0, ry - 2, rz - 2, x0 + 1.4, ry + 2, rz + 2, hwColor, { edges: false });
+          opaque.addBox(x1 - 1.4, ry - 2, rz - 2, x1, ry + 2, rz + 2, hwColor, { edges: false });
         }
       } else if (item.type === 'drawer' || item.type === 'glass_drawer') {
         const y0 = item.y0, y1 = item.y0 + item.h;
@@ -1319,34 +1341,92 @@
       opaque.addBox(1.2, v.cornerTopShelf, 1.2, DIM.CORNER_TOWER_X0 - 0.1, v.cornerTopShelf + T, DR, COLORS.WHITE_INNER, { inner: true });
       opaque.addBox(1.2, v.cornerTopShelf, DR, DL, v.cornerTopShelf + T, DIM.LEFT_Z0 - 0.1, COLORS.WHITE_INNER, { inner: true });
     }
-    for (const ry of v.cornerRod) {
+    for (const rawRy of v.cornerRod) {
+      const ry = Math.min(rawRy, Y_TOP - 8);
       opaque.addRod('z', 2.0, DIM.LEFT_Z0 - 0.5, 31, ry, 1.3, hwColor);
       opaque.addBox(29, ry - 2, 1.2, 33, ry + 2, 2.8, hwColor, { edges: false });
       opaque.addBox(29, ry - 2, DIM.LEFT_Z0 - 1.6, 33, ry + 2, DIM.LEFT_Z0, hwColor, { edges: false });
     }
-    for (const sy of v.cornerShelves) {
+    for (const rawSy of v.cornerShelves) {
+      const sy = Math.min(rawSy, Y_TOP - 14);
       opaque.addBox(DIM.CORNER_TOWER_X0 + T + 0.1, sy, 1.2, DIM.RIGHT_X0 - T - 0.1, sy + T, DR - 0.6, COLORS.WHITE_INNER, { inner: true });
     }
     for (const item of v.right) drawBayItem('right', item);
 
-    // Overhead polička storage tier(s) up to ceiling when height > 220 cm
-    if (DIM.H > 220) {
-      const topLevels = v.topShelves ? v.topShelves.filter(y => y < DIM.H - 12) : (DIM.H > 250 ? [201.2] : [201.2]);
-      for (const ty of topLevels) {
-        opaque.addBox(1.2, ty, LZ0, DL - 0.6, ty + T, LZ1, COLORS.WHITE_INNER, { inner: true });
-        if (DR < DL - 1) {
-          opaque.addBox(1.2, ty, 1.2, DL - 0.6, ty + T, DIM.LEFT_Z0 - 0.1, COLORS.WHITE_INNER, { inner: true });
-        } else {
-          opaque.addBox(1.2, ty, 1.2, DIM.CORNER_TOWER_X0 - 0.1, ty + T, DR, COLORS.WHITE_INNER, { inner: true });
-          opaque.addBox(1.2, ty, DR, DL, ty + T, DIM.LEFT_Z0 - 0.1, COLORS.WHITE_INNER, { inner: true });
-        }
-        opaque.addBox(DIM.CORNER_TOWER_X0 + T + 0.1, ty, 1.2, DIM.RIGHT_X0 - T - 0.1, ty + T, DR - 0.6, COLORS.WHITE_INNER, { inner: true });
-        opaque.addBox(DIM.RIGHT_X0 + T + 0.1, ty, 1.2, DIM.RIGHT_W - T - 0.1, ty + T, DR - 0.6, COLORS.WHITE_INNER, { inner: true });
+    // =========================================================================
+    // SEPARATE OVERHEAD CABINET (220–260 cm, 40 cm tall — "samotná horná skrinka")
+    // =========================================================================
+    if (DIM.SEPARATE_TOP) {
+      const ty0 = DIM.MAIN_H + 0.5; // crisp 5 mm shadow separation gap from main 220 cm wardrobe!
+      const ty1 = TOTAL_H;          // 260.0 cm (1 cm under 261 cm ceiling)
+      const bridgeEndX = v.bridgeOverDoor ? (ROOM.RIGHT_MAX + ROOM.DOOR_W) : DIM.RIGHT_W;
+
+      // Subtle dark separation shadow reveal strip between main wardrobe (220) and separate top box (220.5)
+      opaque.addBox(0.5, DIM.MAIN_H, 0.5, DL - 0.5, ty0, DIM.LEFT_W - 0.5, COLORS.SWITCH_BASE, { edges: false, obj: false });
+      opaque.addBox(DL - 0.5, DIM.MAIN_H, 0.5, DIM.RIGHT_W - 0.5, ty0, DR - 0.5, COLORS.SWITCH_BASE, { edges: false, obj: false });
+
+      // Separate Top Box Carcass — Left + Corner (full DL depth)
+      opaque.addBox(0, ty0, DIM.LEFT_W - T, DL, ty1, DIM.LEFT_W, COLORS.WHITE);
+      opaque.addBox(0, ty0, DIM.LEFT_Z0, DL, ty1, DIM.LEFT_Z0 + T, COLORS.WHITE);
+      opaque.addBox(0, ty0, 0, DL, ty0 + T, DIM.LEFT_W, COLORS.WHITE_INNER);       // Separate bottom panel
+      opaque.addBox(0, ty1 - T, 0, DL, ty1, DIM.LEFT_W, COLORS.WHITE);             // Top ceiling roof
+      opaque.addBox(0, ty0, 0, 1.0, ty1, DIM.LEFT_W, COLORS.WHITE_BACK, { edges: false, ao: 0.88 });
+
+      // Separate Top Box Carcass — Right Wing (slim DR depth, optionally bridged over the 96 cm door to x = 277!)
+      opaque.addBox(DL, ty0, 0, bridgeEndX, ty0 + T, DR, COLORS.WHITE_INNER);      // Separate bottom panel
+      opaque.addBox(DL, ty1 - T, 0, bridgeEndX, ty1, DR, COLORS.WHITE);            // Top ceiling roof
+      opaque.addBox(0, ty0, 0, bridgeEndX, ty1, 1.0, COLORS.WHITE_BACK, { edges: false, ao: 0.88 });
+      // Vertical dividers inside separate top box
+      opaque.addBox(DIM.CORNER_TOWER_X0, ty0, 1.0, DIM.CORNER_TOWER_X0 + T, ty1, DR, COLORS.WHITE);
+      opaque.addBox(DIM.RIGHT_X0, ty0, 1.0, DIM.RIGHT_X0 + T, ty1, DR, COLORS.WHITE);
+      opaque.addBox(DIM.RIGHT_W - T, ty0, 1.0, DIM.RIGHT_W, ty1, DR, COLORS.WHITE);
+      if (v.bridgeOverDoor) {
+        const midDoorX = ROOM.RIGHT_MAX + ROOM.DOOR_W / 2;
+        opaque.addBox(midDoorX - T/2, ty0, 1.0, midDoorX + T/2, ty1, DR, COLORS.WHITE);
+        opaque.addBox(bridgeEndX - T, ty0, 0, bridgeEndX, ty1, DR, COLORS.WHITE);
       }
+
+      // Independent Doors on the Separate Top Cabinet (when Top Box: Closed)
+      if (state.topDoorsClosed) {
+        const dTh = 1.9;
+        const dy0 = ty0 + 0.3, dy1 = ty1 - 0.3;
+        const addTopDoorX = (zA, zB) => {
+          opaque.addBox(DL + 0.1, dy0, zA + 0.25, DL + 0.1 + dTh, dy1, zB - 0.25, COLORS.WHITE_DRAW);
+          // Slim minimalist bottom finger-pull groove / handle
+          const zm = (zA + zB) / 2;
+          opaque.addBox(DL + 0.1 + dTh, dy0 + 3.2, zm - 4.5, DL + 0.1 + dTh + 1.0, dy0 + 4.3, zm + 4.5, COLORS.SILVER, { edges: false });
+        };
+        const addTopDoorZ = (xA, xB) => {
+          opaque.addBox(xA + 0.25, dy0, DR + 0.1, xB - 0.25, dy1, DR + 0.1 + dTh, COLORS.WHITE_DRAW);
+          const xm = (xA + xB) / 2;
+          opaque.addBox(xm - 4.5, dy0 + 3.2, DR + 0.1 + dTh, xm + 4.5, dy0 + 4.3, DR + 0.1 + dTh + 1.0, COLORS.SILVER, { edges: false });
+        };
+        addTopDoorX(DIM.LEFT_Z0, DIM.LEFT_W);
+        addTopDoorX(DR, DIM.LEFT_Z0);
+        addTopDoorZ(DIM.CORNER_TOWER_X0, DIM.RIGHT_X0);
+        addTopDoorZ(DIM.RIGHT_X0, DIM.RIGHT_W);
+        if (v.bridgeOverDoor) {
+          const midDoorX = ROOM.RIGHT_MAX + ROOM.DOOR_W / 2;
+          addTopDoorZ(DIM.RIGHT_W, midDoorX);
+          addTopDoorZ(midDoorX, bridgeEndX);
+        }
+      }
+    } else if (DIM.H > 220) {
+      // Single-piece 236 cm tall wardrobe extra shelf at 201 cm
+      const ty = 201.2;
+      opaque.addBox(1.2, ty, LZ0, DL - 0.6, ty + T, LZ1, COLORS.WHITE_INNER, { inner: true });
+      if (DR < DL - 1) {
+        opaque.addBox(1.2, ty, 1.2, DL - 0.6, ty + T, DIM.LEFT_Z0 - 0.1, COLORS.WHITE_INNER, { inner: true });
+      } else {
+        opaque.addBox(1.2, ty, 1.2, DIM.CORNER_TOWER_X0 - 0.1, ty + T, DR, COLORS.WHITE_INNER, { inner: true });
+        opaque.addBox(1.2, ty, DR, DL, ty + T, DIM.LEFT_Z0 - 0.1, COLORS.WHITE_INNER, { inner: true });
+      }
+      opaque.addBox(DIM.CORNER_TOWER_X0 + T + 0.1, ty, 1.2, DIM.RIGHT_X0 - T - 0.1, ty + T, DR - 0.6, COLORS.WHITE_INNER, { inner: true });
+      opaque.addBox(DIM.RIGHT_X0 + T + 0.1, ty, 1.2, DIM.RIGHT_W - T - 0.1, ty + T, DR - 0.6, COLORS.WHITE_INNER, { inner: true });
     }
 
     if (state.ledsOn) {
-      const ledTop = DIM.H > 220 ? 200.4 : Y_TOP;
+      const ledTop = Y_TOP;
       opaque.addBox(DL - 4.5, ledTop - 1.2, LZ0 + 2, DL - 2.5, ledTop, LZ1 - 2, COLORS.LED, { edges: false, em: 1.0, obj: false });
       opaque.addBox(DL - 4.5, ledTop - 1.2, 4, DL - 2.5, ledTop, DIM.LEFT_Z0 - 2, COLORS.LED, { edges: false, em: 1.0, obj: false });
       opaque.addBox(DIM.CORNER_TOWER_X0 + 3, ledTop - 1.2, DR - 4.5, DIM.RIGHT_X0 - 3, ledTop, DR - 2.5, COLORS.LED, { edges: false, em: 1.0, obj: false });
@@ -1554,7 +1634,12 @@
       // Wardrobe dimensions (dark charcoal pills)
       drawDimLine(hudCtx, vp, w, h, [0, DIM.H + 8, 0], [0, DIM.H + 8, DIM.LEFT_W], DIM.LEFT_W.toFixed(1));
       drawDimLine(hudCtx, vp, w, h, [0, DIM.H + 8, 0], [DIM.RIGHT_W, DIM.H + 8, 0], DIM.RIGHT_W.toFixed(1));
-      drawDimLine(hudCtx, vp, w, h, [0, 0, DIM.LEFT_W + 7], [0, DIM.H, DIM.LEFT_W + 7], DIM.H.toFixed(1));
+      if (DIM.SEPARATE_TOP) {
+        drawDimLine(hudCtx, vp, w, h, [0, 0, DIM.LEFT_W + 7], [0, DIM.MAIN_H, DIM.LEFT_W + 7], `${DIM.MAIN_H.toFixed(0)} Main`);
+        drawDimLine(hudCtx, vp, w, h, [0, DIM.MAIN_H, DIM.LEFT_W + 7], [0, DIM.H, DIM.LEFT_W + 7], '+40 Top Box', '#15803d');
+      } else {
+        drawDimLine(hudCtx, vp, w, h, [0, 0, DIM.LEFT_W + 7], [0, DIM.H, DIM.LEFT_W + 7], DIM.H.toFixed(1));
+      }
       drawDimLine(hudCtx, vp, w, h, [0, 0, DIM.LEFT_W + 7], [DIM.TOTAL_D_L, 0, DIM.LEFT_W + 7], DIM.TOTAL_D_L.toFixed(1));
       drawDimLine(hudCtx, vp, w, h, [DIM.RIGHT_W + 4, 0, 0], [DIM.RIGHT_W + 4, 0, DIM.TOTAL_D_R], `${DIM.D_R.toFixed(0)} (${DIM.TOTAL_D_R.toFixed(1)})`);
       // Real room obstacle limits (both Light Switch at 170 and Door at 181 are on the RIGHT wall!)
@@ -1669,6 +1754,11 @@
     state.heightIdx = (state.heightIdx + 1) % HEIGHT_MODES.length;
     buildScene();
     showToast(HEIGHT_MODES[state.heightIdx].label);
+  });
+  document.getElementById('btn-topdoors').addEventListener('click', () => {
+    state.topDoorsClosed = !state.topDoorsClosed;
+    buildScene();
+    showToast(state.topDoorsClosed ? 'Separate Top Box: Closed' : 'Separate Top Box: Open');
   });
   document.getElementById('btn-dims').addEventListener('click', e => {
     state.showDims = !state.showDims;
