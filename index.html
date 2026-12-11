@@ -2300,23 +2300,20 @@
         const ang = state.animTopAngle;
         const ca = Math.cos(ang), sa = Math.sin(ang);
 
+        // Push-to-open (TIP-ON) handleless paired Left/Right double doors on Left/Corner & Right Top Box
         const addPairDoorsX = (zA, zB) => {
           const zMid = (zA + zB) / 2;
           const wL = (zB - zMid) - 0.55;
           const wR = (zMid - zA) - 0.55;
           opaque.addOrientedDoor(DL + 0.1, zB - 0.2, dy0, dy1, 0, wL, 0, dTh, sa, -ca, COLORS.WHITE_DRAW);
-          opaque.addOrientedDoor(DL + 0.1, zB - 0.2, ym - 6.5, ym + 6.5, wL - 3.0, wL - 1.7, dTh, dTh + 1.3, sa, -ca, COLORS.SILVER, false);
           opaque.addOrientedDoor(DL + 0.1, zA + 0.2, dy0, dy1, -wR, 0, 0, dTh, -sa, -ca, COLORS.WHITE_DRAW);
-          opaque.addOrientedDoor(DL + 0.1, zA + 0.2, ym - 6.5, ym + 6.5, -wR + 1.7, -wR + 3.0, dTh, dTh + 1.3, -sa, -ca, COLORS.SILVER, false);
         };
         const addPairDoorsZ = (xA, xB, depth) => {
           const xMid = (xA + xB) / 2;
           const wL = (xMid - xA) - 0.55;
           const wR = (xB - xMid) - 0.55;
           opaque.addOrientedDoor(xA + 0.2, depth + 0.1, dy0, dy1, 0, wL, 0, dTh, ca, sa, COLORS.WHITE_DRAW);
-          opaque.addOrientedDoor(xA + 0.2, depth + 0.1, ym - 6.5, ym + 6.5, wL - 3.0, wL - 1.7, dTh, dTh + 1.3, ca, sa, COLORS.SILVER, false);
           opaque.addOrientedDoor(xB - 0.2, depth + 0.1, dy0, dy1, -wR, 0, 0, dTh, ca, -sa, COLORS.WHITE_DRAW);
-          opaque.addOrientedDoor(xB - 0.2, depth + 0.1, ym - 6.5, ym + 6.5, -wR + 1.7, -wR + 3.0, dTh, dTh + 1.3, ca, -sa, COLORS.SILVER, false);
         };
 
         addPairDoorsX(DIM.LEFT_Z0, DIM.LEFT_W);
