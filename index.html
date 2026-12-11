@@ -104,6 +104,41 @@
       flex-shrink: 0; display: flex; flex-direction: column; min-height: 0;
       height: 46%; max-height: 46%; border-top: 1px solid var(--border); background: var(--card);
     }
+    .side-tabs {
+      flex-shrink: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+      padding: 8px 10px; border-bottom: 1px solid var(--border); background: var(--card);
+    }
+    .side-tab {
+      border: 1px solid var(--border); background: var(--bg); color: var(--fg);
+      border-radius: 8px; padding: 6px 8px; font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: all 120ms ease; text-align: center;
+    }
+    .side-tab.active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+    .side-panel { display: none; flex: 1; min-height: 0; flex-direction: column; }
+    .side-panel.active { display: flex; }
+    .brief-scroll { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .brief-label { font-size: 12px; font-weight: 600; color: var(--fg); display: block; margin-bottom: 4px; }
+    .brief-sub { font-size: 11px; color: var(--muted); margin: 0 0 6px; line-height: 1.35; }
+    .brief-textarea {
+      width: 100%; min-height: 110px; resize: vertical; border: 1px solid var(--border);
+      border-radius: 9px; padding: 9px 10px; font-family: inherit; font-size: 13px;
+      line-height: 1.45; background: var(--bg); color: var(--fg); outline: none;
+    }
+    .brief-textarea:focus, .brief-field:focus { border-color: var(--primary); background: #fff; }
+    .brief-field {
+      width: 100%; border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px;
+      font-family: inherit; font-size: 12px; background: var(--bg); color: var(--fg); outline: none;
+    }
+    .brief-actions {
+      flex-shrink: 0; border-top: 1px solid var(--border); background: var(--bg);
+      padding: 10px 12px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .brief-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .btn-full { width: 100%; padding: 8px 10px; text-align: center; font-weight: 600; }
+    .stamps-box {
+      padding: 8px 10px; border-radius: 8px; background: var(--bg); border: 1px dashed var(--border);
+      font-size: 12px; color: var(--muted); line-height: 1.4;
+    }
     .list-scroll { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 12px; }
     .list-scroll::-webkit-scrollbar { width: 6px; }
     .list-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
@@ -156,7 +191,8 @@
       <p class="subtitle">185.5 × 160.4 × 201.2 cm · 60.4 cm deep · White Wood</p>
     </div>
     <div class="toolbar">
-      <button id="btn-draw" class="btn">✏️ Draw &amp; Write</button>
+      <button id="btn-draw" class="btn">✏️ Draw</button>
+      <button id="btn-write-nav" class="btn">📝 Write Next Design</button>
       <button id="btn-dims" class="btn active">Dimensions</button>
       <button id="btn-leds" class="btn">Warm LEDs</button>
       <button id="btn-doors" class="btn">Doors: Open</button>
@@ -212,30 +248,77 @@
     </main>
 
     <aside class="sidebar">
-      <div class="list-scroll">
-        <div>
-          <div class="group-head">
-            <span class="group-title">Simple Layouts</span>
-            <span class="group-count">7 options</span>
+      <div class="side-tabs">
+        <button id="tab-layouts" class="side-tab active">Layouts (10)</button>
+        <button id="tab-brief" class="side-tab">📝 Next Design</button>
+      </div>
+
+      <!-- Panel 1: Variations -->
+      <div id="panel-layouts" class="side-panel active">
+        <div class="list-scroll">
+          <div>
+            <div class="group-head">
+              <span class="group-title">Simple Layouts</span>
+              <span class="group-count">7 options</span>
+            </div>
+            <div id="simple-list" class="var-grid"></div>
           </div>
-          <div id="simple-list" class="var-grid"></div>
+          <div class="divider">
+            <div class="group-head">
+              <span class="group-title">Styled Upgrades</span>
+              <span class="group-count">3 options</span>
+            </div>
+            <div id="styled-list" class="var-grid"></div>
+          </div>
         </div>
-        <div class="divider">
-          <div class="group-head">
-            <span class="group-title">Styled Upgrades</span>
-            <span class="group-count">3 options</span>
+
+        <div class="detail-box">
+          <div class="detail-head">
+            <h2 id="detail-title" class="detail-title">—</h2>
+            <span id="detail-badge" class="detail-badge">Simple</span>
           </div>
-          <div id="styled-list" class="var-grid"></div>
+          <p id="detail-desc" class="detail-desc"></p>
+          <div id="detail-sections" class="detail-grid"></div>
         </div>
       </div>
 
-      <div class="detail-box">
-        <div class="detail-head">
-          <h2 id="detail-title" class="detail-title">—</h2>
-          <span id="detail-badge" class="detail-badge">Simple</span>
+      <!-- Panel 2: Write Next Design Brief -->
+      <div id="panel-brief" class="side-panel">
+        <div class="brief-scroll">
+          <div>
+            <label class="brief-label" for="brief-main">Tell me what the next design should be</label>
+            <p class="brief-sub">Write freely here, draw on the 3D wardrobe, then copy &amp; paste back into chat.</p>
+            <textarea id="brief-main" class="brief-textarea" placeholder="Example: Keep layout #3 as the base, put 3 drawers on the left instead of 2, remove the wire basket, make the corner double hanging, and keep everything white &amp; super simple..."></textarea>
+          </div>
+
+          <div>
+            <label class="brief-label" for="brief-left">Left bay (75 cm) — optional</label>
+            <input id="brief-left" class="brief-field" type="text" placeholder="e.g. tall coat rod + 2 drawers at bottom" />
+          </div>
+
+          <div>
+            <label class="brief-label" for="brief-corner">Corner section — optional</label>
+            <input id="brief-corner" class="brief-field" type="text" placeholder="e.g. double hanging + 4 shelves" />
+          </div>
+
+          <div>
+            <label class="brief-label" for="brief-right">Right bay (50 cm) — optional</label>
+            <input id="brief-right" class="brief-field" type="text" placeholder="e.g. 4 shelves + 4 solid white drawers" />
+          </div>
+
+          <div id="stamps-preview" class="stamps-box">
+            No drawings or labels yet. Click <strong>✏️ Draw</strong> anytime to sketch right on the 3D wardrobe.
+          </div>
         </div>
-        <p id="detail-desc" class="detail-desc"></p>
-        <div id="detail-sections" class="detail-grid"></div>
+
+        <div class="brief-actions">
+          <button id="btn-copy-brief-text" class="btn active btn-full">📋 Copy Written Brief for Chat</button>
+          <div class="brief-row">
+            <button id="btn-brief-copy-img" class="btn btn-full">🖼️ Copy Image + Notes</button>
+            <button id="btn-brief-save-img" class="btn btn-full">💾 Save PNG</button>
+          </div>
+          <button id="btn-brief-clear" class="btn btn-full">Clear Notes</button>
+        </div>
       </div>
     </aside>
   </div>
@@ -1422,6 +1505,7 @@
     drawCtx.clearRect(0, 0, w, h);
     for (const item of drawState.items) renderItemToCtx(drawCtx, item, w, h);
     if (drawState.current) renderItemToCtx(drawCtx, drawState.current, w, h);
+    updateStampsPreview();
   }
 
   function hitTestAndErase(px, py) {
@@ -1468,7 +1552,7 @@
   function setDrawMode(on) {
     drawState.active = on;
     document.getElementById('btn-draw').classList.toggle('btn-accent', on);
-    document.getElementById('btn-draw').textContent = on ? '✏️ Drawing ON' : '✏️ Draw & Write';
+    document.getElementById('btn-draw').textContent = on ? '✏️ Drawing ON' : '✏️ Draw';
     document.getElementById('draw-bar').classList.toggle('open', on);
     document.getElementById('hint-badge').style.display = on ? 'none' : '';
     drawCanvas.classList.toggle('drawing', on);
@@ -1579,27 +1663,190 @@
   drawCanvas.addEventListener('pointerup', finishSketch);
   drawCanvas.addEventListener('pointercancel', finishSketch);
 
+  function getBriefFields() {
+    return {
+      quickNote: document.getElementById('note-input').value.trim(),
+      main: document.getElementById('brief-main').value.trim(),
+      left: document.getElementById('brief-left').value.trim(),
+      corner: document.getElementById('brief-corner').value.trim(),
+      right: document.getElementById('brief-right').value.trim(),
+    };
+  }
+
+  function saveBriefToStorage() {
+    try { localStorage.setItem('wardrobe_next_design_v1', JSON.stringify(getBriefFields())); } catch {}
+  }
+
+  function loadBriefFromStorage() {
+    try {
+      const raw = localStorage.getItem('wardrobe_next_design_v1');
+      if (!raw) return;
+      const d = JSON.parse(raw);
+      if (d.quickNote) document.getElementById('note-input').value = d.quickNote;
+      if (d.main) document.getElementById('brief-main').value = d.main;
+      if (d.left) document.getElementById('brief-left').value = d.left;
+      if (d.corner) document.getElementById('brief-corner').value = d.corner;
+      if (d.right) document.getElementById('brief-right').value = d.right;
+    } catch {}
+  }
+
+  function updateStampsPreview() {
+    const el = document.getElementById('stamps-preview');
+    const labels = drawState.items.filter(i => i.type === 'text').map(i => `"${i.text}"`);
+    const shapes = drawState.items.filter(i => i.type !== 'text').length;
+    if (!labels.length && !shapes) {
+      el.innerHTML = 'No drawings or labels yet. Click <strong>✏️ Draw</strong> anytime to sketch right on the 3D wardrobe.';
+      return;
+    }
+    const parts = [];
+    if (shapes) parts.push(`${shapes} sketch mark${shapes > 1 ? 's' : ''}`);
+    if (labels.length) parts.push(`Labels: ${labels.join(', ')}`);
+    el.innerHTML = `<strong>Attached to snapshot:</strong> ${parts.join(' · ')}`;
+  }
+
+  function buildTextBrief() {
+    const v = VARIATIONS.find(x => x.id === state.varId) || VARIATIONS[0];
+    const b = getBriefFields();
+    const labels = drawState.items.filter(i => i.type === 'text').map(i => i.text);
+    const lines = [
+      `Next White Corner Wardrobe Design Request (185.5 × 160.4 × 201.2 cm, White Wood)`,
+      `Starting from: ${v.name} | LEDs: ${state.ledsOn ? 'ON' : 'OFF'} | Doors: ${['Open','Glass','Closed'][state.doorMode]}`,
+    ];
+    if (b.main) lines.push(`\nWhat I want:\n${b.main}`);
+    if (b.left) lines.push(`- Left bay (75 cm): ${b.left}`);
+    if (b.corner) lines.push(`- Corner section: ${b.corner}`);
+    if (b.right) lines.push(`- Right bay (50 cm): ${b.right}`);
+    if (b.quickNote && b.quickNote !== b.main) lines.push(`- Extra note: ${b.quickNote}`);
+    if (labels.length) lines.push(`- Labels placed on 3D view: ${labels.join(', ')}`);
+    return lines.join('\n');
+  }
+
+  function wrapCanvasLines(ctx, text, maxWidth) {
+    const out = [];
+    for (const para of text.split(/\r?\n/)) {
+      if (!para.trim()) { out.push(''); continue; }
+      const words = para.split(/\s+/);
+      let line = '';
+      for (const word of words) {
+        const test = line ? line + ' ' + word : word;
+        if (ctx.measureText(test).width > maxWidth && line) {
+          out.push(line);
+          line = word;
+        } else {
+          line = test;
+        }
+      }
+      if (line) out.push(line);
+    }
+    return out;
+  }
+
   function buildCompositeCanvas() {
     const out = document.createElement('canvas');
-    const note = document.getElementById('note-input').value.trim();
+    const b = getBriefFields();
+    const noteParts = [];
+    if (b.main) noteParts.push(b.main);
+    if (b.left) noteParts.push('Left (75cm): ' + b.left);
+    if (b.corner) noteParts.push('Corner: ' + b.corner);
+    if (b.right) noteParts.push('Right (50cm): ' + b.right);
+    if (b.quickNote && b.quickNote !== b.main) noteParts.push(b.quickNote);
+    const combinedNote = noteParts.join('\n');
+
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const barH = note ? Math.round(44 * dpr) : 0;
+    const fontSize = Math.round(13.5 * dpr);
+    const lineH = Math.round(19 * dpr);
+    const padX = Math.round(18 * dpr);
+    const padY = Math.round(14 * dpr);
+
+    const tmpCtx = out.getContext('2d');
+    tmpCtx.font = `500 ${fontSize}px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
+    const wrapped = combinedNote ? wrapCanvasLines(tmpCtx, 'Next Design Brief: ' + combinedNote, glCanvas.width - padX * 2) : [];
+    const barH = wrapped.length ? (padY * 2 + wrapped.length * lineH) : 0;
+
     out.width = glCanvas.width;
     out.height = glCanvas.height + barH;
     const ctx = out.getContext('2d');
     ctx.drawImage(glCanvas, 0, 0);
     ctx.drawImage(hudCanvas, 0, 0);
     ctx.drawImage(drawCanvas, 0, 0);
-    if (note) {
+
+    if (wrapped.length) {
       ctx.fillStyle = '#18181b';
       ctx.fillRect(0, glCanvas.height, out.width, barH);
       ctx.fillStyle = '#ffffff';
-      ctx.font = `600 ${Math.round(14 * dpr)}px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
-      ctx.textBaseline = 'middle';
-      ctx.fillText('Note: ' + note, Math.round(16 * dpr), glCanvas.height + barH / 2);
+      ctx.font = `500 ${fontSize}px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
+      ctx.textBaseline = 'top';
+      wrapped.forEach((ln, i) => {
+        ctx.fillText(ln, padX, glCanvas.height + padY + i * lineH);
+      });
     }
     return out;
   }
+
+  function setSideTab(tab) {
+    const isBrief = tab === 'brief';
+    document.getElementById('tab-layouts').classList.toggle('active', !isBrief);
+    document.getElementById('tab-brief').classList.toggle('active', isBrief);
+    document.getElementById('panel-layouts').classList.toggle('active', !isBrief);
+    document.getElementById('panel-brief').classList.toggle('active', isBrief);
+    document.getElementById('btn-write-nav').classList.toggle('active', isBrief);
+    if (isBrief) setTimeout(() => document.getElementById('brief-main').focus(), 20);
+  }
+
+  document.getElementById('tab-layouts').addEventListener('click', () => setSideTab('layouts'));
+  document.getElementById('tab-brief').addEventListener('click', () => setSideTab('brief'));
+  document.getElementById('btn-write-nav').addEventListener('click', () => {
+    const isCurrentlyBrief = document.getElementById('panel-brief').classList.contains('active');
+    setSideTab(isCurrentlyBrief ? 'layouts' : 'brief');
+  });
+
+  ['note-input', 'brief-main', 'brief-left', 'brief-corner', 'brief-right'].forEach(id => {
+    document.getElementById(id).addEventListener('input', saveBriefToStorage);
+  });
+
+  document.getElementById('btn-copy-brief-text').addEventListener('click', async () => {
+    const text = buildTextBrief();
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast('Brief copied! Paste right into chat (⌘V)');
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta);
+      showToast('Brief copied! Paste into chat');
+    }
+  });
+
+  const saveCompositePng = () => {
+    const out = buildCompositeCanvas();
+    const a = document.createElement('a');
+    a.download = `wardrobe-next-design-${state.varId}.png`;
+    a.href = out.toDataURL('image/png');
+    a.click();
+    showToast('Saved PNG with your notes — drop it into chat!');
+  };
+
+  const copyCompositePng = () => {
+    const out = buildCompositeCanvas();
+    out.toBlob(async blob => {
+      try {
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+        showToast('Copied image + notes! Paste in chat (⌘V)');
+      } catch {
+        saveCompositePng();
+      }
+    }, 'image/png');
+  };
+
+  document.getElementById('btn-brief-copy-img').addEventListener('click', copyCompositePng);
+  document.getElementById('btn-brief-save-img').addEventListener('click', saveCompositePng);
+  document.getElementById('btn-brief-clear').addEventListener('click', () => {
+    ['note-input', 'brief-main', 'brief-left', 'brief-corner', 'brief-right'].forEach(id => {
+      document.getElementById(id).value = '';
+    });
+    saveBriefToStorage();
+    showToast('Notes cleared');
+  });
 
   document.getElementById('btn-draw').addEventListener('click', () => setDrawMode(!drawState.active));
   document.getElementById('btn-done-draw').addEventListener('click', () => setDrawMode(false));
@@ -1642,31 +1889,11 @@
     if (e.key === 'Escape') closeTextPop();
   });
 
-  document.getElementById('btn-save-img').addEventListener('click', () => {
-    const out = buildCompositeCanvas();
-    const a = document.createElement('a');
-    a.download = `wardrobe-sketch-${state.varId}.png`;
-    a.href = out.toDataURL('image/png');
-    a.click();
-    showToast('Saved PNG — send it back to me!');
-  });
+  document.getElementById('btn-save-img').addEventListener('click', saveCompositePng);
+  document.getElementById('btn-copy-img').addEventListener('click', copyCompositePng);
 
-  document.getElementById('btn-copy-img').addEventListener('click', () => {
-    const out = buildCompositeCanvas();
-    out.toBlob(async blob => {
-      try {
-        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
-        showToast('Copied! Paste right into chat (⌘V)');
-      } catch {
-        const a = document.createElement('a');
-        a.download = `wardrobe-sketch-${state.varId}.png`;
-        a.href = out.toDataURL('image/png');
-        a.click();
-        showToast('Downloaded PNG — drop it into chat!');
-      }
-    }, 'image/png');
-  });
-
+  loadBriefFromStorage();
+  updateStampsPreview();
   renderVariationLists();
   selectVariation('simple_original');
   requestAnimationFrame(render);
