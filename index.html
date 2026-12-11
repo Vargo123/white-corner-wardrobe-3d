@@ -252,33 +252,19 @@
 
     <aside class="sidebar">
       <div class="side-tabs">
-        <button id="tab-layouts" class="side-tab active">Layouts (13)</button>
+        <button id="tab-layouts" class="side-tab active">9 Variations</button>
         <button id="tab-brief" class="side-tab">📝 Next Design</button>
       </div>
 
-      <!-- Panel 1: Variations -->
+      <!-- Panel 1: 9 Tailored Variations -->
       <div id="panel-layouts" class="side-panel active">
         <div class="list-scroll">
           <div>
             <div class="group-head">
-              <span class="group-title">★ Your Custom Sketch</span>
-              <span class="group-count">3 options</span>
+              <span class="group-title">Your 9 Variations (Right = Poličky Only)</span>
+              <span class="group-count">210 + 50 cm</span>
             </div>
             <div id="custom-list" class="var-grid"></div>
-          </div>
-          <div class="divider">
-            <div class="group-head">
-              <span class="group-title">Simple Layouts</span>
-              <span class="group-count">7 options</span>
-            </div>
-            <div id="simple-list" class="var-grid"></div>
-          </div>
-          <div class="divider">
-            <div class="group-head">
-              <span class="group-title">Styled Upgrades</span>
-              <span class="group-count">3 options</span>
-            </div>
-            <div id="styled-list" class="var-grid"></div>
           </div>
         </div>
 
@@ -398,18 +384,21 @@
   let Y_BOT = DIM.PLINTH + DIM.T;
   let Y_TOP = DIM.MAIN_H - DIM.T;
 
+  // =========================================================================
+  // 9 TAILORED VARIATIONS (210 Main + 50 L/R Top Box · Right = Poličky Only!)
+  // =========================================================================
   const VARIATIONS = [
-    // --- YOUR CUSTOM SKETCH VARIATIONS (210 cm Main + Separate 50 cm L/R Top Box + Graduated Šuflíky) ---
     {
-      id: 'custom_sketch_1',
+      id: 'v1_balanced',
       group: 'custom',
-      name: '★ Custom 1 — 210 Main + 50 Top Box (L/R Doors)',
-      short: '210 cm main + 50 cm center-split L/R top box + graduated šuflíky',
-      desc: 'Main wardrobe at 210 cm with slim 38 cm right side (+6 cm to 166.4 cm). Graduated handleless šuflíky (13 / 16 / 18 / 21 cm) aligned symmetrically on both sides, even open poličky above, and a larger 50 cm tall separate top cabinet (210–260 cm) with center-split L/R hinged double doors.',
+      badge: 'Balanced',
+      name: '1. Classic Balanced (4 Left Šuflíky)',
+      short: '4 graduated left drawers + double corner hang + 6×6 right poličky',
+      desc: 'Clean everyday all-rounder: 4 graduated left šuflíky (13 / 16 / 18 / 21 cm) + hanging rail + top shelf, double hanging in the corner, pure open poličky (6 equal ~33 cm cubbies each) across the slim right side next to the door, and the 50 cm L/R top box.',
       defaultLeds: false,
       hardware: 'silver',
       bridgeOverDoor: false,
-      summary: { left: 'Polička, rail + 4 graduated šuflíky', corner: 'Double rails + 5 even poličky', right: '3 poličky + 4 graduated šuflíky' },
+      summary: { left: 'Polička, rail + 4 šuflíky', corner: 'Double hanging rails', right: 'Only poličky (6 + 6 cubbies)' },
       left: [
         { type: 'shelf', y: 184 },
         { type: 'rod', y: 176 },
@@ -423,26 +412,24 @@
       cornerTopShelf: null,
       cornerShelves: [175, 142, 109, 76, 43],
       right: [
-        { type: 'shelf', y: 176 },
-        { type: 'shelf', y: 145 },
-        { type: 'shelf', y: 114 },
-        { type: 'shelf', y: 82 },
-        { type: 'drawer', y0: 68, h: 13 },
-        { type: 'drawer', y0: 51, h: 16 },
-        { type: 'drawer', y0: 32, h: 18 },
-        { type: 'drawer', y0: 10, h: 21 },
+        { type: 'shelf', y: 175 },
+        { type: 'shelf', y: 142 },
+        { type: 'shelf', y: 109 },
+        { type: 'shelf', y: 76 },
+        { type: 'shelf', y: 43 },
       ]
     },
     {
-      id: 'custom_sketch_2',
+      id: 'v2_over_door',
       group: 'custom',
-      name: '★ Custom 2 — Max Space (50 cm L/R Top Box Over Door)',
-      short: '210 cm main + 50 cm L/R double-door top box bridged over door',
-      desc: 'Maximizes every centimeter of your room: 210 cm main wardrobe with graduated šuflíky + even open poličky, topped by the 50 cm tall separate overhead cabinet (210–260 cm) with center-split L/R hinged double doors extending cleanly 8.5 cm above the 96×202 cm room door.',
+      badge: 'Max Space',
+      name: '2. Over-Door Top Box (Max Ceiling Space)',
+      short: 'Same balanced layout + 50 cm L/R top box bridged over the 96 cm door',
+      desc: 'Identical clean main wardrobe (4 left šuflíky, double corner hang, pure right-side poličky), while the separate 50 cm L/R top cabinet extends cleanly across the 96×202 cm room door (8.5 cm above the door frame) for huge extra seasonal storage.',
       defaultLeds: false,
       hardware: 'silver',
       bridgeOverDoor: true,
-      summary: { left: 'Polička, rail + 4 graduated šuflíky', corner: 'Double rails + 5 even poličky', right: '3 poličky + 4 šuflíky + 50cm over-door' },
+      summary: { left: 'Polička, rail + 4 šuflíky', corner: 'Double hanging rails', right: 'Only poličky + over-door 50 cm box' },
       left: [
         { type: 'shelf', y: 184 },
         { type: 'rod', y: 176 },
@@ -456,26 +443,24 @@
       cornerTopShelf: null,
       cornerShelves: [175, 142, 109, 76, 43],
       right: [
-        { type: 'shelf', y: 176 },
-        { type: 'shelf', y: 145 },
-        { type: 'shelf', y: 114 },
-        { type: 'shelf', y: 82 },
-        { type: 'drawer', y0: 68, h: 13 },
-        { type: 'drawer', y0: 51, h: 16 },
-        { type: 'drawer', y0: 32, h: 18 },
-        { type: 'drawer', y0: 10, h: 21 },
+        { type: 'shelf', y: 175 },
+        { type: 'shelf', y: 142 },
+        { type: 'shelf', y: 109 },
+        { type: 'shelf', y: 76 },
+        { type: 'shelf', y: 43 },
       ]
     },
     {
-      id: 'custom_sketch_3',
+      id: 'v3_five_drawers',
       group: 'custom',
-      name: '★ Custom 3 — 10-Drawer System (210 + 50 Top Box)',
-      short: '5 left + 5 right graduated šuflíky + open poličky + 50 cm L/R top box',
-      desc: 'Structured 5-tier drawer towers on both sides (two 12 cm top sock/underwear drawers, two 16 cm medium drawers, one 23 cm deep bottom drawer) inside the 210 cm main wardrobe, plus the 50 cm tall separate overhead cabinet (210–260 cm) with L/R hinged doors.',
+      badge: 'Extra Drawers',
+      name: '3. 5 Left Šuflíky (2 Slim Sock Drawers)',
+      short: '2 slim top sock/underwear drawers + 3 deeper drawers + right poličky',
+      desc: 'Upgrades the left bay to 5 graduated šuflíky (two slim 12 cm top drawers for socks/underwear/accessories, two 16 cm t-shirt drawers, one deep 23 cm bottom drawer) with a tall hanging rail above and pure even poličky on the right.',
       defaultLeds: false,
       hardware: 'silver',
       bridgeOverDoor: false,
-      summary: { left: 'Tall rail + 5 graduated šuflíky', corner: 'Tall rail + 5 even poličky', right: '3 poličky + 5 graduated šuflíky' },
+      summary: { left: 'Rail + 5 graduated šuflíky', corner: 'Double hanging rails', right: 'Only poličky (6 + 6 cubbies)' },
       left: [
         { type: 'rod', y: 198 },
         { type: 'shelf', y: 94 },
@@ -485,317 +470,208 @@
         { type: 'drawer', y0: 34, h: 16 },
         { type: 'drawer', y0: 10, h: 23 },
       ],
+      cornerRod: [198, 104],
+      cornerTopShelf: null,
+      cornerShelves: [175, 142, 109, 76, 43],
+      right: [
+        { type: 'shelf', y: 175 },
+        { type: 'shelf', y: 142 },
+        { type: 'shelf', y: 109 },
+        { type: 'shelf', y: 76 },
+        { type: 'shelf', y: 43 },
+      ]
+    },
+    {
+      id: 'v4_long_coats',
+      group: 'custom',
+      badge: 'Long Hang',
+      name: '4. Long Coats + 3 Deep Left Šuflíky',
+      short: 'Extra-tall hanging (130 cm left + full corner) + 3 deep drawers',
+      desc: 'Best for long winter coats, hoodies, and dresses: lowers the left drawer stack to 3 deep spacious šuflíky (15 / 19 / 22 cm) for 130 cm clear hang above, full-height corner hanging, and pure open poličky next to the door (6 + 7 levels).',
+      defaultLeds: false,
+      hardware: 'silver',
+      bridgeOverDoor: false,
+      summary: { left: 'Long rail (130cm) + 3 deep šuflíky', corner: 'Full-height coat rail', right: 'Only poličky (6 + 7 levels)' },
+      left: [
+        { type: 'rod', y: 198 },
+        { type: 'shelf', y: 69 },
+        { type: 'drawer', y0: 53, h: 15 },
+        { type: 'drawer', y0: 33, h: 19 },
+        { type: 'drawer', y0: 10, h: 22 },
+      ],
       cornerRod: [198],
       cornerTopShelf: null,
       cornerShelves: [175, 142, 109, 76, 43],
       right: [
-        { type: 'shelf', y: 176 },
-        { type: 'shelf', y: 149 },
+        { type: 'shelf', y: 180 },
+        { type: 'shelf', y: 151 },
         { type: 'shelf', y: 122 },
+        { type: 'shelf', y: 93 },
+        { type: 'shelf', y: 64 },
+        { type: 'shelf', y: 36 },
+      ]
+    },
+    {
+      id: 'v5_dense_policky',
+      group: 'custom',
+      badge: 'Dense Shelves',
+      name: '5. Dense Right Poličky (7 + 7 Compact Levels)',
+      short: '14 compact ~28 cm open shelves on the right for tees, knits & shoes',
+      desc: 'Packs maximum folded storage along the slim right wall with 6 shelves per column (14 total ~28 cm high cubbies — no wasted empty air above folded stacks), paired with 4 graduated left šuflíky and double corner hanging.',
+      defaultLeds: false,
+      hardware: 'silver',
+      bridgeOverDoor: false,
+      summary: { left: 'Polička, rail + 4 šuflíky', corner: 'Double hanging rails', right: 'Only poličky (7 + 7 tight levels)' },
+      left: [
+        { type: 'shelf', y: 184 },
+        { type: 'rod', y: 176 },
+        { type: 'shelf', y: 82 },
+        { type: 'drawer', y0: 68, h: 13 },
+        { type: 'drawer', y0: 51, h: 16 },
+        { type: 'drawer', y0: 32, h: 18 },
+        { type: 'drawer', y0: 10, h: 21 },
+      ],
+      cornerRod: [198, 104],
+      cornerTopShelf: null,
+      cornerShelves: [180, 151, 122, 93, 64, 36],
+      right: [
+        { type: 'shelf', y: 180 },
+        { type: 'shelf', y: 151 },
+        { type: 'shelf', y: 122 },
+        { type: 'shelf', y: 93 },
+        { type: 'shelf', y: 64 },
+        { type: 'shelf', y: 36 },
+      ]
+    },
+    {
+      id: 'v6_bags_boots',
+      group: 'custom',
+      badge: 'Bags & Boots',
+      name: '6. Tall Bottom Cubbies (Backpacks / Boots)',
+      short: '48 cm tall bottom open cubbies on right + 4 big upper poličky',
+      desc: 'Leaves generous 48 cm tall open spaces at the bottom of both right-side columns for backpacks, gym bags, tall boots, or laundry hampers, with 4 spacious ~36 cm poličky above and 4 graduated left šuflíky.',
+      defaultLeds: false,
+      hardware: 'silver',
+      bridgeOverDoor: false,
+      summary: { left: 'Polička, rail + 4 šuflíky', corner: 'Double hanging rails', right: 'Tall 48cm base + 4 upper poličky' },
+      left: [
+        { type: 'shelf', y: 184 },
+        { type: 'rod', y: 176 },
+        { type: 'shelf', y: 82 },
+        { type: 'drawer', y0: 68, h: 13 },
+        { type: 'drawer', y0: 51, h: 16 },
+        { type: 'drawer', y0: 32, h: 18 },
+        { type: 'drawer', y0: 10, h: 21 },
+      ],
+      cornerRod: [198, 104],
+      cornerTopShelf: null,
+      cornerShelves: [172, 134, 96, 58],
+      right: [
+        { type: 'shelf', y: 172 },
+        { type: 'shelf', y: 134 },
+        { type: 'shelf', y: 96 },
+        { type: 'shelf', y: 58 },
+      ]
+    },
+    {
+      id: 'v7_six_drawers',
+      group: 'custom',
+      badge: '6 Drawers',
+      name: '7. Max Left Šuflíky (6-Drawer Tower)',
+      short: '6 graduated left drawers (up to waist height) + corner coat rail',
+      desc: 'Turns the left base into a full 6-drawer chest (two 11 cm slim top drawers + 14 + 16 + 18 + 21 cm) with an upper shirt hanging rail, long corner coat rail + top shelf, and clean open poličky all along the right side.',
+      defaultLeds: false,
+      hardware: 'silver',
+      bridgeOverDoor: false,
+      summary: { left: 'Shirt rail + 6 graduated šuflíky', corner: 'Top shelf + tall coat rail', right: 'Only poličky (6 + 6 cubbies)' },
+      left: [
+        { type: 'rod', y: 198 },
+        { type: 'shelf', y: 107 },
+        { type: 'drawer', y0: 95, h: 11 },
+        { type: 'drawer', y0: 83, h: 11 },
+        { type: 'drawer', y0: 68, h: 14 },
+        { type: 'drawer', y0: 51, h: 16 },
+        { type: 'drawer', y0: 32, h: 18 },
+        { type: 'drawer', y0: 10, h: 21 },
+      ],
+      cornerRod: [168],
+      cornerTopShelf: 176,
+      cornerShelves: [175, 142, 109, 76, 43],
+      right: [
+        { type: 'shelf', y: 175 },
+        { type: 'shelf', y: 142 },
+        { type: 'shelf', y: 109 },
+        { type: 'shelf', y: 76 },
+        { type: 'shelf', y: 43 },
+      ]
+    },
+    {
+      id: 'v8_max_everything',
+      group: 'custom',
+      badge: 'Max Storage',
+      name: '8. Ultimate Max Storage (Over-Door + 5 Šuflíky + 14 Poličky)',
+      short: 'Every inch maxed: 5 left drawers, double hang, 14 right poličky + over-door box',
+      desc: 'Maximum storage version combining 5 graduated left šuflíky, double corner hanging, 14 compact right-side poličky (7 + 7 levels), and the 50 cm L/R top box bridged all the way over the 96 cm room door.',
+      defaultLeds: false,
+      hardware: 'silver',
+      bridgeOverDoor: true,
+      summary: { left: 'Rail + 5 graduated šuflíky', corner: 'Double hanging rails', right: '14 right poličky + over-door box' },
+      left: [
+        { type: 'rod', y: 198 },
         { type: 'shelf', y: 94 },
         { type: 'drawer', y0: 81, h: 12 },
         { type: 'drawer', y0: 68, h: 12 },
         { type: 'drawer', y0: 51, h: 16 },
         { type: 'drawer', y0: 34, h: 16 },
         { type: 'drawer', y0: 10, h: 23 },
-      ]
-    },
-    {
-      id: 'simple_original',
-      group: 'simple',
-      name: '1. White Original',
-      short: 'Exact original layout in crisp white wood',
-      desc: 'Keeps the exact interior from the original plan—converted to clean matte white wood as a baseline.',
-      defaultLeds: false,
-      hardware: 'silver',
-      summary: { left: 'Rail + 2 shelves', corner: 'Mid rail + 4 shelves', right: '4 shelves, 3 drawers, basket' },
-      left: [
-        { type: 'rod', y: 191 },
-        { type: 'shelf', y: 74 },
-        { type: 'shelf', y: 40 },
       ],
-      cornerRod: [108],
+      cornerRod: [198, 104],
       cornerTopShelf: null,
-      cornerShelves: [158, 120, 82, 44],
+      cornerShelves: [180, 151, 122, 93, 64, 36],
       right: [
-        { type: 'shelf', y: 170 },
-        { type: 'shelf', y: 142 },
-        { type: 'shelf', y: 114 },
-        { type: 'shelf', y: 86 },
-        { type: 'drawer', y0: 68, h: 16 },
-        { type: 'drawer', y0: 50, h: 16 },
-        { type: 'drawer', y0: 32, h: 16 },
-        { type: 'basket', y0: 14, h: 16 },
+        { type: 'shelf', y: 180 },
+        { type: 'shelf', y: 151 },
+        { type: 'shelf', y: 122 },
+        { type: 'shelf', y: 93 },
+        { type: 'shelf', y: 64 },
+        { type: 'shelf', y: 36 },
       ]
     },
     {
-      id: 'simple_shelves_drawers',
-      group: 'simple',
-      name: '2. Clean Shelves + 4 Drawers',
-      short: 'Folded-first simplicity with corner hanging',
-      desc: 'Maximum folded storage with evenly spaced white shelves on the left and 4 clean flat-front drawers on the right, leaving the corner for hanging.',
-      defaultLeds: false,
-      hardware: 'silver',
-      summary: { left: '5 clean shelves', corner: 'Tall rail + 4 shelves', right: '4 shelves + 4 drawers' },
-      left: [
-        { type: 'shelf', y: 166 },
-        { type: 'shelf', y: 134 },
-        { type: 'shelf', y: 102 },
-        { type: 'shelf', y: 70 },
-        { type: 'shelf', y: 38 },
-      ],
-      cornerRod: [188],
-      cornerTopShelf: null,
-      cornerShelves: [160, 122, 84, 46],
-      right: [
-        { type: 'shelf', y: 172 },
-        { type: 'shelf', y: 144 },
-        { type: 'shelf', y: 116 },
-        { type: 'shelf', y: 88 },
-        { type: 'drawer', y0: 70, h: 16 },
-        { type: 'drawer', y0: 52, h: 16 },
-        { type: 'drawer', y0: 34, h: 16 },
-        { type: 'drawer', y0: 16, h: 16 },
-      ]
-    },
-    {
-      id: 'simple_balanced',
-      group: 'simple',
-      name: '3. Everyday Balanced',
-      short: 'Hanging + 2 drawers left, shelves + 4 drawers right',
-      desc: 'Clean all-rounder for everyday clothes: tall hanging over 2 wide drawers on the left, corner hanging + shelves, and 4 drawers on the right.',
-      defaultLeds: false,
-      hardware: 'silver',
-      summary: { left: 'Shelf, rail + 2 drawers', corner: 'Top shelf, mid rail + 4 shelves', right: '4 shelves + 4 drawers' },
-      left: [
-        { type: 'shelf', y: 170 },
-        { type: 'rod', y: 162 },
-        { type: 'shelf', y: 48 },
-        { type: 'drawer', y0: 30, h: 16 },
-        { type: 'drawer', y0: 12, h: 16 },
-      ],
-      cornerRod: [158],
-      cornerTopShelf: 168,
-      cornerShelves: [160, 122, 84, 46],
-      right: [
-        { type: 'shelf', y: 172 },
-        { type: 'shelf', y: 144 },
-        { type: 'shelf', y: 116 },
-        { type: 'shelf', y: 88 },
-        { type: 'drawer', y0: 70, h: 16 },
-        { type: 'drawer', y0: 52, h: 16 },
-        { type: 'drawer', y0: 34, h: 16 },
-        { type: 'drawer', y0: 16, h: 16 },
-      ]
-    },
-    {
-      id: 'simple_double_hang',
-      group: 'simple',
-      name: '4. Double Hanging Everywhere',
-      short: 'Max shirts, tees & jackets with zero fuss',
-      desc: 'Simple two-tier hanging in both the left bay and corner—great for hanging shirts, jackets, and trousers instead of folding.',
-      defaultLeds: false,
-      hardware: 'silver',
-      summary: { left: 'Double hanging rails', corner: 'Double rails + 4 shelves', right: '4 shelves + 3 drawers' },
-      left: [
-        { type: 'rod', y: 188 },
-        { type: 'shelf', y: 102 },
-        { type: 'rod', y: 94 },
-      ],
-      cornerRod: [188, 98],
-      cornerTopShelf: null,
-      cornerShelves: [160, 122, 84, 46],
-      right: [
-        { type: 'shelf', y: 170 },
-        { type: 'shelf', y: 140 },
-        { type: 'shelf', y: 110 },
-        { type: 'shelf', y: 80 },
-        { type: 'drawer', y0: 62, h: 16 },
-        { type: 'drawer', y0: 44, h: 16 },
-        { type: 'drawer', y0: 26, h: 16 },
-      ]
-    },
-    {
-      id: 'simple_shoes_hanging',
-      group: 'simple',
-      name: '5. Simple Hanging + Shoes',
-      short: 'Clean coat rail over flat shoe shelves',
-      desc: 'Simple white flat shelves at the bottom left for daily shoes and boots, long hanging above, and clean drawers + shelves on the right.',
-      defaultLeds: false,
-      hardware: 'silver',
-      summary: { left: 'Top shelf, rail + 2 shoe shelves', corner: 'Mid rail + 4 shelves', right: '3 shelves + 4 drawers' },
-      left: [
-        { type: 'shelf', y: 172 },
-        { type: 'rod', y: 164 },
-        { type: 'shelf', y: 54 },
-        { type: 'shelf', y: 32 },
-      ],
-      cornerRod: [168],
-      cornerTopShelf: 176,
-      cornerShelves: [160, 122, 84, 46],
-      right: [
-        { type: 'shelf', y: 166 },
-        { type: 'shelf', y: 134 },
-        { type: 'shelf', y: 102 },
-        { type: 'shelf', y: 84 },
-        { type: 'drawer', y0: 66, h: 16 },
-        { type: 'drawer', y0: 48, h: 16 },
-        { type: 'drawer', y0: 30, h: 16 },
-        { type: 'drawer', y0: 12, h: 16 },
-      ]
-    },
-    {
-      id: 'simple_minimalist',
-      group: 'simple',
-      name: '6. Scandinavian Minimalist',
-      short: 'Max hanging + sleek handleless drawers',
-      desc: 'Ultra-clean, symmetrical white layout: hanging across all three bays with 6 handleless drawers tucked cleanly at the base.',
-      defaultLeds: false,
-      hardware: 'silver',
-      summary: { left: 'Top shelf, coat rail + 2 drawers', corner: 'Double rails + 4 shelves', right: 'Top shelf, rail + 4 drawers' },
-      left: [
-        { type: 'shelf', y: 172 },
-        { type: 'rod', y: 164 },
-        { type: 'shelf', y: 48 },
-        { type: 'drawer', y0: 30, h: 16 },
-        { type: 'drawer', y0: 12, h: 16 },
-      ],
-      cornerRod: [190, 100],
-      cornerTopShelf: null,
-      cornerShelves: [160, 122, 84, 46],
-      right: [
-        { type: 'shelf', y: 172 },
-        { type: 'rod', y: 164 },
-        { type: 'shelf', y: 84 },
-        { type: 'drawer', y0: 66, h: 16 },
-        { type: 'drawer', y0: 48, h: 16 },
-        { type: 'drawer', y0: 30, h: 16 },
-        { type: 'drawer', y0: 12, h: 16 },
-      ]
-    },
-    {
-      id: 'simple_drawers_heavy',
-      group: 'simple',
-      name: '7. Drawers Heavy (8 Drawers)',
-      short: '4 wide drawers left + 4 drawers right',
-      desc: 'Keeps everything hidden and tidy with 8 total matte-white drawers across both straight sections while keeping hanging space above and in the corner.',
-      defaultLeds: false,
-      hardware: 'silver',
-      summary: { left: 'Upper rail + 4 wide drawers', corner: 'Tall rail + 4 shelves', right: '4 shelves + 4 drawers' },
-      left: [
-        { type: 'rod', y: 188 },
-        { type: 'shelf', y: 84 },
-        { type: 'drawer', y0: 66, h: 16 },
-        { type: 'drawer', y0: 48, h: 16 },
-        { type: 'drawer', y0: 30, h: 16 },
-        { type: 'drawer', y0: 12, h: 16 },
-      ],
-      cornerRod: [188],
-      cornerTopShelf: null,
-      cornerShelves: [160, 122, 84, 46],
-      right: [
-        { type: 'shelf', y: 172 },
-        { type: 'shelf', y: 144 },
-        { type: 'shelf', y: 116 },
-        { type: 'shelf', y: 84 },
-        { type: 'drawer', y0: 66, h: 16 },
-        { type: 'drawer', y0: 48, h: 16 },
-        { type: 'drawer', y0: 30, h: 16 },
-        { type: 'drawer', y0: 12, h: 16 },
-      ]
-    },
-    {
-      id: 'styled_boutique',
-      group: 'styled',
-      name: '8. Boutique Glass & Warm LEDs',
-      short: 'Glass-front drawers, felt tray & warm lighting',
-      desc: 'Hotel dressing-room feel: double chrome rails, tempered glass shelf over a divided felt organizer tray, 3 glass-front drawers, and warm LED strips.',
+      id: 'v9_warm_led',
+      group: 'custom',
+      badge: 'Warm LED',
+      name: '9. Warm LED Showcase (Lit Poličky + Glass-Top Šuflíky)',
+      short: 'Warm 3000K LED strips on right poličky + glass top shelf + 4 left drawers',
+      desc: 'Same ultra-clean geometry (210 + 50 L/R top box, pure open poličky next to the door) elevated with warm under-shelf LED lighting across the right poličky, chrome rails, and a tempered glass display shelf directly over the 4 graduated left šuflíky.',
       defaultLeds: true,
       hardware: 'chrome',
-      summary: { left: 'Double chrome rails + LED', corner: 'Tall rail + 4 LED shelves', right: 'Glass shelf, tray + 3 glass drawers' },
+      bridgeOverDoor: false,
+      summary: { left: 'Rail, glass top + 4 šuflíky', corner: 'Double chrome rails + LED', right: 'LED-lit poličky (6 + 6 cubbies)' },
       left: [
-        { type: 'rod', y: 189 },
-        { type: 'rod', y: 100 },
+        { type: 'shelf', y: 184 },
+        { type: 'rod', y: 176 },
+        { type: 'glass_shelf', y: 82 },
+        { type: 'drawer', y0: 68, h: 13 },
+        { type: 'drawer', y0: 51, h: 16 },
+        { type: 'drawer', y0: 32, h: 18 },
+        { type: 'drawer', y0: 10, h: 21 },
       ],
-      cornerRod: [189],
+      cornerRod: [198, 104],
       cornerTopShelf: null,
-      cornerShelves: [160, 122, 84, 46],
+      cornerShelves: [175, 142, 109, 76, 43],
       right: [
-        { type: 'shelf', y: 170 },
+        { type: 'shelf', y: 175 },
         { type: 'shelf', y: 142 },
-        { type: 'glass_shelf', y: 114 },
-        { type: 'felt_tray', y0: 94, h: 7, felt: 'light' },
-        { type: 'glass_drawer', y0: 74, h: 17 },
-        { type: 'glass_drawer', y0: 54, h: 17 },
-        { type: 'glass_drawer', y0: 34, h: 17 },
-      ]
-    },
-    {
-      id: 'styled_organizer',
-      group: 'styled',
-      name: '9. Max Organizer (Shoes & Trousers)',
-      short: 'Pull-out trouser rack, angled shoes & mesh baskets',
-      desc: 'Dedicated organizers for every category: trouser rack, 3 angled shoe trays, 3 solid drawers, and 2 ventilated mesh baskets.',
-      defaultLeds: false,
-      hardware: 'white',
-      summary: { left: 'Rail, trouser rack + 3 shoe trays', corner: 'Top shelf, mid rail + 4 shelves', right: '3 shelves, 3 drawers + 2 mesh baskets' },
-      left: [
-        { type: 'shelf', y: 174 },
-        { type: 'rod', y: 166 },
-        { type: 'trouser_rack', y: 92 },
-        { type: 'shoe_shelf', y: 60 },
-        { type: 'shoe_shelf', y: 38 },
-        { type: 'shoe_shelf', y: 16 },
-      ],
-      cornerRod: [110],
-      cornerTopShelf: 172,
-      cornerShelves: [160, 122, 84, 46],
-      right: [
-        { type: 'shelf', y: 172 },
-        { type: 'shelf', y: 146 },
-        { type: 'shelf', y: 120 },
-        { type: 'shelf', y: 98 },
-        { type: 'drawer', y0: 80, h: 16 },
-        { type: 'drawer', y0: 62, h: 16 },
-        { type: 'drawer', y0: 44, h: 16 },
-        { type: 'basket', y0: 27, h: 15 },
-        { type: 'basket', y0: 10, h: 15 },
-      ]
-    },
-    {
-      id: 'styled_architectural',
-      group: 'styled',
-      name: '10. White & Matte Black Contrast',
-      short: 'White wood + black rails, pulls & vertical LEDs',
-      desc: 'Crisp matte-white carcass accented with matte-black hanging rods, black trouser rack, slim black drawer pulls, smoked glass, and warm LEDs.',
-      defaultLeds: true,
-      hardware: 'black',
-      summary: { left: 'Black rail, trouser rack + 2 shelves', corner: 'Black rail + 4 LED shelves', right: 'Smoked glass, tray, 3 drawers, 2 shoe trays' },
-      left: [
-        { type: 'rod', y: 188 },
-        { type: 'trouser_rack', y: 100 },
-        { type: 'shelf', y: 56 },
-        { type: 'shelf', y: 30 },
-      ],
-      cornerRod: [188],
-      cornerTopShelf: null,
-      cornerShelves: [160, 122, 84, 46],
-      right: [
-        { type: 'shelf', y: 172 },
-        { type: 'shelf', y: 144 },
-        { type: 'smoked_glass_shelf', y: 112 },
-        { type: 'felt_tray', y0: 98, h: 7, felt: 'dark' },
-        { type: 'drawer', y0: 79, h: 16, pull: 'black' },
-        { type: 'drawer', y0: 61, h: 16, pull: 'black' },
-        { type: 'drawer', y0: 43, h: 16, pull: 'black' },
-        { type: 'shoe_shelf', y: 27, black: true },
-        { type: 'shoe_shelf', y: 12, black: true },
+        { type: 'shelf', y: 109 },
+        { type: 'shelf', y: 76 },
+        { type: 'shelf', y: 43 },
       ]
     }
   ];
 
   const state = {
-    varId: 'custom_sketch_1',
+    varId: 'v1_balanced',
     fitIdx: 0,
     heightIdx: 0,
     topDoorMode: 0, // 0 = Closed (L/R center-split), 1 = Swung Open (L/R 55°), 2 = Inside Only
@@ -1492,8 +1368,15 @@
       opaque.addBox(DL - 4.5, ledTop - 1.2, 4, DL - 2.5, ledTop, DIM.LEFT_Z0 - 2, COLORS.LED, { edges: false, em: 1.0, obj: false });
       opaque.addBox(DIM.CORNER_TOWER_X0 + 3, ledTop - 1.2, DR - 4.5, DIM.RIGHT_X0 - 3, ledTop, DR - 2.5, COLORS.LED, { edges: false, em: 1.0, obj: false });
       opaque.addBox(DIM.RIGHT_X0 + 3, ledTop - 1.2, DR - 4.5, DIM.RIGHT_W - 3, ledTop, DR - 2.5, COLORS.LED, { edges: false, em: 1.0, obj: false });
-      for (const sy of v.cornerShelves) {
+      for (const rawSy of v.cornerShelves) {
+        const sy = Math.min(rawSy, Y_TOP - 14);
         opaque.addBox(DIM.CORNER_TOWER_X0 + 3, sy - 0.9, DR - 4.2, DIM.RIGHT_X0 - 3, sy, DR - 2.6, COLORS.LED, { edges: false, em: 1.0, obj: false });
+      }
+      for (const item of v.right) {
+        if (item.type === 'shelf') {
+          const sy = Math.min(item.y, Y_TOP - 10);
+          opaque.addBox(DIM.RIGHT_X0 + 3, sy - 0.9, DR - 4.2, DIM.RIGHT_W - 3, sy, DR - 2.6, COLORS.LED, { edges: false, em: 1.0, obj: false });
+        }
       }
       if (v.id === 'styled_architectural') {
         opaque.addBox(DL - 2.6, Y_BOT + 4, LZ0 + 0.4, DL - 1.2, ledTop - 2, LZ0 + 1.8, COLORS.LED, { edges: false, em: 1.0, obj: false });
@@ -1782,7 +1665,7 @@
     document.getElementById('btn-leds').classList.toggle('active', state.ledsOn);
     document.querySelectorAll('.var-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.id === id));
     document.getElementById('detail-title').textContent = v.name;
-    document.getElementById('detail-badge').textContent = v.group === 'custom' ? 'Your Sketch' : (v.group === 'simple' ? 'Simple' : 'Styled');
+    document.getElementById('detail-badge').textContent = v.badge || 'Custom';
     document.getElementById('detail-desc').textContent = v.desc;
     const fm = FIT_MODES[state.fitIdx];
     document.getElementById('detail-sections').innerHTML = `
@@ -1795,15 +1678,13 @@
 
   function renderVariationLists() {
     const customEl = document.getElementById('custom-list');
-    const simpleEl = document.getElementById('simple-list');
-    const styledEl = document.getElementById('styled-list');
     for (const v of VARIATIONS) {
       const btn = document.createElement('button');
       btn.dataset.id = v.id;
       btn.className = 'var-btn';
       btn.innerHTML = `<div class="var-name">${v.name}</div><div class="var-short">${v.short}</div>`;
       btn.addEventListener('click', () => selectVariation(v.id));
-      (v.group === 'custom' ? customEl : (v.group === 'simple' ? simpleEl : styledEl)).appendChild(btn);
+      customEl.appendChild(btn);
     }
   }
 
@@ -2332,7 +2213,7 @@
   loadBriefFromStorage();
   updateStampsPreview();
   renderVariationLists();
-  selectVariation('custom_sketch_1');
+  selectVariation('v1_balanced');
   requestAnimationFrame(render);
 })();
 </script>
