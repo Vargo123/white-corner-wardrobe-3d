@@ -221,7 +221,7 @@
   <header>
     <div class="title-wrap">
       <h1 class="title">White Corner Wardrobe — Your Room 3D</h1>
-      <p id="header-sub" class="subtitle">Custom: Left 185.5×60.4 · Right 169.4×40.4 (0.6 cm to switch) · 200 Main + 60 Top Box</p>
+      <p id="header-sub" class="subtitle">Final: Left 185.5×60.4 · Right 169.4×50.4 (48 cm frame, 0.6 cm to switch) · 200 Main + 60 Top Box</p>
     </div>
     <div class="toolbar">
       <button id="btn-clothes" class="btn" title="Show sample clothes, folded stacks & shoes inside">👕 Clothes</button>
@@ -438,9 +438,9 @@
             <div>
               <div class="cust-row">
                 <span class="cust-label">Right depth (slim vs deep)</span>
-                <span id="c-rdepth-val" class="cust-val">38 cm</span>
+                <span id="c-rdepth-val" class="cust-val">48 cm</span>
               </div>
-              <input id="c-rdepth" class="cust-range" type="range" min="35" max="58" step="1" value="38" />
+              <input id="c-rdepth" class="cust-range" type="range" min="35" max="58" step="1" value="48" />
             </div>
             <div>
               <div class="cust-row">
@@ -530,11 +530,11 @@
   const FIT_MODES = [
     {
       id: 'slim_custom',
-      label: 'Fit: Slim-Right 169.4×38',
+      label: 'Fit: Right 169.4×48',
       leftW: 185.5,
-      rightW: 169.4,   // +3 cm closer to switch -> 0.6 cm gap before 170 cm switch!
+      rightW: 169.4,   // 0.6 cm gap before 170 cm switch
       dL: 58.0,        // Full 58 cm depth on left for coat hangers
-      dR: 38.0,        // Slim 38 cm depth on right (20 cm less depth by door!)
+      dR: 48.0,        // +10 cm deeper right side (48 cm frame / 50.4 cm total!)
       towerX0: 58.0,   // Full 50 cm wide middle-right bay (no cramped 36 cm tower!)
       rightX0: 108.0,  // 58.4 cm wide far-right bay
       leftBayLabel: 'Left (75×58)',
@@ -570,9 +570,9 @@
     SEPARATE_TOP: true,
     D: 58.0,
     D_L: 58.0,
-    D_R: 38.0,
+    D_R: 48.0,
     TOTAL_D_L: 60.4,
-    TOTAL_D_R: 40.4,
+    TOTAL_D_R: 50.4,
     T: 1.8,
     PLINTH: 7.5,
     LEFT_Z0: 110.5,
@@ -591,13 +591,47 @@
       id: 'final_m2_clean',
       group: 'mix',
       badge: '★ Your Pick',
-      name: '★ FINAL PICK — M2 Clean (Double Corner Hang + All-Aligned Šuflíky)',
-      short: 'No corner top shelf + 2 corner hanging stations (190+98cm) + aligned 4-drawer šuflíky across Left, Mid & Right',
-      desc: 'Built straight from your red-circle markup: removes the top shelf above the Corner for 2 full hanging stations (190 + 98 cm), keeps the 172 cm top polička + 164 cm easy-reach rail on the Left, aligns 4 graduated šuflíky cleanly at 76 cm across Left, Middle, and Right (with open poličky above), and caps it with the separate 60 cm L/R top box flush at 169.4 cm.',
+      name: '★ FINAL PICK — 48cm Right Depth (Left + Far-Right Šuflíky, Middle Poličky)',
+      short: 'Right depth +10 cm → 48 cm (50.4 cm total), 2 corner hanging stations (no top shelf), 4 left + 4 right šuflíky, 6 mid poličky',
+      desc: 'Your exact final build: 200 cm main + 60 cm separate L/R top box flush at 169.4 cm (0.6 cm before switch, nothing over door). Right wing upgraded +10 cm deeper to 48 cm (50.4 cm with doors) with 6 open poličky in the middle and 4 aligned šuflíky + 3 poličky next to the door; 2 full hanging stations (190 + 98 cm) in the corner with no top shelf; 172 cm top polička + 164 cm easy-reach rail + 4 wide šuflíky on the left.',
       defaultLeds: false,
       hardware: 'silver',
       bridgeOverDoor: false,
-      summary: { left: 'Top polička, 164cm rail + 4 šuflíky', corner: '2 hanging stations (no top shelf)', right: '3+3 poličky + 4+4 aligned šuflíky' },
+      summary: { left: 'Top polička, 164cm rail + 4 šuflíky', corner: '2 hanging stations (190 + 98cm)', right: 'Mid: 6 poličky · Right (48cm): 4 šuflíky' },
+      left: [
+        { type: 'shelf', y: 172 },
+        { type: 'rod', y: 164 },
+        { type: 'shelf', y: 76 },
+        { type: 'drawer', y0: 63, h: 12 },
+        { type: 'drawer', y0: 47, h: 15 },
+        { type: 'drawer', y0: 29, h: 17 },
+        { type: 'drawer', y0: 10, h: 18 },
+      ],
+      cornerRod: [190, 98],
+      cornerTopShelf: null,
+      cornerShelves: [172, 140, 108, 76, 43],
+      right: [
+        { type: 'shelf', y: 172 },
+        { type: 'shelf', y: 140 },
+        { type: 'shelf', y: 108 },
+        { type: 'shelf', y: 76 },
+        { type: 'drawer', y0: 63, h: 12 },
+        { type: 'drawer', y0: 47, h: 15 },
+        { type: 'drawer', y0: 29, h: 17 },
+        { type: 'drawer', y0: 10, h: 18 },
+      ]
+    },
+    {
+      id: 'final_m2_all_drawers',
+      group: 'mix',
+      badge: '12 Šuflíky',
+      name: '★ M2 Variant B — All-Aligned Šuflíky (Left + Middle + Right)',
+      short: 'Same 48 cm right depth + 2 corner hanging rails + continuous 4-drawer row across Left, Middle & Right',
+      desc: 'Same 200+60 L/R build with 48 cm right depth, 2 corner hanging stations (no top shelf), and continuous 4-high šuflíky across Left, Middle, and Far-Right.',
+      defaultLeds: false,
+      hardware: 'silver',
+      bridgeOverDoor: false,
+      summary: { left: 'Top polička, 164cm rail + 4 šuflíky', corner: '2 hanging stations (190 + 98cm)', right: '3+3 poličky + 4+4 aligned šuflíky' },
       left: [
         { type: 'shelf', y: 172 },
         { type: 'rod', y: 164 },
@@ -616,40 +650,6 @@
         { type: 'drawer', y0: 29, h: 17 },
         { type: 'drawer', y0: 10, h: 18 },
       ],
-      right: [
-        { type: 'shelf', y: 172 },
-        { type: 'shelf', y: 140 },
-        { type: 'shelf', y: 108 },
-        { type: 'shelf', y: 76 },
-        { type: 'drawer', y0: 63, h: 12 },
-        { type: 'drawer', y0: 47, h: 15 },
-        { type: 'drawer', y0: 29, h: 17 },
-        { type: 'drawer', y0: 10, h: 18 },
-      ]
-    },
-    {
-      id: 'final_m2_far_right_only',
-      group: 'mix',
-      badge: 'Variant B',
-      name: '★ M2 Variant B — Šuflíky on Left + Far-Right (Middle = Poličky)',
-      short: 'No corner top shelf + 2 corner rails + 4 left šuflíky + 4 far-right šuflíky (middle = 6 poličky)',
-      desc: 'Same clean 200+60 L/R build with 2 full corner hanging stations (no top shelf), 4 wide left šuflíky, 4 far-right šuflíky next to the door, and 6 open poličky in the middle column.',
-      defaultLeds: false,
-      hardware: 'silver',
-      bridgeOverDoor: false,
-      summary: { left: 'Top polička, 164cm rail + 4 šuflíky', corner: '2 hanging stations (no top shelf)', right: 'Mid: 6 poličky · Door: 3 poličky + 4 šuflíky' },
-      left: [
-        { type: 'shelf', y: 172 },
-        { type: 'rod', y: 164 },
-        { type: 'shelf', y: 76 },
-        { type: 'drawer', y0: 63, h: 12 },
-        { type: 'drawer', y0: 47, h: 15 },
-        { type: 'drawer', y0: 29, h: 17 },
-        { type: 'drawer', y0: 10, h: 18 },
-      ],
-      cornerRod: [190, 98],
-      cornerTopShelf: null,
-      cornerShelves: [172, 140, 108, 76, 43],
       right: [
         { type: 'shelf', y: 172 },
         { type: 'shelf', y: 140 },
@@ -1472,13 +1472,13 @@
       drawerStyle: 'white',   // 'white' | 'glass' | 'black'
       leftTop: 'rail_shelf',  // 'rail_shelf' | 'rail_only' | 'trouser' | 'felt_tray' | 'shelves' | 'double_rail'
       cornerMode: 'double',   // 'double' | 'single' | 'top_shelf'
-      midShelves: 3,
-      midDrawers: 4,
+      midShelves: 5,
+      midDrawers: 0,
       rightStyle: 'shelves',  // 'shelves' | 'shoes' | 'niche' | 'tall_base'
       rightShelves: 5,
       bridgeOverDoor: false,
       hardware: 'silver',
-      rightDepth: 38.0,
+      rightDepth: 48.0,
       rightLen: 169.4,
     },
     fitIdx: 0,
@@ -3027,7 +3027,7 @@
     });
   });
   document.getElementById('btn-cust-reset').addEventListener('click', () => {
-    state.custom.rightDepth = 38.0;
+    state.custom.rightDepth = 48.0;
     state.custom.rightLen = 169.4;
     state.heightIdx = 0;
     state.targetDrawerPull = 0;
