@@ -192,8 +192,8 @@
     </div>
     <div class="toolbar">
       <button id="btn-fit" class="btn active" title="Switch between your Slim-Right custom fit and PAX Deep-Right">Fit: Slim-Right 166.4×38</button>
-      <button id="btn-height" class="btn active" title="Cycle wardrobe height: 220+40 Separate Top Box / 236 cm / 201 cm">Height: 220 + 40 Top Box</button>
-      <button id="btn-topdoors" class="btn active" title="Cycle separate top cabinet doors: Closed (L/R) / Swung Open / Inside Only">Top Box: Closed (L/R)</button>
+      <button id="btn-height" class="btn active" title="Cycle wardrobe height: 210+50 Separate Top Box / 236 cm / 201 cm">Height: 210 + 50 Top Box</button>
+      <button id="btn-topdoors" class="btn active" title="Cycle separate 50 cm top cabinet doors: Closed (L/R) / Swung Open / Inside Only">Top Box: Closed (L/R)</button>
       <button id="btn-draw" class="btn">✏️ Draw</button>
       <button id="btn-write-nav" class="btn">📝 Write Next Design</button>
       <button id="btn-dims" class="btn active">Dimensions</button>
@@ -373,7 +373,7 @@
   ];
 
   const HEIGHT_MODES = [
-    { id: '220_sep', label: 'Height: 220 + 40 Top Box', mainH: 220.0, totalH: 260.0, separateTop: true },
+    { id: '210_sep', label: 'Height: 210 + 50 Top Box', mainH: 210.0, totalH: 260.0, separateTop: true },
     { id: '236',     label: 'Height: 236 cm (1-Piece)', mainH: 236.4, totalH: 236.4, separateTop: false },
     { id: '201',     label: 'Height: 201 cm (PAX)',     mainH: 201.2, totalH: 201.2, separateTop: false },
   ];
@@ -381,7 +381,7 @@
   const DIM = {
     LEFT_W: 185.5,
     RIGHT_W: 166.4,
-    MAIN_H: 220.0,
+    MAIN_H: 210.0,
     H: 260.0,
     SEPARATE_TOP: true,
     D: 58.0,
@@ -399,35 +399,35 @@
   let Y_TOP = DIM.MAIN_H - DIM.T;
 
   const VARIATIONS = [
-    // --- YOUR CUSTOM SKETCH VARIATIONS (220 cm Main + Separate 40 cm L/R Top Box + Graduated Šuflíky) ---
+    // --- YOUR CUSTOM SKETCH VARIATIONS (210 cm Main + Separate 50 cm L/R Top Box + Graduated Šuflíky) ---
     {
       id: 'custom_sketch_1',
       group: 'custom',
-      name: '★ Custom 1 — 220 Main + L/R Top Box + Ergonomic Šuflíky',
-      short: 'Center-split L/R top doors + graduated drawers (13/16/18/21 cm)',
-      desc: 'Main wardrobe at 220 cm with slim 38 cm right side (+6 cm to 166.4 cm). Graduated handleless šuflíky (slim 13 cm top sock/underwear drawer → 16 → 18 → 21 cm deep bottom drawer) aligned symmetrically on both sides, even 34 cm open poličky above, and a separate 220–260 cm top box with center-split left/right hinged double doors.',
+      name: '★ Custom 1 — 210 Main + 50 Top Box (L/R Doors)',
+      short: '210 cm main + 50 cm center-split L/R top box + graduated šuflíky',
+      desc: 'Main wardrobe at 210 cm with slim 38 cm right side (+6 cm to 166.4 cm). Graduated handleless šuflíky (13 / 16 / 18 / 21 cm) aligned symmetrically on both sides, even open poličky above, and a larger 50 cm tall separate top cabinet (210–260 cm) with center-split L/R hinged double doors.',
       defaultLeds: false,
       hardware: 'silver',
       bridgeOverDoor: false,
       summary: { left: 'Polička, rail + 4 graduated šuflíky', corner: 'Double rails + 5 even poličky', right: '3 poličky + 4 graduated šuflíky' },
       left: [
-        { type: 'shelf', y: 192 },
-        { type: 'rod', y: 184 },
-        { type: 'shelf', y: 82 },
-        { type: 'drawer', y0: 68, h: 13 }, // Slim top sock/underwear drawer
-        { type: 'drawer', y0: 51, h: 16 }, // T-shirts
-        { type: 'drawer', y0: 32, h: 18 }, // Shorts / gym wear
-        { type: 'drawer', y0: 10, h: 21 }, // Deep bottom hoodies/sweatpants
-      ],
-      cornerRod: [206, 108],
-      cornerTopShelf: null,
-      cornerShelves: [184, 150, 116, 82, 46],
-      right: [
         { type: 'shelf', y: 184 },
-        { type: 'shelf', y: 150 },
-        { type: 'shelf', y: 116 },
+        { type: 'rod', y: 176 },
         { type: 'shelf', y: 82 },
-        { type: 'drawer', y0: 68, h: 13 }, // Aligned slim top drawer
+        { type: 'drawer', y0: 68, h: 13 },
+        { type: 'drawer', y0: 51, h: 16 },
+        { type: 'drawer', y0: 32, h: 18 },
+        { type: 'drawer', y0: 10, h: 21 },
+      ],
+      cornerRod: [198, 104],
+      cornerTopShelf: null,
+      cornerShelves: [175, 142, 109, 76, 43],
+      right: [
+        { type: 'shelf', y: 176 },
+        { type: 'shelf', y: 145 },
+        { type: 'shelf', y: 114 },
+        { type: 'shelf', y: 82 },
+        { type: 'drawer', y0: 68, h: 13 },
         { type: 'drawer', y0: 51, h: 16 },
         { type: 'drawer', y0: 32, h: 18 },
         { type: 'drawer', y0: 10, h: 21 },
@@ -436,29 +436,29 @@
     {
       id: 'custom_sketch_2',
       group: 'custom',
-      name: '★ Custom 2 — Max Space (L/R Top Box Bridged Over Door)',
-      short: 'Same ergonomic 220 cm main + L/R double-door top box over door',
-      desc: 'Maximizes every centimeter of your room: identical graduated šuflíky + even open poličky inside the 220 cm main wardrobe, while the separate 220–260 cm overhead cabinet with center-split L/R hinged double doors bridges cleanly over the 96×202 cm room door.',
+      name: '★ Custom 2 — Max Space (50 cm L/R Top Box Over Door)',
+      short: '210 cm main + 50 cm L/R double-door top box bridged over door',
+      desc: 'Maximizes every centimeter of your room: 210 cm main wardrobe with graduated šuflíky + even open poličky, topped by the 50 cm tall separate overhead cabinet (210–260 cm) with center-split L/R hinged double doors extending cleanly 8.5 cm above the 96×202 cm room door.',
       defaultLeds: false,
       hardware: 'silver',
       bridgeOverDoor: true,
-      summary: { left: 'Polička, rail + 4 graduated šuflíky', corner: 'Double rails + 5 even poličky', right: '3 poličky + 4 šuflíky + over-door L/R box' },
+      summary: { left: 'Polička, rail + 4 graduated šuflíky', corner: 'Double rails + 5 even poličky', right: '3 poličky + 4 šuflíky + 50cm over-door' },
       left: [
-        { type: 'shelf', y: 192 },
-        { type: 'rod', y: 184 },
+        { type: 'shelf', y: 184 },
+        { type: 'rod', y: 176 },
         { type: 'shelf', y: 82 },
         { type: 'drawer', y0: 68, h: 13 },
         { type: 'drawer', y0: 51, h: 16 },
         { type: 'drawer', y0: 32, h: 18 },
         { type: 'drawer', y0: 10, h: 21 },
       ],
-      cornerRod: [206, 108],
+      cornerRod: [198, 104],
       cornerTopShelf: null,
-      cornerShelves: [184, 150, 116, 82, 46],
+      cornerShelves: [175, 142, 109, 76, 43],
       right: [
-        { type: 'shelf', y: 184 },
-        { type: 'shelf', y: 150 },
-        { type: 'shelf', y: 116 },
+        { type: 'shelf', y: 176 },
+        { type: 'shelf', y: 145 },
+        { type: 'shelf', y: 114 },
         { type: 'shelf', y: 82 },
         { type: 'drawer', y0: 68, h: 13 },
         { type: 'drawer', y0: 51, h: 16 },
@@ -469,29 +469,29 @@
     {
       id: 'custom_sketch_3',
       group: 'custom',
-      name: '★ Custom 3 — 10-Drawer System (5 Left + 5 Right Šuflíky)',
-      short: '2 slim sock drawers + 2 medium + 1 deep drawer per side + L/R top box',
-      desc: 'Structured 5-tier drawer towers on both sides (two 12 cm top drawers for socks/underwear/accessories, two 16 cm t-shirt drawers, and a 22 cm deep bottom drawer) paired with open poličky, tall hanging, and L/R hinged top cabinet doors.',
+      name: '★ Custom 3 — 10-Drawer System (210 + 50 Top Box)',
+      short: '5 left + 5 right graduated šuflíky + open poličky + 50 cm L/R top box',
+      desc: 'Structured 5-tier drawer towers on both sides (two 12 cm top sock/underwear drawers, two 16 cm medium drawers, one 23 cm deep bottom drawer) inside the 210 cm main wardrobe, plus the 50 cm tall separate overhead cabinet (210–260 cm) with L/R hinged doors.',
       defaultLeds: false,
       hardware: 'silver',
       bridgeOverDoor: false,
       summary: { left: 'Tall rail + 5 graduated šuflíky', corner: 'Tall rail + 5 even poličky', right: '3 poličky + 5 graduated šuflíky' },
       left: [
-        { type: 'rod', y: 206 },
+        { type: 'rod', y: 198 },
         { type: 'shelf', y: 94 },
-        { type: 'drawer', y0: 81, h: 12 }, // Slim accessories/socks 1
-        { type: 'drawer', y0: 68, h: 12 }, // Slim underwear/socks 2
-        { type: 'drawer', y0: 51, h: 16 }, // Medium tees 1
-        { type: 'drawer', y0: 34, h: 16 }, // Medium tees 2
-        { type: 'drawer', y0: 10, h: 23 }, // Deep bottom sweaters/bedding
+        { type: 'drawer', y0: 81, h: 12 },
+        { type: 'drawer', y0: 68, h: 12 },
+        { type: 'drawer', y0: 51, h: 16 },
+        { type: 'drawer', y0: 34, h: 16 },
+        { type: 'drawer', y0: 10, h: 23 },
       ],
-      cornerRod: [206],
+      cornerRod: [198],
       cornerTopShelf: null,
-      cornerShelves: [184, 150, 116, 82, 46],
+      cornerShelves: [175, 142, 109, 76, 43],
       right: [
-        { type: 'shelf', y: 186 },
-        { type: 'shelf', y: 156 },
-        { type: 'shelf', y: 126 },
+        { type: 'shelf', y: 176 },
+        { type: 'shelf', y: 149 },
+        { type: 'shelf', y: 122 },
         { type: 'shelf', y: 94 },
         { type: 'drawer', y0: 81, h: 12 },
         { type: 'drawer', y0: 68, h: 12 },
@@ -1148,7 +1148,8 @@
     topBtn.textContent = topLabels[state.topDoorMode];
     topBtn.classList.toggle('active', state.topDoorMode < 2);
     const swGap = (ROOM.SWITCH_X - DIM.RIGHT_W).toFixed(1);
-    const hDesc = DIM.SEPARATE_TOP ? `${DIM.MAIN_H} main + 40 separate top = 260 cm` : `${DIM.H} cm`;
+    const topBoxH = Math.round(DIM.H - DIM.MAIN_H);
+    const hDesc = DIM.SEPARATE_TOP ? `${DIM.MAIN_H} main + ${topBoxH} separate top = 260 cm` : `${DIM.H} cm`;
     document.getElementById('header-sub').textContent =
       `Left: ${DIM.LEFT_W}×${DIM.TOTAL_D_L.toFixed(1)} · Right: ${DIM.RIGHT_W}×${DIM.TOTAL_D_R.toFixed(1)} (${swGap} cm to switch) · ${hDesc}`;
   }
@@ -1695,8 +1696,9 @@
       drawDimLine(hudCtx, vp, w, h, [0, DIM.H + 8, 0], [0, DIM.H + 8, DIM.LEFT_W], DIM.LEFT_W.toFixed(1));
       drawDimLine(hudCtx, vp, w, h, [0, DIM.H + 8, 0], [DIM.RIGHT_W, DIM.H + 8, 0], DIM.RIGHT_W.toFixed(1));
       if (DIM.SEPARATE_TOP) {
+        const topBoxH = Math.round(DIM.H - DIM.MAIN_H);
         drawDimLine(hudCtx, vp, w, h, [0, 0, DIM.LEFT_W + 7], [0, DIM.MAIN_H, DIM.LEFT_W + 7], `${DIM.MAIN_H.toFixed(0)} Main`);
-        drawDimLine(hudCtx, vp, w, h, [0, DIM.MAIN_H, DIM.LEFT_W + 7], [0, DIM.H, DIM.LEFT_W + 7], '+40 Top Box', '#15803d');
+        drawDimLine(hudCtx, vp, w, h, [0, DIM.MAIN_H, DIM.LEFT_W + 7], [0, DIM.H, DIM.LEFT_W + 7], `+${topBoxH} Top Box`, '#15803d');
       } else {
         drawDimLine(hudCtx, vp, w, h, [0, 0, DIM.LEFT_W + 7], [0, DIM.H, DIM.LEFT_W + 7], DIM.H.toFixed(1));
       }
