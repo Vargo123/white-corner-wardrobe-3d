@@ -287,7 +287,7 @@
 
     <aside class="sidebar">
       <div class="side-tabs">
-        <button id="tab-layouts" class="side-tab active">25 Presets</button>
+        <button id="tab-layouts" class="side-tab active">27 Presets</button>
         <button id="tab-custom" class="side-tab">🛠️ Customize</button>
         <button id="tab-brief" class="side-tab">📝 Notes</button>
       </div>
@@ -591,13 +591,87 @@
       id: 'final_m2_clean',
       group: 'mix',
       badge: '★ Your Pick',
-      name: '★ FINAL PICK — M2 Clean (200 Main + 60 Top Box, Double Corner Vešiaky)',
-      short: 'Left = top polička + 164cm rail + 4 šuflíky, Corner = 2 hanging rails (no top shelf!), Mid = 4 šuflíky, Door = poličky',
-      desc: 'Your clean M2 build: 200 cm main wardrobe + 60 cm separate L/R top box stopping flush at 169.4 cm (nothing over door). Left bay keeps the 172 cm top polička + easy-reach 164 cm rail + 4 wide šuflíky; the wider Corner bay removes its top shelf and gives TWO full hanging stations (190 cm + 98 cm rails); Middle has 4 aligned slim šuflíky + 3 poličky; Doorway has 6 pure open poličky.',
+      name: '★ FINAL PICK — M2 Clean (Double Corner Hang + All-Aligned Šuflíky)',
+      short: 'No corner top shelf + 2 corner hanging stations (190+98cm) + aligned 4-drawer šuflíky across Left, Mid & Right',
+      desc: 'Built straight from your red-circle markup: removes the top shelf above the Corner for 2 full hanging stations (190 + 98 cm), keeps the 172 cm top polička + 164 cm easy-reach rail on the Left, aligns 4 graduated šuflíky cleanly at 76 cm across Left, Middle, and Right (with open poličky above), and caps it with the separate 60 cm L/R top box flush at 169.4 cm.',
       defaultLeds: false,
       hardware: 'silver',
       bridgeOverDoor: false,
-      summary: { left: 'Top polička, 164cm rail + 4 šuflíky', corner: '2 hanging stations (190 + 98cm)', right: 'Mid: 4 šuflíky · Door: 6 poličky' },
+      summary: { left: 'Top polička, 164cm rail + 4 šuflíky', corner: '2 hanging stations (no top shelf)', right: '3+3 poličky + 4+4 aligned šuflíky' },
+      left: [
+        { type: 'shelf', y: 172 },
+        { type: 'rod', y: 164 },
+        { type: 'shelf', y: 76 },
+        { type: 'drawer', y0: 63, h: 12 },
+        { type: 'drawer', y0: 47, h: 15 },
+        { type: 'drawer', y0: 29, h: 17 },
+        { type: 'drawer', y0: 10, h: 18 },
+      ],
+      cornerRod: [190, 98],
+      cornerTopShelf: null,
+      cornerShelves: [172, 140, 108, 76],
+      midDrawers: [
+        { type: 'drawer', y0: 63, h: 12 },
+        { type: 'drawer', y0: 47, h: 15 },
+        { type: 'drawer', y0: 29, h: 17 },
+        { type: 'drawer', y0: 10, h: 18 },
+      ],
+      right: [
+        { type: 'shelf', y: 172 },
+        { type: 'shelf', y: 140 },
+        { type: 'shelf', y: 108 },
+        { type: 'shelf', y: 76 },
+        { type: 'drawer', y0: 63, h: 12 },
+        { type: 'drawer', y0: 47, h: 15 },
+        { type: 'drawer', y0: 29, h: 17 },
+        { type: 'drawer', y0: 10, h: 18 },
+      ]
+    },
+    {
+      id: 'final_m2_far_right_only',
+      group: 'mix',
+      badge: 'Variant B',
+      name: '★ M2 Variant B — Šuflíky on Left + Far-Right (Middle = Poličky)',
+      short: 'No corner top shelf + 2 corner rails + 4 left šuflíky + 4 far-right šuflíky (middle = 6 poličky)',
+      desc: 'Same clean 200+60 L/R build with 2 full corner hanging stations (no top shelf), 4 wide left šuflíky, 4 far-right šuflíky next to the door, and 6 open poličky in the middle column.',
+      defaultLeds: false,
+      hardware: 'silver',
+      bridgeOverDoor: false,
+      summary: { left: 'Top polička, 164cm rail + 4 šuflíky', corner: '2 hanging stations (no top shelf)', right: 'Mid: 6 poličky · Door: 3 poličky + 4 šuflíky' },
+      left: [
+        { type: 'shelf', y: 172 },
+        { type: 'rod', y: 164 },
+        { type: 'shelf', y: 76 },
+        { type: 'drawer', y0: 63, h: 12 },
+        { type: 'drawer', y0: 47, h: 15 },
+        { type: 'drawer', y0: 29, h: 17 },
+        { type: 'drawer', y0: 10, h: 18 },
+      ],
+      cornerRod: [190, 98],
+      cornerTopShelf: null,
+      cornerShelves: [172, 140, 108, 76, 43],
+      right: [
+        { type: 'shelf', y: 172 },
+        { type: 'shelf', y: 140 },
+        { type: 'shelf', y: 108 },
+        { type: 'shelf', y: 76 },
+        { type: 'drawer', y0: 63, h: 12 },
+        { type: 'drawer', y0: 47, h: 15 },
+        { type: 'drawer', y0: 29, h: 17 },
+        { type: 'drawer', y0: 10, h: 18 },
+      ]
+    },
+    {
+      id: 'final_m2_mid_only',
+      group: 'mix',
+      badge: 'Variant C',
+      name: '★ M2 Variant C — Šuflíky on Left + Middle (Far-Right = Poličky)',
+      short: 'No corner top shelf + 2 corner rails + 4 left & 4 mid šuflíky (doorway = 6 pure poličky)',
+      desc: 'Same clean 200+60 L/R build with 2 full corner hanging stations (no top shelf), 4 wide left šuflíky, 4 middle šuflíky, and 6 pure open poličky right next to the door.',
+      defaultLeds: false,
+      hardware: 'silver',
+      bridgeOverDoor: false,
+      summary: { left: 'Top polička, 164cm rail + 4 šuflíky', corner: '2 hanging stations (no top shelf)', right: 'Mid: 4 šuflíky · Door: 6 poličky' },
       left: [
         { type: 'shelf', y: 172 },
         { type: 'rod', y: 164 },
