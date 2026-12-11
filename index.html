@@ -224,9 +224,10 @@
       <p id="header-sub" class="subtitle">Final: Left 185.5×60.4 · Right 169.4×50.4 (48 cm frame, 0.6 cm to switch) · 200 Main + 60 Top Box</p>
     </div>
     <div class="toolbar">
+      <button id="btn-skubb" class="btn active" title="Show exact 43×53×19 cm IKEA SKUBB boxes inside">📦 SKUBB Boxes</button>
       <button id="btn-clothes" class="btn" title="Show sample clothes, folded stacks & shoes inside">👕 Clothes</button>
       <button id="btn-pulldrawers" class="btn" title="Slide drawers & trays out in 3D">Slide Drawers</button>
-      <button id="btn-topdoors" class="btn active" title="Swing separate top cabinet L/R double doors">Top Box: Closed (L/R)</button>
+      <button id="btn-topdoors" class="btn active" title="Swing separate top cabinet L/R double doors">Top Box: Swung Open</button>
       <button id="btn-customize-nav" class="btn">🛠️ Customize</button>
       <button id="btn-share" class="btn active" title="Copy a direct link to your exact custom wardrobe">🔗 Share Link</button>
       <button id="btn-draw" class="btn">✏️ Draw</button>
@@ -1483,10 +1484,11 @@
     },
     fitIdx: 0,
     heightIdx: 0,
-    topDoorMode: 0, // 0 = Closed (L/R center-split), 1 = Swung Open (L/R 55°), 2 = Inside Only
-    animTopAngle: 0,
+    topDoorMode: 1, // 0 = Closed (L/R), 1 = Swung Open (L/R 55°), 2 = Inside Only
+    animTopAngle: 55 * Math.PI / 180,
     targetDrawerPull: 0,
     animDrawerPull: 0,
+    showSkubb: true,
     showClothes: false,
     showDims: true,
     ledsOn: false,
@@ -2280,18 +2282,8 @@
         opaque.addBox(bridgeEndX - T, ty0, 0, bridgeEndX, ty1, DR, COLORS.WHITE);
       }
 
-      // Interior center dividers ("priečka v strede")
-      const addCenterDividerZ = (xMid, depth) => opaque.addBox(xMid - T/2, ty0 + T, 1.0, xMid + T/2, ty1 - T, depth - 0.8, COLORS.WHITE_INNER, { inner: true });
-      const addCenterDividerX = (zMid) => opaque.addBox(1.0, ty0 + T, zMid - T/2, DL - 0.8, ty1 - T, zMid + T/2, COLORS.WHITE_INNER, { inner: true });
-      addCenterDividerX((DIM.LEFT_Z0 + DIM.LEFT_W) / 2);
-      addCenterDividerX((DM + DIM.LEFT_Z0) / 2);
-      addCenterDividerZ((DIM.CORNER_TOWER_X0 + DIM.RIGHT_X0) / 2, DM);
-      addCenterDividerZ((DIM.RIGHT_X0 + DIM.RIGHT_W) / 2, DR);
-      if (v.bridgeOverDoor) {
-        const midDoorX = ROOM.RIGHT_MAX + ROOM.DOOR_W / 2;
-        addCenterDividerZ((DIM.RIGHT_W + midDoorX) / 2, DR);
-        addCenterDividerZ((midDoorX + bridgeEndX) / 2, DR);
-      }
+      // Open interior compartments inside 60 cm Top Box (NO center vertical wooden wall so 43×53 SKUBB boxes & suitcases fit!)
+      // Paired Left/Right push-to-open (TIP-ON) doors still meet cleanly in the center on the outside.
 
       if (state.topDoorMode < 2) {
         const dTh = 1.9;
@@ -2371,6 +2363,65 @@
       targetMesh.addBox(DL + 0.2, 0.5, DM + 0.3, DL + 0.2 + dThick, H - 0.5, DIM.LEFT_Z0 - 0.3, dc);
       targetMesh.addBox(DIM.CORNER_TOWER_X0 + 0.3, 0.5, DM + 0.2, DIM.RIGHT_X0 - 0.3, H - 0.5, DM + 0.2 + dThick, dc);
       targetMesh.addBox(DIM.RIGHT_X0 + 0.3, 0.5, DR + 0.2, DIM.RIGHT_W - 0.3, H - 0.5, DR + 0.2 + dThick, dc);
+    }
+
+    // =========================================================================
+    // EXACT 1:1 IKEA SKUBB STORAGE BOXES PREVIEW (43 × 53 × 19 cm + 31 × 34 × 33 cm)
+    // =========================================================================
+    if (state.showSkubb) {
+      const skBody = [0.985, 0.985, 0.975, 1.0];
+      const skLid  = [0.945, 0.948, 0.952, 1.0];
+      const skTab  = [0.80,  0.81,  0.83,  1.0];
+      const addSkubb = (x0, y0, z0, sx, sy, sz, handleFace) => {
+        // Main semi-rigid polyester box + subtle zippered top lid seam
+        opaque.addBox(x0, y0, z0, x0 + sx, y0 + sy - 1.4, z0 + sz, skBody, { obj: false, ao: 0.97 });
+        opaque.addBox(x0 + 0.2, y0 + sy - 1.4, z0 + 0.2, x0 + sx - 0.2, y0 + sy, z0 + sz - 0.2, skLid, { obj: false, ao: 0.99 });
+        // Vertical fabric pull-handle strap on the 43 cm front face
+        if (handleFace === '+x') {
+          const zm = z0 + sz / 2;
+          opaque.addBox(x0 + sx, y0 + 2.5, zm - 1.8, x0 + sx + 0.7, y0 + sy - 3.0, zm + 1.8, skTab, { edges: false, obj: false });
+        } else if (handleFace === '+z') {
+          const xm = x0 + sx / 2;
+          opaque.addBox(xm - 1.8, y0 + 2.5, z0 + sz, xm + 1.8, y0 + sy - 3.0, z0 + sz + 0.7, skTab, { edges: false, obj: false });
+        }
+      };
+
+      // 1. Left 172 cm Top Polička: 1× SKUBB 43×53×19 cm (straight in, handle facing +X!)
+      if (v.left.some(it => it.type === 'shelf' && it.y >= 165 && it.y <= 178) && DIM.MAIN_H >= 198) {
+        addSkubb(3.0, 174.0, 116.0, 53.0, 19.0, 43.0, '+x');
+      }
+
+      // 2. Far-Right 172 cm Top Polička (60×48 cm): 1× SKUBB turned SIDEWAYS (53 wide × 43 deep × 19 tall!)
+      if (DR >= 45 && (DIM.RIGHT_W - DIM.RIGHT_X0) >= 56 && v.right.some(it => it.type === 'shelf' && it.y >= 165 && it.y <= 178)) {
+        addSkubb(DIM.RIGHT_X0 + 3.2, 174.0, 2.8, 53.0, 19.0, 43.0, '+x');
+      }
+
+      // 3. Inside the open 60 cm Separate Top Box (200–260 cm, no center wooden divider!)
+      if (DIM.SEPARATE_TOP) {
+        const ty = DIM.MAIN_H + 0.5 + T + 0.2;
+        const canStack2 = (DIM.H - DIM.MAIN_H) >= 44;
+        // Left Top Box (71.4 × 56.5 cm): 2 stacked 43×53×19 cm SKUBB boxes (straight in!)
+        addSkubb(3.0, ty, 116.0, 53.0, 19.0, 43.0, '+x');
+        if (canStack2) addSkubb(3.0, ty + 19.5, 116.0, 53.0, 19.0, 43.0, '+x');
+
+        // Corner Top Box (106 × 56.5 cm): 2 side-by-side × 2 stacked = 4 SKUBB 43×53×19 cm boxes!
+        addSkubb(3.0, ty, 63.0, 53.0, 19.0, 43.0, '+x');
+        addSkubb(3.0, ty, 15.0, 53.0, 19.0, 43.0, '+x');
+        if (canStack2) {
+          addSkubb(3.0, ty + 19.5, 63.0, 53.0, 19.0, 43.0, '+x');
+          addSkubb(3.0, ty + 19.5, 15.0, 53.0, 19.0, 43.0, '+x');
+        }
+
+        // Middle Top Box (47.6 × 47 cm): 1 compact SKUBB cube 31×34×33 cm (43×53 won't fit here!)
+        const midCx = (DIM.CORNER_TOWER_X0 + DIM.RIGHT_X0) / 2;
+        addSkubb(midCx - 15.5, ty, Math.max(2.5, DR - 36.5), 31.0, 33.0, 34.0, '+z');
+
+        // Far-Right Top Box (56.6 × 47 cm): 2 stacked SKUBB 43×53×19 cm turned SIDEWAYS (53 wide × 43 deep!)
+        if (DR >= 45 && (DIM.RIGHT_W - DIM.RIGHT_X0) >= 56) {
+          addSkubb(DIM.RIGHT_X0 + 3.2, ty, 2.8, 53.0, 19.0, 43.0, '+x');
+          if (canStack2) addSkubb(DIM.RIGHT_X0 + 3.2, ty + 19.5, 2.8, 53.0, 19.0, 43.0, '+x');
+        }
+      }
     }
 
     // =========================================================================
@@ -2785,6 +2836,7 @@
     document.getElementById('c-pull-range').value = Math.round(state.targetDrawerPull * 100);
     document.getElementById('c-pull-val').textContent = `${Math.round(state.targetDrawerPull * 100)}%`;
     document.querySelectorAll('.hw-pill').forEach(p => p.classList.toggle('active', p.dataset.hw === c.hardware));
+    document.getElementById('btn-skubb').classList.toggle('active', state.showSkubb);
     document.getElementById('btn-clothes').classList.toggle('active', state.showClothes);
     document.getElementById('btn-pulldrawers').classList.toggle('active', state.targetDrawerPull > 0.1);
   }
@@ -2926,8 +2978,16 @@
     }
   }
 
+  document.getElementById('btn-skubb').addEventListener('click', () => {
+    state.showSkubb = !state.showSkubb;
+    document.getElementById('btn-skubb').classList.toggle('active', state.showSkubb);
+    if (state.showSkubb && state.topDoorMode === 0) state.topDoorMode = 1;
+    buildScene();
+    showToast(state.showSkubb ? 'Showing exact 43×53×19 cm IKEA SKUBB boxes!' : 'SKUBB boxes hidden');
+  });
   document.getElementById('btn-clothes').addEventListener('click', () => {
     state.showClothes = !state.showClothes;
+    document.getElementById('btn-skubb').classList.toggle('active', state.showSkubb);
     document.getElementById('btn-clothes').classList.toggle('active', state.showClothes);
     buildScene();
     showToast(state.showClothes ? 'Clothes & shoes preview ON' : 'Empty wardrobe view');
