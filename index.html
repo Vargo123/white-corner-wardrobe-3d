@@ -287,7 +287,7 @@
 
     <aside class="sidebar">
       <div class="side-tabs">
-        <button id="tab-layouts" class="side-tab active">25 Presets</button>
+        <button id="tab-layouts" class="side-tab active">28 Presets</button>
         <button id="tab-custom" class="side-tab">🛠️ Customize</button>
         <button id="tab-brief" class="side-tab">📝 Notes</button>
       </div>
@@ -297,8 +297,15 @@
         <div class="list-scroll">
           <div>
             <div class="group-head">
-              <span class="group-title">★ Golden Mix — Vešiaky + 7–8 Šuflíky</span>
-              <span class="group-count">Best Balance</span>
+              <span class="group-title">★ NEW — Mega Vešiaky + 5–6 Šuflíky</span>
+              <span class="group-count">2.6–3.5m Hang!</span>
+            </div>
+            <div id="mega-list" class="var-grid"></div>
+          </div>
+          <div class="divider">
+            <div class="group-head">
+              <span class="group-title">Golden Mix (7–8 Šuflíky)</span>
+              <span class="group-count">M1–M3</span>
             </div>
             <div id="mix-list" class="var-grid"></div>
           </div>
@@ -586,6 +593,112 @@
   // 9 TAILORED VARIATIONS (210 Main + 50 L/R Top Box · Right = Poličky Only!)
   // =========================================================================
   const VARIATIONS = [
+    // --- ★ MEGA VEŠIAKY (2.55m–3.50m HANGING) + 5–6 MIDDLE ŠUFLÍKY + EASY-REACH 164cm + 200+60 TOP BOX ---
+    {
+      id: 'mega3_coats_left_double_corner',
+      group: 'mega',
+      badge: '★ 2.75m Hang + 6 Šuflíky',
+      name: '★ MEGA 1. 2.75m Vešiaky (Long Coats Left + Double Corner) + 6 Šuflíky',
+      short: 'Left = 75cm long coats (154cm drop), Corner = double hang (200cm!), Mid = 6 šuflíky, Door = poličky',
+      desc: 'Maximum hanging AND generous drawers without compromise: frees 100% of the deep 185.5×58 cm wall for 2.75 meters of easy-reach 164 cm vešiaky (75 cm full-length coats on the left + 2-tier double hanging in the corner, both topped with a 172 cm polička!), puts 6 graduated šuflíky in the middle 51×38 cm column, and keeps 6 pure open poličky next to the door.',
+      defaultLeds: false,
+      hardware: 'silver',
+      bridgeOverDoor: false,
+      summary: { left: 'Top polička + 75cm long coats', corner: 'Top polička + 200cm double hang', right: 'Mid: 6 šuflíky · Door: 6 poličky' },
+      left: [
+        { type: 'shelf', y: 172 },
+        { type: 'rod', y: 164 },
+      ],
+      cornerRod: [164, 85],
+      cornerTopShelf: 172,
+      cornerShelves: [172, 140, 108],
+      midDrawers: [
+        { type: 'drawer', y0: 96, h: 11 },
+        { type: 'drawer', y0: 84, h: 11 },
+        { type: 'drawer', y0: 69, h: 14 },
+        { type: 'drawer', y0: 52, h: 16 },
+        { type: 'drawer', y0: 33, h: 18 },
+        { type: 'drawer', y0: 10, h: 22 },
+      ],
+      right: [
+        { type: 'shelf', y: 172 },
+        { type: 'shelf', y: 140 },
+        { type: 'shelf', y: 108 },
+        { type: 'shelf', y: 76 },
+        { type: 'shelf', y: 43 },
+      ]
+    },
+    {
+      id: 'mega2_ultimate_35m_hang',
+      group: 'mega',
+      badge: '★ 3.50m Hang!',
+      name: '★ MEGA 2. 3.50m Vešiaky (Double Left + Double Corner) + 5 Šuflíky',
+      short: 'ALL 4 hanging rods (150cm left + 200cm corner = ~135 hangers!) + 5 middle šuflíky + doorway poličky',
+      desc: 'Maximum possible vešiaky in your room: double-tier easy-reach hanging (164 cm + 85 cm) across BOTH the 75 cm left bay AND the 105 cm corner (~3.5 meters / 130+ hangers!), continuous 172 cm top polička all around, 5 graduated šuflíky in the middle column, and 6 open poličky right next to the door.',
+      defaultLeds: false,
+      hardware: 'silver',
+      bridgeOverDoor: false,
+      summary: { left: 'Top polička + 150cm double hang', corner: 'Top polička + 200cm double hang', right: 'Mid: 5 šuflíky · Door: 6 poličky' },
+      left: [
+        { type: 'shelf', y: 172 },
+        { type: 'rod', y: 164 },
+        { type: 'shelf', y: 92 },
+        { type: 'rod', y: 85 },
+      ],
+      cornerRod: [164, 85],
+      cornerTopShelf: 172,
+      cornerShelves: [172, 138, 94],
+      midDrawers: [
+        { type: 'drawer', y0: 81, h: 12 },
+        { type: 'drawer', y0: 68, h: 12 },
+        { type: 'drawer', y0: 51, h: 16 },
+        { type: 'drawer', y0: 34, h: 16 },
+        { type: 'drawer', y0: 10, h: 23 },
+      ],
+      right: [
+        { type: 'shelf', y: 172 },
+        { type: 'shelf', y: 140 },
+        { type: 'shelf', y: 108 },
+        { type: 'shelf', y: 76 },
+        { type: 'shelf', y: 43 },
+      ]
+    },
+    {
+      id: 'mega1_double_left_coats_corner',
+      group: 'mega',
+      badge: '★ 2.55m Hang + 5 Šuflíky',
+      name: '★ MEGA 3. 2.55m Vešiaky (Double Left + Long Coats Corner) + 5 Šuflíky',
+      short: 'Left = 150cm double everyday hang, Corner = 154cm long coats + luggage floor, Mid = 5 šuflíky, Door = poličky',
+      desc: 'Puts everyday double hanging right up front on the 75 cm left bay (164 cm + 85 cm rods under 172 cm polička), reserves the full corner for long winter coats (154 cm drop + suitcase floor), gives 5 graduated šuflíky in the middle column, and keeps 6 open poličky next to the door.',
+      defaultLeds: false,
+      hardware: 'silver',
+      bridgeOverDoor: false,
+      summary: { left: 'Top polička + 150cm double hang', corner: 'Top polička + 154cm long coats', right: 'Mid: 5 šuflíky · Door: 6 poličky' },
+      left: [
+        { type: 'shelf', y: 172 },
+        { type: 'rod', y: 164 },
+        { type: 'shelf', y: 92 },
+        { type: 'rod', y: 85 },
+      ],
+      cornerRod: [164],
+      cornerTopShelf: 172,
+      cornerShelves: [172, 138, 94],
+      midDrawers: [
+        { type: 'drawer', y0: 81, h: 12 },
+        { type: 'drawer', y0: 68, h: 12 },
+        { type: 'drawer', y0: 51, h: 16 },
+        { type: 'drawer', y0: 34, h: 16 },
+        { type: 'drawer', y0: 10, h: 23 },
+      ],
+      right: [
+        { type: 'shelf', y: 172 },
+        { type: 'shelf', y: 140 },
+        { type: 'shelf', y: 108 },
+        { type: 'shelf', y: 76 },
+        { type: 'shelf', y: 43 },
+      ]
+    },
+
     // --- ★ FINAL PICK + GOLDEN MIX ---
     {
       id: 'final_m2_clean',
@@ -1391,15 +1504,15 @@
   ];
 
   const state = {
-    varId: 'final_m2_clean',
+    varId: 'mega3_coats_left_double_corner',
     useCustom: false,
     custom: {
-      leftDrawers: 4,
+      leftDrawers: 0,
       drawerStyle: 'white',   // 'white' | 'glass' | 'black'
-      leftTop: 'rail_only',   // 'rail_shelf' | 'rail_only' | 'trouser' | 'felt_tray' | 'shelves' | 'double_rail'
-      cornerMode: 'single',   // 'double' | 'single' | 'top_shelf'
-      midShelves: 3,
-      midDrawers: 4,
+      leftTop: 'rail_shelf',  // 'rail_shelf' | 'rail_only' | 'trouser' | 'felt_tray' | 'shelves' | 'double_rail'
+      cornerMode: 'double',   // 'double' | 'single' | 'top_shelf'
+      midShelves: 2,
+      midDrawers: 6,
       rightStyle: 'shelves',  // 'shelves' | 'shoes' | 'niche' | 'tall_base'
       rightShelves: 5,
       bridgeOverDoor: false,
@@ -1492,9 +1605,9 @@
                     : c.cornerMode === 'top_shelf' ? [hMax - 40]
                     : [hMax - 10];
     const cornerTopShelf = c.cornerMode === 'top_shelf' ? (hMax - 32) : null;
-    // Optional middle-right slim drawers (0..4) + poličky above
-    const mdPresets = { 0: [], 1: [22], 2: [16, 20], 3: [14, 17, 23], 4: [13, 16, 18, 21] };
-    const mdHeights = mdPresets[Math.max(0, Math.min(4, c.midDrawers || 0))] || [];
+    // Optional middle-right slim drawers (0..6) + poličky above
+    const mdPresets = { 0: [], 1: [22], 2: [16, 20], 3: [14, 17, 23], 4: [13, 16, 18, 21], 5: [12, 12, 16, 16, 23], 6: [11, 11, 14, 16, 18, 22] };
+    const mdHeights = mdPresets[Math.max(0, Math.min(6, c.midDrawers || 0))] || [];
     let mY = 10;
     const midDrawers = [];
     for (let i = mdHeights.length - 1; i >= 0; i--) {
@@ -2358,11 +2471,11 @@
           foldedStack(8, DL - 6, Math.min(it.y, Y_TOP - 10) + T, LZ0 + 6, LZ1 - 6, Math.round(it.y));
         }
       }
-      // Corner hanging rods (longer coats when single tall rail!)
+      // Corner hanging rods (respects easy-reach 164/85 cm double tier or full long-coat drop!)
       for (let i = 0; i < v.cornerRod.length; i++) {
         const ry = Math.min(v.cornerRod[i], Y_TOP - 8);
-        const drop = v.cornerRod.length > 1 ? 74 : 132;
-        hangAlongZ(ry, 12, DIM.LEFT_Z0 - 6, drop);
+        const drop = v.cornerRod.length > 1 ? Math.min(68, ry - Y_BOT - 8) : Math.min(130, ry - Y_BOT - 12);
+        hangAlongZ(ry, 12, DIM.LEFT_Z0 - 6, Math.max(46, drop));
       }
       // Middle-right open poličky folded stacks
       for (const rawSy of v.cornerShelves) {
@@ -2818,6 +2931,7 @@
   }
 
   function renderVariationLists() {
+    const megaEl = document.getElementById('mega-list');
     const mixEl = document.getElementById('mix-list');
     const hangerEl = document.getElementById('hanger-list');
     const customEl = document.getElementById('custom-list');
@@ -2828,7 +2942,7 @@
       btn.className = 'var-btn';
       btn.innerHTML = `<div class="var-name">${v.name}</div><div class="var-short">${v.short}</div>`;
       btn.addEventListener('click', () => selectVariation(v.id));
-      const target = v.group === 'mix' ? mixEl : (v.group === 'hanger' ? hangerEl : (v.group === 'more' ? moreEl : customEl));
+      const target = v.group === 'mega' ? megaEl : (v.group === 'mix' ? mixEl : (v.group === 'hanger' ? hangerEl : (v.group === 'more' ? moreEl : customEl)));
       target.appendChild(btn);
     }
   }
@@ -2893,7 +3007,7 @@
     applyCustomEdit();
   });
   document.getElementById('c-middraw-plus').addEventListener('click', () => {
-    state.custom.midDrawers = Math.min(4, (state.custom.midDrawers || 0) + 1);
+    state.custom.midDrawers = Math.min(6, (state.custom.midDrawers || 0) + 1);
     applyCustomEdit();
   });
   document.getElementById('c-right-style').addEventListener('change', e => {
@@ -3453,7 +3567,7 @@
   updateStampsPreview();
   renderVariationLists();
   if (!tryLoadShareHash()) {
-    selectVariation('final_m2_clean');
+    selectVariation('mega3_coats_left_double_corner');
   }
   requestAnimationFrame(render);
 })();
