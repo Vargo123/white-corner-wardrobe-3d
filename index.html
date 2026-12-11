@@ -591,36 +591,37 @@
       id: 'final_m2_clean',
       group: 'mix',
       badge: '★ Your Pick',
-      name: '★ FINAL PICK — M2 Clean (200 Main + 60 Top Box, No Over-Door)',
-      short: '200cm main (8 aligned šuflíky, 178cm corner coats, doorway poličky) + 60cm L/R top box flush at 169.4 cm',
-      desc: 'Your final build: main wardrobe capped at 200 cm (lines up cleanly with the 202 cm door!), 8 symmetrically aligned šuflíky (4 wide left + 4 slim middle at 82 cm), 106 cm left hanging rail, full 178 cm long-coat corner drop + floor, 100% open poličky next to the door (169.4 cm, 0.6 cm before switch), and a spacious 60 cm separate L/R top cabinet (200–260 cm) stopping flush at 169.4 cm.',
+      name: '★ FINAL PICK — M2 Clean (200 Main + 60 Top Box, Easy-Reach Vešiaky)',
+      short: 'Top polička above BOTH hanging bays (rods at easy 164 cm reach!), 8 aligned šuflíky, doorway poličky, 60cm L/R top box',
+      desc: 'Your final build: main wardrobe at 200 cm (aligned with 202 cm door) with a top polička at 172 cm above BOTH hanging stations so the rails sit at an easy 164 cm reach for everyone (86 cm clear hang on left, 154 cm long-coat hang in corner!), 8 symmetrically aligned šuflíky (4 wide left + 4 slim middle at 76 cm), 6 open poličky next to the door (169.4 cm, 0.6 cm before switch), and a 60 cm separate L/R top box stopping flush at 169.4 cm.',
       defaultLeds: false,
       hardware: 'silver',
       bridgeOverDoor: false,
-      summary: { left: '106cm rail + 4 wide šuflíky', corner: '178cm long coats + floor', right: 'Mid: 4 šuflíky · Door: 6 poličky' },
+      summary: { left: 'Top polička, 164cm rail + 4 šuflíky', corner: 'Top polička + 154cm long coats', right: 'Mid: 4 šuflíky · Door: 6 poličky' },
       left: [
-        { type: 'rod', y: 190 },
-        { type: 'shelf', y: 82 },
-        { type: 'drawer', y0: 68, h: 13 },
-        { type: 'drawer', y0: 51, h: 16 },
-        { type: 'drawer', y0: 32, h: 18 },
-        { type: 'drawer', y0: 10, h: 21 },
+        { type: 'shelf', y: 172 },
+        { type: 'rod', y: 164 },
+        { type: 'shelf', y: 76 },
+        { type: 'drawer', y0: 63, h: 12 },
+        { type: 'drawer', y0: 47, h: 15 },
+        { type: 'drawer', y0: 29, h: 17 },
+        { type: 'drawer', y0: 10, h: 18 },
       ],
-      cornerRod: [190],
-      cornerTopShelf: null,
-      cornerShelves: [169, 140, 111, 82],
+      cornerRod: [164],
+      cornerTopShelf: 172,
+      cornerShelves: [172, 140, 108, 76],
       midDrawers: [
-        { type: 'drawer', y0: 68, h: 13 },
-        { type: 'drawer', y0: 51, h: 16 },
-        { type: 'drawer', y0: 32, h: 18 },
-        { type: 'drawer', y0: 10, h: 21 },
+        { type: 'drawer', y0: 63, h: 12 },
+        { type: 'drawer', y0: 47, h: 15 },
+        { type: 'drawer', y0: 29, h: 17 },
+        { type: 'drawer', y0: 10, h: 18 },
       ],
       right: [
-        { type: 'shelf', y: 168 },
-        { type: 'shelf', y: 136 },
-        { type: 'shelf', y: 104 },
-        { type: 'shelf', y: 72 },
-        { type: 'shelf', y: 40 },
+        { type: 'shelf', y: 172 },
+        { type: 'shelf', y: 140 },
+        { type: 'shelf', y: 108 },
+        { type: 'shelf', y: 76 },
+        { type: 'shelf', y: 43 },
       ]
     },
     {
@@ -2136,8 +2137,13 @@
 
     for (const item of v.left) drawBayItem('left', item);
     if (v.cornerTopShelf) {
-      opaque.addBox(1.2, v.cornerTopShelf, 1.2, DIM.CORNER_TOWER_X0 - 0.1, v.cornerTopShelf + T, DR, COLORS.WHITE_INNER, { inner: true });
-      opaque.addBox(1.2, v.cornerTopShelf, DR, DL, v.cornerTopShelf + T, DIM.LEFT_Z0 - 0.1, COLORS.WHITE_INNER, { inner: true });
+      const csy = Math.min(v.cornerTopShelf, Y_TOP - 10);
+      if (DR < DL - 1) {
+        opaque.addBox(1.2, csy, 1.2, DL - 0.6, csy + T, DIM.LEFT_Z0 - 0.1, COLORS.WHITE_INNER, { inner: true });
+      } else {
+        opaque.addBox(1.2, csy, 1.2, DIM.CORNER_TOWER_X0 - 0.1, csy + T, DR, COLORS.WHITE_INNER, { inner: true });
+        opaque.addBox(1.2, csy, DR, DL, csy + T, DIM.LEFT_Z0 - 0.1, COLORS.WHITE_INNER, { inner: true });
+      }
     }
     for (const rawRy of v.cornerRod) {
       const ry = Math.min(rawRy, Y_TOP - 8);
