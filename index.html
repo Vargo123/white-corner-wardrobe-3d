@@ -287,7 +287,7 @@
 
     <aside class="sidebar">
       <div class="side-tabs">
-        <button id="tab-layouts" class="side-tab active">28 Presets</button>
+        <button id="tab-layouts" class="side-tab active">31 Presets</button>
         <button id="tab-custom" class="side-tab">🛠️ Customize</button>
         <button id="tab-brief" class="side-tab">📝 Notes</button>
       </div>
@@ -297,8 +297,15 @@
         <div class="list-scroll">
           <div>
             <div class="group-head">
-              <span class="group-title">★ NEW — Mega Vešiaky + 5–6 Šuflíky</span>
-              <span class="group-count">2.6–3.5m Hang!</span>
+              <span class="group-title">★ Left Šuflíky + More Vešiaky (3 Stations!)</span>
+              <span class="group-count">Top 3</span>
+            </div>
+            <div id="best-list" class="var-grid"></div>
+          </div>
+          <div class="divider">
+            <div class="group-head">
+              <span class="group-title">Mega Vešiaky (Middle Šuflíky)</span>
+              <span class="group-count">MEGA 1–3</span>
             </div>
             <div id="mega-list" class="var-grid"></div>
           </div>
@@ -593,6 +600,107 @@
   // 9 TAILORED VARIATIONS (210 Main + 50 L/R Top Box · Right = Poličky Only!)
   // =========================================================================
   const VARIATIONS = [
+    // --- ★ LEFT ŠUFLÍKY + MORE VISIACE (3 FULL HANGING STATIONS + SLIM DOORWAY POLIČKY) ---
+    {
+      id: 'best1_3hang_4left_drawers',
+      group: 'best',
+      badge: '★ 3 Hanging Bays',
+      name: '★ BEST 1. 4 Wide Left Šuflíky + 3 Hanging Stations (3.2m Vešiaky!)',
+      short: 'Left = 4 big šuflíky + rail, Corner = double hang, Mid (58cm deep!) = long coats, Door (38cm slim) = poličky',
+      desc: 'Keeps 4 wide, deep šuflíky on the LEFT where you want them—AND unlocks 3 full easy-reach (164 cm) hanging stations (~3.2 m / 115+ hangers!): Left upper rail (75 cm), Corner double hanging (~190 cm), plus a DEEP 58 cm Middle hanging bay for long coats (154 cm drop!), then steps down cleanly to slim 38 cm open poličky right next to the switch & door.',
+      defaultLeds: false,
+      hardware: 'silver',
+      bridgeOverDoor: false,
+      deepMid: true,
+      summary: { left: 'Polička, 164cm rail + 4 wide šuflíky', corner: 'Polička + double hang (~190cm)', right: 'Mid (deep): long coats · Door (slim): poličky' },
+      left: [
+        { type: 'shelf', y: 172 },
+        { type: 'rod', y: 164 },
+        { type: 'shelf', y: 76 },
+        { type: 'drawer', y0: 63, h: 12 },
+        { type: 'drawer', y0: 47, h: 15 },
+        { type: 'drawer', y0: 29, h: 17 },
+        { type: 'drawer', y0: 10, h: 18 },
+      ],
+      cornerRod: [164, 85],
+      cornerTopShelf: 172,
+      cornerShelves: [172],
+      midRods: [164],
+      right: [
+        { type: 'shelf', y: 172 },
+        { type: 'shelf', y: 140 },
+        { type: 'shelf', y: 108 },
+        { type: 'shelf', y: 76 },
+        { type: 'shelf', y: 43 },
+      ]
+    },
+    {
+      id: 'best2_3hang_5left_drawers',
+      group: 'best',
+      badge: '★ 5 Left Šuflíky',
+      name: '★ BEST 2. 5 Wide Left Šuflíky + 3 Hanging Stations (2.85m Vešiaky)',
+      short: 'Left = 5 wide šuflíky + rail, Corner = long coats, Mid (deep!) = double hang, Door (slim) = poličky',
+      desc: 'Even more drawers on the LEFT (5 wide deep šuflíky!) + 3 full easy-reach hanging stations: Left upper rail, full-width Corner long coats (154 cm drop + luggage floor), and a DEEP 58 cm Middle bay with double hanging (164 + 85 cm), stepping down to slim 38 cm open poličky next to the door.',
+      defaultLeds: false,
+      hardware: 'silver',
+      bridgeOverDoor: false,
+      deepMid: true,
+      summary: { left: 'Polička, rail + 5 wide šuflíky', corner: 'Polička + 154cm long coats', right: 'Mid (deep): double hang · Door (slim): poličky' },
+      left: [
+        { type: 'shelf', y: 172 },
+        { type: 'rod', y: 164 },
+        { type: 'shelf', y: 88 },
+        { type: 'drawer', y0: 76, h: 11 },
+        { type: 'drawer', y0: 63, h: 12 },
+        { type: 'drawer', y0: 48, h: 14 },
+        { type: 'drawer', y0: 30, h: 17 },
+        { type: 'drawer', y0: 10, h: 19 },
+      ],
+      cornerRod: [164],
+      cornerTopShelf: 172,
+      cornerShelves: [172, 92],
+      midRods: [164, 85],
+      right: [
+        { type: 'shelf', y: 172 },
+        { type: 'shelf', y: 140 },
+        { type: 'shelf', y: 108 },
+        { type: 'shelf', y: 76 },
+        { type: 'shelf', y: 43 },
+      ]
+    },
+    {
+      id: 'best3_all_slim_right_4left_double_corner',
+      group: 'best',
+      badge: '★ Full Slim Right',
+      name: '★ BEST 3. 4 Wide Left Šuflíky + 2.65m Hang + Full Slim Right Poličky',
+      short: 'Left = 4 big šuflíky + rail, Corner = double hang (190cm), ALL Right (38cm slim) = 12 open poličky',
+      desc: 'Keeps the ENTIRE right wall slim 38 cm with 12 pure open poličky (zero deep middle step-out), puts 4 wide deep šuflíky + easy-reach hanging on the Left, and maximizes the Corner with double-tier hanging (~2.65 m total rods, all under a continuous 172 cm top polička).',
+      defaultLeds: false,
+      hardware: 'silver',
+      bridgeOverDoor: false,
+      deepMid: false,
+      summary: { left: 'Polička, 164cm rail + 4 wide šuflíky', corner: 'Polička + double hang (~190cm)', right: '100% slim poličky (6 + 6)' },
+      left: [
+        { type: 'shelf', y: 172 },
+        { type: 'rod', y: 164 },
+        { type: 'shelf', y: 76 },
+        { type: 'drawer', y0: 63, h: 12 },
+        { type: 'drawer', y0: 47, h: 15 },
+        { type: 'drawer', y0: 29, h: 17 },
+        { type: 'drawer', y0: 10, h: 18 },
+      ],
+      cornerRod: [164, 85],
+      cornerTopShelf: 172,
+      cornerShelves: [172, 140, 108, 76, 43],
+      right: [
+        { type: 'shelf', y: 172 },
+        { type: 'shelf', y: 140 },
+        { type: 'shelf', y: 108 },
+        { type: 'shelf', y: 76 },
+        { type: 'shelf', y: 43 },
+      ]
+    },
+
     // --- ★ MEGA VEŠIAKY (2.55m–3.50m HANGING) + 5–6 MIDDLE ŠUFLÍKY + EASY-REACH 164cm + 200+60 TOP BOX ---
     {
       id: 'mega3_coats_left_double_corner',
@@ -1504,15 +1612,15 @@
   ];
 
   const state = {
-    varId: 'mega3_coats_left_double_corner',
+    varId: 'best1_3hang_4left_drawers',
     useCustom: false,
     custom: {
-      leftDrawers: 0,
+      leftDrawers: 4,
       drawerStyle: 'white',   // 'white' | 'glass' | 'black'
       leftTop: 'rail_shelf',  // 'rail_shelf' | 'rail_only' | 'trouser' | 'felt_tray' | 'shelves' | 'double_rail'
       cornerMode: 'double',   // 'double' | 'single' | 'top_shelf'
-      midShelves: 2,
-      midDrawers: 6,
+      midShelves: 5,
+      midDrawers: 0,
       rightStyle: 'shelves',  // 'shelves' | 'shoes' | 'niche' | 'tall_base'
       rightShelves: 5,
       bridgeOverDoor: false,
@@ -2059,7 +2167,7 @@
     opaque.addBox(swX + 2.6, swY0 + 4.2, 3.1, swX + 3.5, swY0 + 4.8, 3.4, COLORS.SWITCH_LED, { edges: false, obj: false });
     opaque.addBox(swX + 5.5, swY0 + 4.2, 3.1, swX + 6.4, swY0 + 4.8, 3.4, COLORS.SWITCH_LED, { edges: false, obj: false });
 
-    const T = DIM.T, DL = DIM.D_L, DR = DIM.D_R, H = DIM.MAIN_H, TOTAL_H = DIM.H, P = DIM.PLINTH;
+    const T = DIM.T, DL = DIM.D_L, DR = DIM.D_R, DM = v.deepMid ? DL : DR, H = DIM.MAIN_H, TOTAL_H = DIM.H, P = DIM.PLINTH;
 
     // Left Straight Unit: x [0..DL], z [LEFT_Z0 .. LEFT_W]
     opaque.addBox(0, 0, DIM.LEFT_W - T, DL, H, DIM.LEFT_W, COLORS.WHITE);
@@ -2069,32 +2177,31 @@
     opaque.addBox(DL - 2.5, 0, DIM.LEFT_Z0 + T, DL - 0.5, P, DIM.LEFT_W - T, COLORS.WHITE);
     opaque.addBox(0, P, DIM.LEFT_Z0, 1.0, H, DIM.LEFT_W, COLORS.WHITE_BACK, { edges: false, ao: 0.88 });
 
-    // Corner Hanging Bay (full DL depth x [0..DL], z [0..LEFT_Z0]) + Middle-Right Column (x [CORNER_TOWER_X0..RIGHT_X0], z [0..DR])
-    if (DR < DL - 1) {
-      // Slim-Right architecture: Corner hanging bay is full 58 cm deep (x [0..58], z [0..110.5]); Right wing is sleek 38 cm deep (x [58..RIGHT_W], z [0..38])!
+    // Corner Hanging Bay (full DL depth x [0..DL], z [0..LEFT_Z0]) + Middle Column (depth DM = 58 if deepMid else DR)
+    if (DM < DL - 1) {
+      // Full Slim-Right architecture (Middle + Doorway both slim DR)
       opaque.addBox(0, H - T, 0, DL, H, DIM.LEFT_Z0, COLORS.WHITE);
-      opaque.addBox(DL, H - T, 0, DIM.RIGHT_X0, H, DR, COLORS.WHITE);
+      opaque.addBox(DL, H - T, 0, DIM.RIGHT_X0, H, DM, COLORS.WHITE);
       opaque.addBox(0, P, 0, DL, P + T, DIM.LEFT_Z0, COLORS.WHITE_INNER);
-      opaque.addBox(DL, P, 0, DIM.RIGHT_X0, P + T, DR, COLORS.WHITE_INNER);
-      opaque.addBox(DL - 2.5, 0, DR, DL - 0.5, P, DIM.LEFT_Z0, COLORS.WHITE);
-      opaque.addBox(DL, 0, DR - 2.5, DIM.RIGHT_X0, P, DR - 0.5, COLORS.WHITE);
+      opaque.addBox(DL, P, 0, DIM.RIGHT_X0, P + T, DM, COLORS.WHITE_INNER);
+      opaque.addBox(DL - 2.5, 0, DM, DL - 0.5, P, DIM.LEFT_Z0, COLORS.WHITE);
+      opaque.addBox(DL, 0, DM - 2.5, DIM.RIGHT_X0, P, DM - 0.5, COLORS.WHITE);
       opaque.addBox(0, P, 0, 1.0, H, DIM.LEFT_Z0, COLORS.WHITE_BACK, { edges: false, ao: 0.85 });
       opaque.addBox(0, P, 0, DIM.RIGHT_X0, H, 1.0, COLORS.WHITE_BACK, { edges: false, ao: 0.86 });
-      // Divider between Corner Hanging Bay and Middle-Right Column at x = 58
-      opaque.addBox(DIM.CORNER_TOWER_X0, 0, 1.0, DIM.CORNER_TOWER_X0 + T, H, DR, COLORS.WHITE);
-      opaque.addBox(DIM.RIGHT_X0 - T, 0, 0, DIM.RIGHT_X0, H, DR, COLORS.WHITE);
+      opaque.addBox(DIM.CORNER_TOWER_X0, 0, 1.0, DIM.CORNER_TOWER_X0 + T, H, DM, COLORS.WHITE);
+      opaque.addBox(DIM.RIGHT_X0 - T, 0, 0, DIM.RIGHT_X0, H, DM, COLORS.WHITE);
     } else {
-      // Standard Deep-Right PAX Corner Unit
-      opaque.addBox(0, H - T, 0, DIM.RIGHT_X0, H, DR, COLORS.WHITE);
-      opaque.addBox(0, H - T, DR, DL, H, DIM.LEFT_Z0, COLORS.WHITE);
-      opaque.addBox(0, P, 0, DIM.RIGHT_X0, P + T, DR, COLORS.WHITE_INNER);
-      opaque.addBox(0, P, DR, DL, P + T, DIM.LEFT_Z0, COLORS.WHITE_INNER);
-      opaque.addBox(DL - 2.5, 0, DR, DL - 0.5, P, DIM.LEFT_Z0, COLORS.WHITE);
-      opaque.addBox(DL, 0, DR - 2.5, DIM.RIGHT_X0, P, DR - 0.5, COLORS.WHITE);
+      // Deep Middle Bay (DM = 58 cm for 3rd hanging station!) + crisp step-down to slim DR at RIGHT_X0!
+      opaque.addBox(0, H - T, 0, DIM.RIGHT_X0, H, DM, COLORS.WHITE);
+      opaque.addBox(0, H - T, DM, DL, H, DIM.LEFT_Z0, COLORS.WHITE);
+      opaque.addBox(0, P, 0, DIM.RIGHT_X0, P + T, DM, COLORS.WHITE_INNER);
+      opaque.addBox(0, P, DM, DL, P + T, DIM.LEFT_Z0, COLORS.WHITE_INNER);
+      opaque.addBox(DL - 2.5, 0, DM, DL - 0.5, P, DIM.LEFT_Z0, COLORS.WHITE);
+      opaque.addBox(DL, 0, DM - 2.5, DIM.RIGHT_X0, P, DM - 0.5, COLORS.WHITE);
       opaque.addBox(0, P, 0, 1.0, H, DIM.LEFT_Z0, COLORS.WHITE_BACK, { edges: false, ao: 0.85 });
       opaque.addBox(0, P, 0, DIM.RIGHT_X0, H, 1.0, COLORS.WHITE_BACK, { edges: false, ao: 0.86 });
-      opaque.addBox(DIM.CORNER_TOWER_X0, P + T, 1.0, DIM.CORNER_TOWER_X0 + T, H - T, DR, COLORS.WHITE_INNER);
-      opaque.addBox(DIM.RIGHT_X0 - T, 0, 0, DIM.RIGHT_X0, H, DR, COLORS.WHITE);
+      opaque.addBox(DIM.CORNER_TOWER_X0, 0, 1.0, DIM.CORNER_TOWER_X0 + T, H, DM, COLORS.WHITE);
+      opaque.addBox(DIM.RIGHT_X0 - T, 0, 0, DIM.RIGHT_X0, H, DM, COLORS.WHITE);
     }
 
     // Far-Right Straight Unit: x [RIGHT_X0..RIGHT_W], z [0..DR]
@@ -2266,7 +2373,17 @@
     }
     for (const rawSy of v.cornerShelves) {
       const sy = Math.min(rawSy, Y_TOP - 14);
-      opaque.addBox(DIM.CORNER_TOWER_X0 + T + 0.1, sy, 1.2, DIM.RIGHT_X0 - T - 0.1, sy + T, DR - 0.6, COLORS.WHITE_INNER, { inner: true });
+      opaque.addBox(DIM.CORNER_TOWER_X0 + T + 0.1, sy, 1.2, DIM.RIGHT_X0 - T - 0.1, sy + T, DM - 0.6, COLORS.WHITE_INNER, { inner: true });
+    }
+    if (v.midRods && v.midRods.length) {
+      const mx0 = DIM.CORNER_TOWER_X0 + T + 0.2, mx1 = DIM.RIGHT_X0 - T - 0.2;
+      const mz = Math.round(DM * 0.52);
+      for (const rawMy of v.midRods) {
+        const my = Math.min(rawMy, Y_TOP - 8);
+        opaque.addRod('x', mx0, mx1, my, mz, 1.3, hwColor);
+        opaque.addBox(mx0, my - 2, mz - 2, mx0 + 1.4, my + 2, mz + 2, hwColor, { edges: false });
+        opaque.addBox(mx1 - 1.4, my - 2, mz - 2, mx1, my + 2, mz + 2, hwColor, { edges: false });
+      }
     }
     if (v.midDrawers && v.midDrawers.length) {
       for (const md of v.midDrawers) drawBayItem('mid', md);
@@ -2274,30 +2391,34 @@
     for (const item of v.right) drawBayItem('right', item);
 
     // =========================================================================
-    // SEPARATE OVERHEAD CABINET (220–260 cm, 40 cm tall — "samotná horná skrinka")
+    // SEPARATE OVERHEAD CABINET (200–260 cm — follows exact DM / DR step-down!)
     // =========================================================================
     if (DIM.SEPARATE_TOP) {
-      const ty0 = DIM.MAIN_H + 0.5; // crisp 5 mm shadow separation gap from main 220 cm wardrobe!
-      const ty1 = TOTAL_H;          // 260.0 cm (1 cm under 261 cm ceiling)
+      const ty0 = DIM.MAIN_H + 0.5;
+      const ty1 = TOTAL_H;
       const bridgeEndX = v.bridgeOverDoor ? (ROOM.RIGHT_MAX + ROOM.DOOR_W) : DIM.RIGHT_W;
 
-      // Subtle dark separation shadow reveal strip between main wardrobe (220) and separate top box (220.5)
       opaque.addBox(0.5, DIM.MAIN_H, 0.5, DL - 0.5, ty0, DIM.LEFT_W - 0.5, COLORS.SWITCH_BASE, { edges: false, obj: false });
-      opaque.addBox(DL - 0.5, DIM.MAIN_H, 0.5, DIM.RIGHT_W - 0.5, ty0, DR - 0.5, COLORS.SWITCH_BASE, { edges: false, obj: false });
+      opaque.addBox(DL - 0.5, DIM.MAIN_H, 0.5, DIM.RIGHT_X0 - 0.5, ty0, DM - 0.5, COLORS.SWITCH_BASE, { edges: false, obj: false });
+      opaque.addBox(DIM.RIGHT_X0 - 0.5, DIM.MAIN_H, 0.5, DIM.RIGHT_W - 0.5, ty0, DR - 0.5, COLORS.SWITCH_BASE, { edges: false, obj: false });
 
-      // Separate Top Box Carcass — Left + Corner (full DL depth)
+      // Left + Corner Top Box (depth DL)
       opaque.addBox(0, ty0, DIM.LEFT_W - T, DL, ty1, DIM.LEFT_W, COLORS.WHITE);
       opaque.addBox(0, ty0, DIM.LEFT_Z0, DL, ty1, DIM.LEFT_Z0 + T, COLORS.WHITE);
-      opaque.addBox(0, ty0, 0, DL, ty0 + T, DIM.LEFT_W, COLORS.WHITE_INNER);       // Separate bottom panel
-      opaque.addBox(0, ty1 - T, 0, DL, ty1, DIM.LEFT_W, COLORS.WHITE);             // Top ceiling roof
+      opaque.addBox(0, ty0, 0, DL, ty0 + T, DIM.LEFT_W, COLORS.WHITE_INNER);
+      opaque.addBox(0, ty1 - T, 0, DL, ty1, DIM.LEFT_W, COLORS.WHITE);
       opaque.addBox(0, ty0, 0, 1.0, ty1, DIM.LEFT_W, COLORS.WHITE_BACK, { edges: false, ao: 0.88 });
 
-      // Separate Top Box Carcass — Right Wing (slim DR depth, optionally bridged over the 96 cm door to x = 277!)
-      opaque.addBox(DL, ty0, 0, bridgeEndX, ty0 + T, DR, COLORS.WHITE_INNER);      // Separate bottom panel
-      opaque.addBox(DL, ty1 - T, 0, bridgeEndX, ty1, DR, COLORS.WHITE);            // Top ceiling roof
+      // Middle Top Box (depth DM = 58 if deepMid else 38)
+      opaque.addBox(DL, ty0, 0, DIM.RIGHT_X0, ty0 + T, DM, COLORS.WHITE_INNER);
+      opaque.addBox(DL, ty1 - T, 0, DIM.RIGHT_X0, ty1, DM, COLORS.WHITE);
+      opaque.addBox(DIM.CORNER_TOWER_X0, ty0, 1.0, DIM.CORNER_TOWER_X0 + T, ty1, DM, COLORS.WHITE);
+      opaque.addBox(DIM.RIGHT_X0 - T, ty0, 0, DIM.RIGHT_X0, ty1, DM, COLORS.WHITE);
+
+      // Doorway Right Top Box (slim depth DR)
+      opaque.addBox(DIM.RIGHT_X0, ty0, 0, bridgeEndX, ty0 + T, DR, COLORS.WHITE_INNER);
+      opaque.addBox(DIM.RIGHT_X0, ty1 - T, 0, bridgeEndX, ty1, DR, COLORS.WHITE);
       opaque.addBox(0, ty0, 0, bridgeEndX, ty1, 1.0, COLORS.WHITE_BACK, { edges: false, ao: 0.88 });
-      // Vertical dividers inside separate top box
-      opaque.addBox(DIM.CORNER_TOWER_X0, ty0, 1.0, DIM.CORNER_TOWER_X0 + T, ty1, DR, COLORS.WHITE);
       opaque.addBox(DIM.RIGHT_X0, ty0, 1.0, DIM.RIGHT_X0 + T, ty1, DR, COLORS.WHITE);
       opaque.addBox(DIM.RIGHT_W - T, ty0, 1.0, DIM.RIGHT_W, ty1, DR, COLORS.WHITE);
       if (v.bridgeOverDoor) {
@@ -2306,64 +2427,53 @@
         opaque.addBox(bridgeEndX - T, ty0, 0, bridgeEndX, ty1, DR, COLORS.WHITE);
       }
 
-      // Center-split Left/Right Side-Hinged Double Doors ("priečka v strede, otváranie zľava a sprava")
-      const addCenterDividerZ = (xMid) => opaque.addBox(xMid - T/2, ty0 + T, 1.0, xMid + T/2, ty1 - T, DR - 0.8, COLORS.WHITE_INNER, { inner: true });
+      // Interior center dividers ("priečka v strede")
+      const addCenterDividerZ = (xMid, depth) => opaque.addBox(xMid - T/2, ty0 + T, 1.0, xMid + T/2, ty1 - T, depth - 0.8, COLORS.WHITE_INNER, { inner: true });
       const addCenterDividerX = (zMid) => opaque.addBox(1.0, ty0 + T, zMid - T/2, DL - 0.8, ty1 - T, zMid + T/2, COLORS.WHITE_INNER, { inner: true });
-
-      // Real interior center dividers ("priečka v strede") inside each top-box section
       addCenterDividerX((DIM.LEFT_Z0 + DIM.LEFT_W) / 2);
-      addCenterDividerX((DR + DIM.LEFT_Z0) / 2);
-      addCenterDividerZ((DIM.CORNER_TOWER_X0 + DIM.RIGHT_X0) / 2);
-      addCenterDividerZ((DIM.RIGHT_X0 + DIM.RIGHT_W) / 2);
+      addCenterDividerX((DM + DIM.LEFT_Z0) / 2);
+      addCenterDividerZ((DIM.CORNER_TOWER_X0 + DIM.RIGHT_X0) / 2, DM);
+      addCenterDividerZ((DIM.RIGHT_X0 + DIM.RIGHT_W) / 2, DR);
       if (v.bridgeOverDoor) {
         const midDoorX = ROOM.RIGHT_MAX + ROOM.DOOR_W / 2;
-        addCenterDividerZ((DIM.RIGHT_W + midDoorX) / 2);
-        addCenterDividerZ((midDoorX + bridgeEndX) / 2);
+        addCenterDividerZ((DIM.RIGHT_W + midDoorX) / 2, DR);
+        addCenterDividerZ((midDoorX + bridgeEndX) / 2, DR);
       }
 
       if (state.topDoorMode < 2) {
         const dTh = 1.9;
         const dy0 = ty0 + 0.3, dy1 = ty1 - 0.3;
         const ym = (dy0 + dy1) / 2;
-        const ang = state.animTopAngle; // Smoothly animated 0° -> 55° Left/Right hinge swing!
+        const ang = state.animTopAngle;
         const ca = Math.cos(ang), sa = Math.sin(ang);
 
-        // Paired Left/Right double doors on Left/Corner face (x = DL, opening toward +X)
         const addPairDoorsX = (zA, zB) => {
           const zMid = (zA + zB) / 2;
           const wL = (zB - zMid) - 0.55;
           const wR = (zMid - zA) - 0.55;
-          // Left leaf (hinged at zB, swings outward +X and left)
           opaque.addOrientedDoor(DL + 0.1, zB - 0.2, dy0, dy1, 0, wL, 0, dTh, sa, -ca, COLORS.WHITE_DRAW);
-          // Vertical handle right next to center split!
           opaque.addOrientedDoor(DL + 0.1, zB - 0.2, ym - 6.5, ym + 6.5, wL - 3.0, wL - 1.7, dTh, dTh + 1.3, sa, -ca, COLORS.SILVER, false);
-          // Right leaf (hinged at zA, swings outward +X and right)
           opaque.addOrientedDoor(DL + 0.1, zA + 0.2, dy0, dy1, -wR, 0, 0, dTh, -sa, -ca, COLORS.WHITE_DRAW);
           opaque.addOrientedDoor(DL + 0.1, zA + 0.2, ym - 6.5, ym + 6.5, -wR + 1.7, -wR + 3.0, dTh, dTh + 1.3, -sa, -ca, COLORS.SILVER, false);
         };
-
-        // Paired Left/Right double doors on Right wing face (z = DR, opening toward +Z)
-        const addPairDoorsZ = (xA, xB) => {
+        const addPairDoorsZ = (xA, xB, depth) => {
           const xMid = (xA + xB) / 2;
           const wL = (xMid - xA) - 0.55;
           const wR = (xB - xMid) - 0.55;
-          // Left leaf (hinged at xA, swings outward +Z toward left)
-          opaque.addOrientedDoor(xA + 0.2, DR + 0.1, dy0, dy1, 0, wL, 0, dTh, ca, sa, COLORS.WHITE_DRAW);
-          // Vertical handle right next to center split!
-          opaque.addOrientedDoor(xA + 0.2, DR + 0.1, ym - 6.5, ym + 6.5, wL - 3.0, wL - 1.7, dTh, dTh + 1.3, ca, sa, COLORS.SILVER, false);
-          // Right leaf (hinged at xB, swings outward +Z toward right)
-          opaque.addOrientedDoor(xB - 0.2, DR + 0.1, dy0, dy1, -wR, 0, 0, dTh, ca, -sa, COLORS.WHITE_DRAW);
-          opaque.addOrientedDoor(xB - 0.2, DR + 0.1, ym - 6.5, ym + 6.5, -wR + 1.7, -wR + 3.0, dTh, dTh + 1.3, ca, -sa, COLORS.SILVER, false);
+          opaque.addOrientedDoor(xA + 0.2, depth + 0.1, dy0, dy1, 0, wL, 0, dTh, ca, sa, COLORS.WHITE_DRAW);
+          opaque.addOrientedDoor(xA + 0.2, depth + 0.1, ym - 6.5, ym + 6.5, wL - 3.0, wL - 1.7, dTh, dTh + 1.3, ca, sa, COLORS.SILVER, false);
+          opaque.addOrientedDoor(xB - 0.2, depth + 0.1, dy0, dy1, -wR, 0, 0, dTh, ca, -sa, COLORS.WHITE_DRAW);
+          opaque.addOrientedDoor(xB - 0.2, depth + 0.1, ym - 6.5, ym + 6.5, -wR + 1.7, -wR + 3.0, dTh, dTh + 1.3, ca, -sa, COLORS.SILVER, false);
         };
 
         addPairDoorsX(DIM.LEFT_Z0, DIM.LEFT_W);
-        addPairDoorsX(DR, DIM.LEFT_Z0);
-        addPairDoorsZ(DIM.CORNER_TOWER_X0, DIM.RIGHT_X0);
-        addPairDoorsZ(DIM.RIGHT_X0, DIM.RIGHT_W);
+        addPairDoorsX(DM, DIM.LEFT_Z0);
+        addPairDoorsZ(DIM.CORNER_TOWER_X0, DIM.RIGHT_X0, DM);
+        addPairDoorsZ(DIM.RIGHT_X0, DIM.RIGHT_W, DR);
         if (v.bridgeOverDoor) {
           const midDoorX = ROOM.RIGHT_MAX + ROOM.DOOR_W / 2;
-          addPairDoorsZ(DIM.RIGHT_W, midDoorX);
-          addPairDoorsZ(midDoorX, bridgeEndX);
+          addPairDoorsZ(DIM.RIGHT_W, midDoorX, DR);
+          addPairDoorsZ(midDoorX, bridgeEndX, DR);
         }
       }
     } else if (DIM.H > 220) {
@@ -2408,8 +2518,8 @@
       const dThick = 2.0;
       targetMesh.addBox(DL + 0.2, 0.5, DIM.LEFT_Z0 + 0.3, DL + 0.2 + dThick, H - 0.5, DIM.LEFT_Z0 + 49.7, dc);
       targetMesh.addBox(DL + 0.2, 0.5, DIM.LEFT_Z0 + 50.2, DL + 0.2 + dThick, H - 0.5, DIM.LEFT_W - 0.3, dc);
-      targetMesh.addBox(DL + 0.2, 0.5, DR + 0.3, DL + 0.2 + dThick, H - 0.5, DIM.LEFT_Z0 - 0.3, dc);
-      targetMesh.addBox(DIM.CORNER_TOWER_X0 + 0.3, 0.5, DR + 0.2, DIM.RIGHT_X0 - 0.3, H - 0.5, DR + 0.2 + dThick, dc);
+      targetMesh.addBox(DL + 0.2, 0.5, DM + 0.3, DL + 0.2 + dThick, H - 0.5, DIM.LEFT_Z0 - 0.3, dc);
+      targetMesh.addBox(DIM.CORNER_TOWER_X0 + 0.3, 0.5, DM + 0.2, DIM.RIGHT_X0 - 0.3, H - 0.5, DM + 0.2 + dThick, dc);
       targetMesh.addBox(DIM.RIGHT_X0 + 0.3, 0.5, DR + 0.2, DIM.RIGHT_W - 0.3, H - 0.5, DR + 0.2 + dThick, dc);
     }
 
@@ -2477,10 +2587,30 @@
         const drop = v.cornerRod.length > 1 ? Math.min(68, ry - Y_BOT - 8) : Math.min(130, ry - Y_BOT - 12);
         hangAlongZ(ry, 12, DIM.LEFT_Z0 - 6, Math.max(46, drop));
       }
-      // Middle-right open poličky folded stacks
-      for (const rawSy of v.cornerShelves) {
-        const sy = Math.min(rawSy, Y_TOP - 14);
-        foldedStack(DIM.CORNER_TOWER_X0 + T + 1, DIM.RIGHT_X0 - T - 1, sy + T, 4, DR - 4, Math.round(sy));
+      // Middle-right: hanging rods (if deepMid!) or folded stacks on open poličky
+      if (v.midRods && v.midRods.length) {
+        const mx0 = DIM.CORNER_TOWER_X0 + 6, mx1 = DIM.RIGHT_X0 - 6;
+        const span = mx1 - mx0;
+        const n = Math.max(4, Math.floor(span / 8.5));
+        for (let rIdx = 0; rIdx < v.midRods.length; rIdx++) {
+          const ry = Math.min(v.midRods[rIdx], Y_TOP - 8);
+          const drop = v.midRods.length > 1 ? Math.min(68, ry - Y_BOT - 8) : Math.min(130, ry - Y_BOT - 12);
+          for (let i = 0; i < n; i++) {
+            const xc = mx0 + (i + 0.5) * (span / n);
+            const col = palette[(i * 5 + Math.round(ry)) % palette.length];
+            const gh = Math.min(drop, 68 + (i % 3) * 10);
+            opaque.addBox(xc - 2.3, ry - 4 - gh, 12, xc + 2.3, ry - 4, DM - 8, col, { edges: false, obj: false, ao: 0.94 });
+          }
+        }
+        // Top polička folded stack above mid rod
+        if (v.cornerShelves.length) {
+          foldedStack(DIM.CORNER_TOWER_X0 + T + 1, DIM.RIGHT_X0 - T - 1, Math.min(v.cornerShelves[0], Y_TOP - 14) + T, 6, DM - 6, 17);
+        }
+      } else {
+        for (const rawSy of v.cornerShelves) {
+          const sy = Math.min(rawSy, Y_TOP - 14);
+          foldedStack(DIM.CORNER_TOWER_X0 + T + 1, DIM.RIGHT_X0 - T - 1, sy + T, 4, DR - 4, Math.round(sy));
+        }
       }
       // Far-right open poličky & shoe trays
       for (const it of v.right) {
@@ -2931,6 +3061,7 @@
   }
 
   function renderVariationLists() {
+    const bestEl = document.getElementById('best-list');
     const megaEl = document.getElementById('mega-list');
     const mixEl = document.getElementById('mix-list');
     const hangerEl = document.getElementById('hanger-list');
@@ -2942,7 +3073,7 @@
       btn.className = 'var-btn';
       btn.innerHTML = `<div class="var-name">${v.name}</div><div class="var-short">${v.short}</div>`;
       btn.addEventListener('click', () => selectVariation(v.id));
-      const target = v.group === 'mega' ? megaEl : (v.group === 'mix' ? mixEl : (v.group === 'hanger' ? hangerEl : (v.group === 'more' ? moreEl : customEl)));
+      const target = v.group === 'best' ? bestEl : (v.group === 'mega' ? megaEl : (v.group === 'mix' ? mixEl : (v.group === 'hanger' ? hangerEl : (v.group === 'more' ? moreEl : customEl))));
       target.appendChild(btn);
     }
   }
@@ -3567,7 +3698,7 @@
   updateStampsPreview();
   renderVariationLists();
   if (!tryLoadShareHash()) {
-    selectVariation('mega3_coats_left_double_corner');
+    selectVariation('best1_3hang_4left_drawers');
   }
   requestAnimationFrame(render);
 })();
