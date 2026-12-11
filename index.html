@@ -188,11 +188,11 @@
   <header>
     <div class="title-wrap">
       <h1 class="title">White Corner Wardrobe — Your Room 3D</h1>
-      <p id="header-sub" class="subtitle">Right wall: 170 max (9×9 switch) · 181 door (96×202 + 59 = 261 ceil) · Wardrobe: 185.5 × 160.4 × 201.2 cm</p>
+      <p id="header-sub" class="subtitle">Custom: Left 185.5×60.4 · Right 166.4×40.4 (3.6 cm to switch) · Full Ceiling 260 cm</p>
     </div>
     <div class="toolbar">
-      <button id="btn-fit" class="btn active" title="Switch between standard IKEA PAX and custom max-fit">Fit: PAX 185.5×160.4</button>
-      <button id="btn-height" class="btn active" title="Cycle wardrobe height: 201 cm / 236 cm / 260 cm ceiling">Height: 201 cm</button>
+      <button id="btn-fit" class="btn active" title="Switch between your Slim-Right custom fit and PAX Deep-Right">Fit: Slim-Right 166.4×38</button>
+      <button id="btn-height" class="btn active" title="Cycle wardrobe height: 260 cm ceiling / 236 cm / 201 cm">Height: 260 cm (Ceil)</button>
       <button id="btn-draw" class="btn">✏️ Draw</button>
       <button id="btn-write-nav" class="btn">📝 Write Next Design</button>
       <button id="btn-dims" class="btn active">Dimensions</button>
@@ -251,7 +251,7 @@
 
     <aside class="sidebar">
       <div class="side-tabs">
-        <button id="tab-layouts" class="side-tab active">Layouts (10)</button>
+        <button id="tab-layouts" class="side-tab active">Layouts (13)</button>
         <button id="tab-brief" class="side-tab">📝 Next Design</button>
       </div>
 
@@ -259,6 +259,13 @@
       <div id="panel-layouts" class="side-panel active">
         <div class="list-scroll">
           <div>
+            <div class="group-head">
+              <span class="group-title">★ Your Custom Sketch</span>
+              <span class="group-count">3 options</span>
+            </div>
+            <div id="custom-list" class="var-grid"></div>
+          </div>
+          <div class="divider">
             <div class="group-head">
               <span class="group-title">Simple Layouts</span>
               <span class="group-count">7 options</span>
@@ -338,32 +345,152 @@
   };
 
   const FIT_MODES = [
-    { id: 'pax', label: 'Fit: PAX 185.5×160.4', leftW: 185.5, rightW: 160.4, leftBayLabel: 'Left (75 cm)', rightBayLabel: 'Right (50 cm)' },
-    { id: 'max', label: 'Fit: Max 185.5×168',   leftW: 185.5, rightW: 168.0, leftBayLabel: 'Left (75 cm)', rightBayLabel: 'Right (57.6 cm)' },
+    {
+      id: 'slim_custom',
+      label: 'Fit: Slim-Right 166.4×38',
+      leftW: 185.5,
+      rightW: 166.4,   // +6 cm longer than 160.4 -> 3.6 cm gap before 170 cm switch!
+      dL: 58.0,        // Full 58 cm depth on left for coat hangers
+      dR: 38.0,        // Slim 38 cm depth on right (20 cm less depth by door!)
+      towerX0: 58.0,   // Full 50 cm wide middle-right bay (no cramped 36 cm tower!)
+      rightX0: 108.0,  // 58.4 cm wide far-right bay
+      leftBayLabel: 'Left (75×58)',
+      rightBayLabel: 'Right (58×38)',
+    },
+    {
+      id: 'pax_deep',
+      label: 'Fit: PAX Deep 160.4×58',
+      leftW: 185.5,
+      rightW: 160.4,
+      dL: 58.0,
+      dR: 58.0,
+      towerX0: 74.0,
+      rightX0: 110.4,
+      leftBayLabel: 'Left (75×58)',
+      rightBayLabel: 'Right (50×58)',
+    },
   ];
 
   const HEIGHT_MODES = [
-    { id: '201', label: 'Height: 201 cm', h: 201.2 },
-    { id: '236', label: 'Height: 236 cm', h: 236.4 },
     { id: '260', label: 'Height: 260 cm (Ceil)', h: 260.0 },
+    { id: '236', label: 'Height: 236 cm', h: 236.4 },
+    { id: '201', label: 'Height: 201 cm', h: 201.2 },
   ];
 
   const DIM = {
     LEFT_W: 185.5,
-    RIGHT_W: 160.4,
-    H: 201.2,
+    RIGHT_W: 166.4,
+    H: 260.0,
     D: 58.0,
-    TOTAL_D: 60.4,
+    D_L: 58.0,
+    D_R: 38.0,
+    TOTAL_D_L: 60.4,
+    TOTAL_D_R: 40.4,
     T: 1.8,
     PLINTH: 7.5,
     LEFT_Z0: 110.5,
-    CORNER_TOWER_X0: 74.0,
-    RIGHT_X0: 110.4,
+    CORNER_TOWER_X0: 58.0,
+    RIGHT_X0: 108.0,
   };
   let Y_BOT = DIM.PLINTH + DIM.T;
   let Y_TOP = DIM.H - DIM.T;
 
   const VARIATIONS = [
+    // --- YOUR CUSTOM SKETCH VARIATIONS (Red + Green + Blue) ---
+    {
+      id: 'custom_sketch_1',
+      group: 'custom',
+      name: '★ Custom 1 — Your Sketch (3 Left Drawers)',
+      short: 'Slim right (+6 cm), full-ceiling polička, 3 left šuflíky',
+      desc: 'Built straight from your drawing: slimmer 38 cm right side extended +6 cm to 166.4 cm (3.6 cm gap to switch), full-ceiling top polička up to 260 cm, and 3 wide white drawers (šuflíky) at the bottom left.',
+      defaultLeds: false,
+      hardware: 'silver',
+      topShelves: [201.2],
+      summary: { left: 'Rail + 3 wide drawers + polička', corner: 'Mid rail + 4 shelves + polička', right: '4 shelves, 3 drawers, basket + polička' },
+      left: [
+        { type: 'rod', y: 190 },
+        { type: 'shelf', y: 74 },
+        { type: 'drawer', y0: 54, h: 18 },
+        { type: 'drawer', y0: 34, h: 18 },
+        { type: 'drawer', y0: 14, h: 18 },
+      ],
+      cornerRod: [112],
+      cornerTopShelf: null,
+      cornerShelves: [160, 122, 84, 46],
+      right: [
+        { type: 'shelf', y: 170 },
+        { type: 'shelf', y: 142 },
+        { type: 'shelf', y: 114 },
+        { type: 'shelf', y: 86 },
+        { type: 'drawer', y0: 68, h: 16 },
+        { type: 'drawer', y0: 50, h: 16 },
+        { type: 'drawer', y0: 32, h: 16 },
+        { type: 'basket', y0: 14, h: 16 },
+      ]
+    },
+    {
+      id: 'custom_sketch_2',
+      group: 'custom',
+      name: '★ Custom 2 — Clean Solid Drawers (4 Left + 4 Right)',
+      short: 'Same custom slim-right + polička, all solid drawers (no basket)',
+      desc: 'Your exact sketch dimensions with ultra-clean matching handleless white drawers on both sides (4 wide drawers in the blue bottom-left zone + 4 slim drawers on the right) and open top polička to the ceiling.',
+      defaultLeds: false,
+      hardware: 'silver',
+      topShelves: [201.2],
+      summary: { left: 'Rail + 4 wide drawers + polička', corner: 'Tall rail + 4 shelves + polička', right: '4 shelves + 4 solid drawers + polička' },
+      left: [
+        { type: 'rod', y: 190 },
+        { type: 'shelf', y: 84 },
+        { type: 'drawer', y0: 66, h: 16 },
+        { type: 'drawer', y0: 48, h: 16 },
+        { type: 'drawer', y0: 30, h: 16 },
+        { type: 'drawer', y0: 12, h: 16 },
+      ],
+      cornerRod: [188],
+      cornerTopShelf: null,
+      cornerShelves: [160, 122, 84, 46],
+      right: [
+        { type: 'shelf', y: 172 },
+        { type: 'shelf', y: 144 },
+        { type: 'shelf', y: 116 },
+        { type: 'shelf', y: 84 },
+        { type: 'drawer', y0: 66, h: 16 },
+        { type: 'drawer', y0: 48, h: 16 },
+        { type: 'drawer', y0: 30, h: 16 },
+        { type: 'drawer', y0: 12, h: 16 },
+      ]
+    },
+    {
+      id: 'custom_sketch_3',
+      group: 'custom',
+      name: '★ Custom 3 — Double Top Polička + Double Corner Hang',
+      short: '2-tier overhead poličky to 260 cm + 3 left drawers + max hang',
+      desc: 'Maximizes the green overhead zone with two clean polička levels (201 cm + 231 cm) all the way to the ceiling, 3 deep white drawers on the bottom left, and double hanging rails in the corner.',
+      defaultLeds: false,
+      hardware: 'silver',
+      topShelves: [201.2, 231.0],
+      summary: { left: 'Rail + 3 wide drawers + 2 poličky', corner: 'Double rails + 4 shelves + 2 poličky', right: '4 shelves + 4 drawers + 2 poličky' },
+      left: [
+        { type: 'rod', y: 190 },
+        { type: 'shelf', y: 74 },
+        { type: 'drawer', y0: 54, h: 18 },
+        { type: 'drawer', y0: 34, h: 18 },
+        { type: 'drawer', y0: 14, h: 18 },
+      ],
+      cornerRod: [188, 98],
+      cornerTopShelf: null,
+      cornerShelves: [160, 122, 84, 46],
+      right: [
+        { type: 'shelf', y: 172 },
+        { type: 'shelf', y: 144 },
+        { type: 'shelf', y: 116 },
+        { type: 'shelf', y: 84 },
+        { type: 'drawer', y0: 66, h: 16 },
+        { type: 'drawer', y0: 48, h: 16 },
+        { type: 'drawer', y0: 30, h: 16 },
+        { type: 'drawer', y0: 12, h: 16 },
+      ]
+    },
     {
       id: 'simple_original',
       group: 'simple',
@@ -659,28 +786,28 @@
   ];
 
   const state = {
-    varId: 'simple_original',
+    varId: 'custom_sketch_1',
     fitIdx: 0,
     heightIdx: 0,
     showDims: true,
     ledsOn: false,
     doorMode: 0,
     yaw: 0.64,
-    pitch: 0.24,
-    dist: 485,
-    target: [96, 118, 86],
+    pitch: 0.22,
+    dist: 520,
+    target: [98, 134, 88],
     tYaw: 0.64,
-    tPitch: 0.24,
-    tDist: 485,
-    tTarget: [96, 118, 86],
+    tPitch: 0.22,
+    tDist: 520,
+    tTarget: [98, 134, 88],
   };
 
   const CAM_PRESETS = {
-    default: { yaw: 0.64, pitch: 0.24, dist: 500, target: [100, 118, 92] },
-    left:    { yaw: 1.48, pitch: 0.11, dist: 300, target: [35, 110, 146] },
-    corner:  { yaw: 0.78, pitch: 0.15, dist: 270, target: [48, 112, 55] },
-    right:   { yaw: 0.04, pitch: 0.09, dist: 335, target: [176, 116, 26] },
-    top:     { yaw: 0.78, pitch: 1.38, dist: 450, target: [100, 60, 96] },
+    default: { yaw: 0.64, pitch: 0.22, dist: 520, target: [98, 134, 88] },
+    left:    { yaw: 1.48, pitch: 0.11, dist: 330, target: [35, 130, 146] },
+    corner:  { yaw: 0.78, pitch: 0.15, dist: 295, target: [48, 130, 55] },
+    right:   { yaw: 0.04, pitch: 0.09, dist: 350, target: [176, 130, 22] },
+    top:     { yaw: 0.78, pitch: 1.38, dist: 460, target: [100, 60, 96] },
   };
 
   const glCanvas = document.getElementById('glCanvas');
@@ -740,6 +867,7 @@
     uniform float uLedsOn;
     uniform vec3 uCamPos;
     uniform vec3 uWardDims;
+    uniform float uRightDepth;
     void main() {
       vec3 N = normalize(vNorm);
       vec3 baseCol = vCol.rgb;
@@ -759,12 +887,12 @@
       float ao = vAo;
       if (uUseTex > 0.5) {
         bool underL = (vPos.x < 61.0 && vPos.z < uWardDims.x + 2.5);
-        bool underR = (vPos.x < uWardDims.z + 2.5 && vPos.z < 61.0);
+        bool underR = (vPos.x < uWardDims.z + 2.5 && vPos.z < uRightDepth + 3.0);
         if (underL || underR) {
           ao *= 0.72;
         } else {
           float dL = max(max(vPos.x - 58.0, 0.0), max(vPos.z - uWardDims.x, 0.0));
-          float dR = max(max(vPos.z - 58.0, 0.0), max(vPos.x - uWardDims.z, 0.0));
+          float dR = max(max(vPos.z - uRightDepth, 0.0), max(vPos.x - uWardDims.z, 0.0));
           float d = min(dL, dR);
           ao *= mix(0.84, 1.0, smoothstep(0.0, 26.0, d));
         }
@@ -775,7 +903,7 @@
       vec3 ledBounce = vec3(0.0);
       if (uLedsOn > 0.5 && uUseTex < 0.5 && vPos.y > 6.0 && vPos.y < uWardDims.y - 0.5) {
         bool insideL = (vPos.x > 0.5 && vPos.x < 57.5 && vPos.z > 0.5 && vPos.z < uWardDims.x - 1.0);
-        bool insideR = (vPos.x > 0.5 && vPos.x < uWardDims.z - 1.0 && vPos.z > 0.5 && vPos.z < 57.5);
+        bool insideR = (vPos.x > 0.5 && vPos.x < uWardDims.z - 1.0 && vPos.z > 0.5 && vPos.z < uRightDepth - 0.5);
         if (insideL || insideR) {
           float topGlow = smoothstep(70.0, uWardDims.y - 2.0, vPos.y);
           ledBounce = vec3(1.0, 0.84, 0.56) * 0.20 * (0.25 + 0.75 * topGlow);
@@ -972,13 +1100,21 @@
     const hm = HEIGHT_MODES[state.heightIdx];
     DIM.LEFT_W = fm.leftW;
     DIM.RIGHT_W = fm.rightW;
+    DIM.D_L = fm.dL;
+    DIM.D_R = fm.dR;
+    DIM.D = fm.dL;
+    DIM.TOTAL_D_L = fm.dL + 2.4;
+    DIM.TOTAL_D_R = fm.dR + 2.4;
+    DIM.CORNER_TOWER_X0 = fm.towerX0;
+    DIM.RIGHT_X0 = fm.rightX0;
     DIM.H = hm.h;
     Y_BOT = DIM.PLINTH + DIM.T;
     Y_TOP = DIM.H - DIM.T;
     document.getElementById('btn-fit').textContent = fm.label;
     document.getElementById('btn-height').textContent = hm.label;
+    const swGap = (ROOM.SWITCH_X - DIM.RIGHT_W).toFixed(1);
     document.getElementById('header-sub').textContent =
-      `Right wall: 170 max (9×9 switch) · 181 door (96×202 + 59 = 261 ceil) · Wardrobe: ${DIM.LEFT_W} × ${DIM.RIGHT_W} × ${DIM.H} cm`;
+      `Left: ${DIM.LEFT_W}×${DIM.TOTAL_D_L.toFixed(1)} · Right: ${DIM.RIGHT_W}×${DIM.TOTAL_D_R.toFixed(1)} (${swGap} cm to switch) · Height: ${DIM.H} / 261 cm`;
   }
 
   function buildScene() {
@@ -1026,43 +1162,59 @@
     opaque.addBox(swX + 2.6, swY0 + 4.2, 3.1, swX + 3.5, swY0 + 4.8, 3.4, COLORS.SWITCH_LED, { edges: false, obj: false });
     opaque.addBox(swX + 5.5, swY0 + 4.2, 3.1, swX + 6.4, swY0 + 4.8, 3.4, COLORS.SWITCH_LED, { edges: false, obj: false });
 
-    const T = DIM.T, D = DIM.D, H = DIM.H, P = DIM.PLINTH;
+    const T = DIM.T, DL = DIM.D_L, DR = DIM.D_R, H = DIM.H, P = DIM.PLINTH;
 
-    // Left Straight Unit: z [LEFT_Z0 .. LEFT_W]
-    opaque.addBox(0, 0, DIM.LEFT_W - T, D, H, DIM.LEFT_W, COLORS.WHITE);
-    opaque.addBox(0, 0, DIM.LEFT_Z0, D, H, DIM.LEFT_Z0 + T, COLORS.WHITE);
-    opaque.addBox(0, H - T, DIM.LEFT_Z0, D, H, DIM.LEFT_W, COLORS.WHITE);
-    opaque.addBox(0, P, DIM.LEFT_Z0 + T, D, P + T, DIM.LEFT_W - T, COLORS.WHITE_INNER);
-    opaque.addBox(D - 2.5, 0, DIM.LEFT_Z0 + T, D - 0.5, P, DIM.LEFT_W - T, COLORS.WHITE);
+    // Left Straight Unit: x [0..DL], z [LEFT_Z0 .. LEFT_W]
+    opaque.addBox(0, 0, DIM.LEFT_W - T, DL, H, DIM.LEFT_W, COLORS.WHITE);
+    opaque.addBox(0, 0, DIM.LEFT_Z0, DL, H, DIM.LEFT_Z0 + T, COLORS.WHITE);
+    opaque.addBox(0, H - T, DIM.LEFT_Z0, DL, H, DIM.LEFT_W, COLORS.WHITE);
+    opaque.addBox(0, P, DIM.LEFT_Z0 + T, DL, P + T, DIM.LEFT_W - T, COLORS.WHITE_INNER);
+    opaque.addBox(DL - 2.5, 0, DIM.LEFT_Z0 + T, DL - 0.5, P, DIM.LEFT_W - T, COLORS.WHITE);
     opaque.addBox(0, P, DIM.LEFT_Z0, 1.0, H, DIM.LEFT_W, COLORS.WHITE_BACK, { edges: false, ao: 0.88 });
 
-    // Corner Unit
-    opaque.addBox(0, H - T, 0, DIM.RIGHT_X0, H, D, COLORS.WHITE);
-    opaque.addBox(0, H - T, D, D, H, DIM.LEFT_Z0, COLORS.WHITE);
-    opaque.addBox(0, P, 0, DIM.RIGHT_X0, P + T, D, COLORS.WHITE_INNER);
-    opaque.addBox(0, P, D, D, P + T, DIM.LEFT_Z0, COLORS.WHITE_INNER);
-    opaque.addBox(D - 2.5, 0, D, D - 0.5, P, DIM.LEFT_Z0, COLORS.WHITE);
-    opaque.addBox(D, 0, D - 2.5, DIM.RIGHT_X0, P, D - 0.5, COLORS.WHITE);
-    opaque.addBox(0, P, 0, 1.0, H, DIM.LEFT_Z0, COLORS.WHITE_BACK, { edges: false, ao: 0.85 });
-    opaque.addBox(0, P, 0, DIM.RIGHT_X0, H, 1.0, COLORS.WHITE_BACK, { edges: false, ao: 0.86 });
-    opaque.addBox(DIM.CORNER_TOWER_X0, P + T, 1.0, DIM.CORNER_TOWER_X0 + T, H - T, D, COLORS.WHITE_INNER);
-    opaque.addBox(DIM.RIGHT_X0 - T, 0, 0, DIM.RIGHT_X0, H, D, COLORS.WHITE);
+    // Corner Hanging Bay (full DL depth x [0..DL], z [0..LEFT_Z0]) + Middle-Right Column (x [CORNER_TOWER_X0..RIGHT_X0], z [0..DR])
+    if (DR < DL - 1) {
+      // Slim-Right architecture: Corner hanging bay is full 58 cm deep (x [0..58], z [0..110.5]); Right wing is sleek 38 cm deep (x [58..RIGHT_W], z [0..38])!
+      opaque.addBox(0, H - T, 0, DL, H, DIM.LEFT_Z0, COLORS.WHITE);
+      opaque.addBox(DL, H - T, 0, DIM.RIGHT_X0, H, DR, COLORS.WHITE);
+      opaque.addBox(0, P, 0, DL, P + T, DIM.LEFT_Z0, COLORS.WHITE_INNER);
+      opaque.addBox(DL, P, 0, DIM.RIGHT_X0, P + T, DR, COLORS.WHITE_INNER);
+      opaque.addBox(DL - 2.5, 0, DR, DL - 0.5, P, DIM.LEFT_Z0, COLORS.WHITE);
+      opaque.addBox(DL, 0, DR - 2.5, DIM.RIGHT_X0, P, DR - 0.5, COLORS.WHITE);
+      opaque.addBox(0, P, 0, 1.0, H, DIM.LEFT_Z0, COLORS.WHITE_BACK, { edges: false, ao: 0.85 });
+      opaque.addBox(0, P, 0, DIM.RIGHT_X0, H, 1.0, COLORS.WHITE_BACK, { edges: false, ao: 0.86 });
+      // Divider between Corner Hanging Bay and Middle-Right Column at x = 58
+      opaque.addBox(DIM.CORNER_TOWER_X0, 0, 1.0, DIM.CORNER_TOWER_X0 + T, H, DR, COLORS.WHITE);
+      opaque.addBox(DIM.RIGHT_X0 - T, 0, 0, DIM.RIGHT_X0, H, DR, COLORS.WHITE);
+    } else {
+      // Standard Deep-Right PAX Corner Unit
+      opaque.addBox(0, H - T, 0, DIM.RIGHT_X0, H, DR, COLORS.WHITE);
+      opaque.addBox(0, H - T, DR, DL, H, DIM.LEFT_Z0, COLORS.WHITE);
+      opaque.addBox(0, P, 0, DIM.RIGHT_X0, P + T, DR, COLORS.WHITE_INNER);
+      opaque.addBox(0, P, DR, DL, P + T, DIM.LEFT_Z0, COLORS.WHITE_INNER);
+      opaque.addBox(DL - 2.5, 0, DR, DL - 0.5, P, DIM.LEFT_Z0, COLORS.WHITE);
+      opaque.addBox(DL, 0, DR - 2.5, DIM.RIGHT_X0, P, DR - 0.5, COLORS.WHITE);
+      opaque.addBox(0, P, 0, 1.0, H, DIM.LEFT_Z0, COLORS.WHITE_BACK, { edges: false, ao: 0.85 });
+      opaque.addBox(0, P, 0, DIM.RIGHT_X0, H, 1.0, COLORS.WHITE_BACK, { edges: false, ao: 0.86 });
+      opaque.addBox(DIM.CORNER_TOWER_X0, P + T, 1.0, DIM.CORNER_TOWER_X0 + T, H - T, DR, COLORS.WHITE_INNER);
+      opaque.addBox(DIM.RIGHT_X0 - T, 0, 0, DIM.RIGHT_X0, H, DR, COLORS.WHITE);
+    }
 
-    // Right Straight Unit
-    opaque.addBox(DIM.RIGHT_X0, 0, 0, DIM.RIGHT_X0 + T, H, D, COLORS.WHITE);
-    opaque.addBox(DIM.RIGHT_W - T, 0, 0, DIM.RIGHT_W, H, D, COLORS.WHITE);
-    opaque.addBox(DIM.RIGHT_X0, H - T, 0, DIM.RIGHT_W, H, D, COLORS.WHITE);
-    opaque.addBox(DIM.RIGHT_X0 + T, P, 0, DIM.RIGHT_W - T, P + T, D, COLORS.WHITE_INNER);
-    opaque.addBox(DIM.RIGHT_X0 + T, 0, D - 2.5, DIM.RIGHT_W - T, P, D - 0.5, COLORS.WHITE);
+    // Far-Right Straight Unit: x [RIGHT_X0..RIGHT_W], z [0..DR]
+    opaque.addBox(DIM.RIGHT_X0, 0, 0, DIM.RIGHT_X0 + T, H, DR, COLORS.WHITE);
+    opaque.addBox(DIM.RIGHT_W - T, 0, 0, DIM.RIGHT_W, H, DR, COLORS.WHITE);
+    opaque.addBox(DIM.RIGHT_X0, H - T, 0, DIM.RIGHT_W, H, DR, COLORS.WHITE);
+    opaque.addBox(DIM.RIGHT_X0 + T, P, 0, DIM.RIGHT_W - T, P + T, DR, COLORS.WHITE_INNER);
+    opaque.addBox(DIM.RIGHT_X0 + T, 0, DR - 2.5, DIM.RIGHT_W - T, P, DR - 0.5, COLORS.WHITE);
     opaque.addBox(DIM.RIGHT_X0, P, 0, DIM.RIGHT_W, H, 1.0, COLORS.WHITE_BACK, { edges: false, ao: 0.88 });
 
     const LZ0 = DIM.LEFT_Z0 + T + 0.1, LZ1 = DIM.LEFT_W - T - 0.1;
     const drawBayItem = (bay, item) => {
       const isLeft = bay === 'left';
       const x0 = isLeft ? 1.2 : DIM.RIGHT_X0 + T + 0.1;
-      const x1 = isLeft ? D - 0.6 : DIM.RIGHT_W - T - 0.1;
+      const x1 = isLeft ? DL - 0.6 : DIM.RIGHT_W - T - 0.1;
       const z0 = isLeft ? LZ0 : 1.2;
-      const z1 = isLeft ? LZ1 : D - 0.6;
+      const z1 = isLeft ? LZ1 : DR - 0.6;
 
       if (item.type === 'shelf') {
         opaque.addBox(x0, item.y, z0, x1, item.y + T, z1, COLORS.WHITE_INNER, { inner: true });
@@ -1074,9 +1226,10 @@
           opaque.addBox(29, item.y - 2, z0, 33, item.y + 2, z0 + 1.4, hwColor, { edges: false });
           opaque.addBox(29, item.y - 2, z1 - 1.4, 33, item.y + 2, z1, hwColor, { edges: false });
         } else {
-          opaque.addRod('x', x0, x1, item.y, 31, 1.3, hwColor);
-          opaque.addBox(x0, item.y - 2, 29, x0 + 1.4, item.y + 2, 33, hwColor, { edges: false });
-          opaque.addBox(x1 - 1.4, item.y - 2, 29, x1, item.y + 2, 33, hwColor, { edges: false });
+          const rz = Math.round(DR * 0.52);
+          opaque.addRod('x', x0, x1, item.y, rz, 1.3, hwColor);
+          opaque.addBox(x0, item.y - 2, rz - 2, x0 + 1.4, item.y + 2, rz + 2, hwColor, { edges: false });
+          opaque.addBox(x1 - 1.4, item.y - 2, rz - 2, x1, item.y + 2, rz + 2, hwColor, { edges: false });
         }
       } else if (item.type === 'drawer' || item.type === 'glass_drawer') {
         const y0 = item.y0, y1 = item.y0 + item.h;
@@ -1163,8 +1316,8 @@
 
     for (const item of v.left) drawBayItem('left', item);
     if (v.cornerTopShelf) {
-      opaque.addBox(1.2, v.cornerTopShelf, 1.2, DIM.CORNER_TOWER_X0 - 0.1, v.cornerTopShelf + T, D, COLORS.WHITE_INNER, { inner: true });
-      opaque.addBox(1.2, v.cornerTopShelf, D, D, v.cornerTopShelf + T, DIM.LEFT_Z0 - 0.1, COLORS.WHITE_INNER, { inner: true });
+      opaque.addBox(1.2, v.cornerTopShelf, 1.2, DIM.CORNER_TOWER_X0 - 0.1, v.cornerTopShelf + T, DR, COLORS.WHITE_INNER, { inner: true });
+      opaque.addBox(1.2, v.cornerTopShelf, DR, DL, v.cornerTopShelf + T, DIM.LEFT_Z0 - 0.1, COLORS.WHITE_INNER, { inner: true });
     }
     for (const ry of v.cornerRod) {
       opaque.addRod('z', 2.0, DIM.LEFT_Z0 - 0.5, 31, ry, 1.3, hwColor);
@@ -1172,33 +1325,38 @@
       opaque.addBox(29, ry - 2, DIM.LEFT_Z0 - 1.6, 33, ry + 2, DIM.LEFT_Z0, hwColor, { edges: false });
     }
     for (const sy of v.cornerShelves) {
-      opaque.addBox(DIM.CORNER_TOWER_X0 + T + 0.1, sy, 1.2, DIM.RIGHT_X0 - T - 0.1, sy + T, D - 0.6, COLORS.WHITE_INNER, { inner: true });
+      opaque.addBox(DIM.CORNER_TOWER_X0 + T + 0.1, sy, 1.2, DIM.RIGHT_X0 - T - 0.1, sy + T, DR - 0.6, COLORS.WHITE_INNER, { inner: true });
     }
     for (const item of v.right) drawBayItem('right', item);
 
-    // Extra upper storage shelf tier(s) automatically added when choosing 236 cm or 260 cm height
+    // Overhead polička storage tier(s) up to ceiling when height > 220 cm
     if (DIM.H > 220) {
-      const topLevels = DIM.H > 250 ? [201.2, 231.0] : [201.2];
+      const topLevels = v.topShelves ? v.topShelves.filter(y => y < DIM.H - 12) : (DIM.H > 250 ? [201.2] : [201.2]);
       for (const ty of topLevels) {
-        opaque.addBox(1.2, ty, LZ0, D - 0.6, ty + T, LZ1, COLORS.WHITE_INNER, { inner: true });
-        opaque.addBox(1.2, ty, 1.2, DIM.CORNER_TOWER_X0 - 0.1, ty + T, D, COLORS.WHITE_INNER, { inner: true });
-        opaque.addBox(1.2, ty, D, D, ty + T, DIM.LEFT_Z0 - 0.1, COLORS.WHITE_INNER, { inner: true });
-        opaque.addBox(DIM.CORNER_TOWER_X0 + T + 0.1, ty, 1.2, DIM.RIGHT_X0 - T - 0.1, ty + T, D - 0.6, COLORS.WHITE_INNER, { inner: true });
-        opaque.addBox(DIM.RIGHT_X0 + T + 0.1, ty, 1.2, DIM.RIGHT_W - T - 0.1, ty + T, D - 0.6, COLORS.WHITE_INNER, { inner: true });
+        opaque.addBox(1.2, ty, LZ0, DL - 0.6, ty + T, LZ1, COLORS.WHITE_INNER, { inner: true });
+        if (DR < DL - 1) {
+          opaque.addBox(1.2, ty, 1.2, DL - 0.6, ty + T, DIM.LEFT_Z0 - 0.1, COLORS.WHITE_INNER, { inner: true });
+        } else {
+          opaque.addBox(1.2, ty, 1.2, DIM.CORNER_TOWER_X0 - 0.1, ty + T, DR, COLORS.WHITE_INNER, { inner: true });
+          opaque.addBox(1.2, ty, DR, DL, ty + T, DIM.LEFT_Z0 - 0.1, COLORS.WHITE_INNER, { inner: true });
+        }
+        opaque.addBox(DIM.CORNER_TOWER_X0 + T + 0.1, ty, 1.2, DIM.RIGHT_X0 - T - 0.1, ty + T, DR - 0.6, COLORS.WHITE_INNER, { inner: true });
+        opaque.addBox(DIM.RIGHT_X0 + T + 0.1, ty, 1.2, DIM.RIGHT_W - T - 0.1, ty + T, DR - 0.6, COLORS.WHITE_INNER, { inner: true });
       }
     }
 
     if (state.ledsOn) {
-      opaque.addBox(D - 4.5, Y_TOP - 1.2, LZ0 + 2, D - 2.5, Y_TOP, LZ1 - 2, COLORS.LED, { edges: false, em: 1.0, obj: false });
-      opaque.addBox(D - 4.5, Y_TOP - 1.2, 4, D - 2.5, Y_TOP, DIM.LEFT_Z0 - 2, COLORS.LED, { edges: false, em: 1.0, obj: false });
-      opaque.addBox(DIM.CORNER_TOWER_X0 + 3, Y_TOP - 1.2, D - 4.5, DIM.RIGHT_X0 - 3, Y_TOP, D - 2.5, COLORS.LED, { edges: false, em: 1.0, obj: false });
-      opaque.addBox(DIM.RIGHT_X0 + 3, Y_TOP - 1.2, D - 4.5, DIM.RIGHT_W - 3, Y_TOP, D - 2.5, COLORS.LED, { edges: false, em: 1.0, obj: false });
+      const ledTop = DIM.H > 220 ? 200.4 : Y_TOP;
+      opaque.addBox(DL - 4.5, ledTop - 1.2, LZ0 + 2, DL - 2.5, ledTop, LZ1 - 2, COLORS.LED, { edges: false, em: 1.0, obj: false });
+      opaque.addBox(DL - 4.5, ledTop - 1.2, 4, DL - 2.5, ledTop, DIM.LEFT_Z0 - 2, COLORS.LED, { edges: false, em: 1.0, obj: false });
+      opaque.addBox(DIM.CORNER_TOWER_X0 + 3, ledTop - 1.2, DR - 4.5, DIM.RIGHT_X0 - 3, ledTop, DR - 2.5, COLORS.LED, { edges: false, em: 1.0, obj: false });
+      opaque.addBox(DIM.RIGHT_X0 + 3, ledTop - 1.2, DR - 4.5, DIM.RIGHT_W - 3, ledTop, DR - 2.5, COLORS.LED, { edges: false, em: 1.0, obj: false });
       for (const sy of v.cornerShelves) {
-        opaque.addBox(DIM.CORNER_TOWER_X0 + 3, sy - 0.9, D - 4.2, DIM.RIGHT_X0 - 3, sy, D - 2.6, COLORS.LED, { edges: false, em: 1.0, obj: false });
+        opaque.addBox(DIM.CORNER_TOWER_X0 + 3, sy - 0.9, DR - 4.2, DIM.RIGHT_X0 - 3, sy, DR - 2.6, COLORS.LED, { edges: false, em: 1.0, obj: false });
       }
       if (v.id === 'styled_architectural') {
-        opaque.addBox(D - 2.6, Y_BOT + 4, LZ0 + 0.4, D - 1.2, Y_TOP - 2, LZ0 + 1.8, COLORS.LED, { edges: false, em: 1.0, obj: false });
-        opaque.addBox(DIM.RIGHT_X0 + T + 0.4, Y_BOT + 4, D - 2.6, DIM.RIGHT_X0 + T + 1.8, Y_TOP - 2, D - 1.2, COLORS.LED, { edges: false, em: 1.0, obj: false });
+        opaque.addBox(DL - 2.6, Y_BOT + 4, LZ0 + 0.4, DL - 1.2, ledTop - 2, LZ0 + 1.8, COLORS.LED, { edges: false, em: 1.0, obj: false });
+        opaque.addBox(DIM.RIGHT_X0 + T + 0.4, Y_BOT + 4, DR - 2.6, DIM.RIGHT_X0 + T + 1.8, ledTop - 2, DR - 1.2, COLORS.LED, { edges: false, em: 1.0, obj: false });
       }
     }
 
@@ -1206,11 +1364,11 @@
       const targetMesh = state.doorMode === 1 ? trans : opaque;
       const dc = state.doorMode === 1 ? COLORS.DOOR_GLASS : COLORS.WHITE_DRAW;
       const dThick = 2.0;
-      targetMesh.addBox(D + 0.2, 0.5, DIM.LEFT_Z0 + 0.3, D + 0.2 + dThick, H - 0.5, DIM.LEFT_Z0 + 49.7, dc);
-      targetMesh.addBox(D + 0.2, 0.5, DIM.LEFT_Z0 + 50.2, D + 0.2 + dThick, H - 0.5, DIM.LEFT_W - 0.3, dc);
-      targetMesh.addBox(D + 0.2, 0.5, D + 0.3, D + 0.2 + dThick, H - 0.5, DIM.LEFT_Z0 - 0.3, dc);
-      targetMesh.addBox(D + 0.3, 0.5, D + 0.2, DIM.RIGHT_X0 - 0.3, H - 0.5, D + 0.2 + dThick, dc);
-      targetMesh.addBox(DIM.RIGHT_X0 + 0.3, 0.5, D + 0.2, DIM.RIGHT_W - 0.3, H - 0.5, D + 0.2 + dThick, dc);
+      targetMesh.addBox(DL + 0.2, 0.5, DIM.LEFT_Z0 + 0.3, DL + 0.2 + dThick, H - 0.5, DIM.LEFT_Z0 + 49.7, dc);
+      targetMesh.addBox(DL + 0.2, 0.5, DIM.LEFT_Z0 + 50.2, DL + 0.2 + dThick, H - 0.5, DIM.LEFT_W - 0.3, dc);
+      targetMesh.addBox(DL + 0.2, 0.5, DR + 0.3, DL + 0.2 + dThick, H - 0.5, DIM.LEFT_Z0 - 0.3, dc);
+      targetMesh.addBox(DIM.CORNER_TOWER_X0 + 0.3, 0.5, DR + 0.2, DIM.RIGHT_X0 - 0.3, H - 0.5, DR + 0.2 + dThick, dc);
+      targetMesh.addBox(DIM.RIGHT_X0 + 0.3, 0.5, DR + 0.2, DIM.RIGHT_W - 0.3, H - 0.5, DR + 0.2 + dThick, dc);
     }
 
     sceneMeshes = { floor: floorMesh.upload(), opaque: opaque.upload(), trans: trans.upload() };
@@ -1355,6 +1513,7 @@
     gl.uniformMatrix4fv(gl.getUniformLocation(mainProg, 'uVP'), false, vp);
     gl.uniform3fv(gl.getUniformLocation(mainProg, 'uCamPos'), eye);
     gl.uniform3fv(gl.getUniformLocation(mainProg, 'uWardDims'), [DIM.LEFT_W, DIM.H, DIM.RIGHT_W]);
+    gl.uniform1f(gl.getUniformLocation(mainProg, 'uRightDepth'), DIM.D_R);
     gl.uniform1f(gl.getUniformLocation(mainProg, 'uLedsOn'), state.ledsOn ? 1.0 : 0.0);
     gl.enable(gl.POLYGON_OFFSET_FILL);
     gl.polygonOffset(1.0, 1.0);
@@ -1396,10 +1555,11 @@
       drawDimLine(hudCtx, vp, w, h, [0, DIM.H + 8, 0], [0, DIM.H + 8, DIM.LEFT_W], DIM.LEFT_W.toFixed(1));
       drawDimLine(hudCtx, vp, w, h, [0, DIM.H + 8, 0], [DIM.RIGHT_W, DIM.H + 8, 0], DIM.RIGHT_W.toFixed(1));
       drawDimLine(hudCtx, vp, w, h, [0, 0, DIM.LEFT_W + 7], [0, DIM.H, DIM.LEFT_W + 7], DIM.H.toFixed(1));
-      drawDimLine(hudCtx, vp, w, h, [0, 0, DIM.LEFT_W + 7], [DIM.TOTAL_D, 0, DIM.LEFT_W + 7], '60.4');
+      drawDimLine(hudCtx, vp, w, h, [0, 0, DIM.LEFT_W + 7], [DIM.TOTAL_D_L, 0, DIM.LEFT_W + 7], DIM.TOTAL_D_L.toFixed(1));
+      drawDimLine(hudCtx, vp, w, h, [DIM.RIGHT_W + 4, 0, 0], [DIM.RIGHT_W + 4, 0, DIM.TOTAL_D_R], `${DIM.D_R.toFixed(0)} (${DIM.TOTAL_D_R.toFixed(1)})`);
       // Real room obstacle limits (both Light Switch at 170 and Door at 181 are on the RIGHT wall!)
       const swGap = (ROOM.SWITCH_X - DIM.RIGHT_W).toFixed(1);
-      drawDimLine(hudCtx, vp, w, h, [0, ROOM.CEILING_H + 6, 0], [ROOM.RIGHT_MAX, ROOM.CEILING_H + 6, 0], '181 to Door', '#b45309');
+      drawDimLine(hudCtx, vp, w, h, [0, ROOM.CEILING_H + 14, 0], [ROOM.RIGHT_MAX, ROOM.CEILING_H + 14, 0], '181 to Door', '#b45309');
       drawCallout(hudCtx, vp, w, h, [ROOM.SWITCH_X + 4.5, 109.5, 3.4], [ROOM.SWITCH_X + 4.5, 140, 22], `Switch 9×9 @ 170 (${swGap} cm gap)`, '#b45309');
       drawDimLine(hudCtx, vp, w, h, [ROOM.RIGHT_MAX, ROOM.DOOR_H + 6, 2], [ROOM.RIGHT_MAX + ROOM.DOOR_W, ROOM.DOOR_H + 6, 2], 'Door 96', '#0369a1');
       drawDimLine(hudCtx, vp, w, h, [ROOM.RIGHT_MAX + ROOM.DOOR_W + 8, 0, 2], [ROOM.RIGHT_MAX + ROOM.DOOR_W + 8, ROOM.DOOR_H, 2], '202', '#0369a1');
@@ -1475,7 +1635,7 @@
     document.getElementById('btn-leds').classList.toggle('active', state.ledsOn);
     document.querySelectorAll('.var-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.id === id));
     document.getElementById('detail-title').textContent = v.name;
-    document.getElementById('detail-badge').textContent = v.group === 'simple' ? 'Simple' : 'Styled';
+    document.getElementById('detail-badge').textContent = v.group === 'custom' ? 'Your Sketch' : (v.group === 'simple' ? 'Simple' : 'Styled');
     document.getElementById('detail-desc').textContent = v.desc;
     const fm = FIT_MODES[state.fitIdx];
     document.getElementById('detail-sections').innerHTML = `
@@ -1487,6 +1647,7 @@
   }
 
   function renderVariationLists() {
+    const customEl = document.getElementById('custom-list');
     const simpleEl = document.getElementById('simple-list');
     const styledEl = document.getElementById('styled-list');
     for (const v of VARIATIONS) {
@@ -1495,7 +1656,7 @@
       btn.className = 'var-btn';
       btn.innerHTML = `<div class="var-name">${v.name}</div><div class="var-short">${v.short}</div>`;
       btn.addEventListener('click', () => selectVariation(v.id));
-      (v.group === 'simple' ? simpleEl : styledEl).appendChild(btn);
+      (v.group === 'custom' ? customEl : (v.group === 'simple' ? simpleEl : styledEl)).appendChild(btn);
     }
   }
 
@@ -2018,7 +2179,7 @@
   loadBriefFromStorage();
   updateStampsPreview();
   renderVariationLists();
-  selectVariation('simple_original');
+  selectVariation('custom_sketch_1');
   requestAnimationFrame(render);
 })();
 </script>
