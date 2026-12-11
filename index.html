@@ -252,19 +252,26 @@
 
     <aside class="sidebar">
       <div class="side-tabs">
-        <button id="tab-layouts" class="side-tab active">9 Variations</button>
+        <button id="tab-layouts" class="side-tab active">18 Variations</button>
         <button id="tab-brief" class="side-tab">📝 Next Design</button>
       </div>
 
-      <!-- Panel 1: 9 Tailored Variations -->
+      <!-- Panel 1: 18 Tailored Variations -->
       <div id="panel-layouts" class="side-panel active">
         <div class="list-scroll">
           <div>
             <div class="group-head">
-              <span class="group-title">Your 9 Variations (Right = Poličky Only)</span>
+              <span class="group-title">Part 1 — Clean Classics (1–9)</span>
               <span class="group-count">210 + 50 cm</span>
             </div>
             <div id="custom-list" class="var-grid"></div>
+          </div>
+          <div class="divider">
+            <div class="group-head">
+              <span class="group-title">Part 2 — Fresh Ideas (10–18)</span>
+              <span class="group-count">New!</span>
+            </div>
+            <div id="more-list" class="var-grid"></div>
           </div>
         </div>
 
@@ -666,6 +673,285 @@
         { type: 'shelf', y: 109 },
         { type: 'shelf', y: 76 },
         { type: 'shelf', y: 43 },
+      ]
+    },
+
+    // --- PART 2: 9 MORE DISTINCT LAYOUT IDEAS (10–18) ---
+    {
+      id: 'v10_shoe_entry',
+      group: 'more',
+      badge: 'Shoe Entry',
+      name: '10. Doorway Shoe Wall + Right Poličky',
+      short: '3 angled shoe trays right next to the door + open poličky above + 4 left šuflíky',
+      desc: 'Uses the slim 38 cm space right next to the door for 3 angled white shoe trays (grab sneakers right as you walk out!) topped by 3 clean open poličky, 6 poličky in the middle column, and 4 graduated left šuflíky.',
+      defaultLeds: false,
+      hardware: 'silver',
+      bridgeOverDoor: false,
+      summary: { left: 'Polička, rail + 4 šuflíky', corner: 'Double hanging rails', right: '6 mid poličky + 3 poličky & 3 shoe trays' },
+      left: [
+        { type: 'shelf', y: 184 },
+        { type: 'rod', y: 176 },
+        { type: 'shelf', y: 82 },
+        { type: 'drawer', y0: 68, h: 13 },
+        { type: 'drawer', y0: 51, h: 16 },
+        { type: 'drawer', y0: 32, h: 18 },
+        { type: 'drawer', y0: 10, h: 21 },
+      ],
+      cornerRod: [198, 104],
+      cornerTopShelf: null,
+      cornerShelves: [175, 142, 109, 76, 43],
+      right: [
+        { type: 'shelf', y: 175 },
+        { type: 'shelf', y: 142 },
+        { type: 'shelf', y: 109 },
+        { type: 'shelf', y: 76 },
+        { type: 'shoe_shelf', y: 54 },
+        { type: 'shoe_shelf', y: 34 },
+        { type: 'shoe_shelf', y: 14 },
+      ]
+    },
+    {
+      id: 'v11_trouser_rack',
+      group: 'more',
+      badge: 'Trouser Rack',
+      name: '11. Left Pull-Out Trouser Rack + 3 Šuflíky',
+      short: 'Dedicated pull-out pants/jeans rack in left bay + pure right poličky',
+      desc: 'Adds a dedicated pull-out trouser hanger right in the middle of the 75 cm left bay (between the upper shirt rail and 3 deep šuflíky below) so pants stay crease-free and don’t eat up your right-side poličky.',
+      defaultLeds: false,
+      hardware: 'silver',
+      bridgeOverDoor: false,
+      summary: { left: 'Shirt rail, trouser rack + 3 šuflíky', corner: 'Double hanging rails', right: 'Only poličky (6 + 6 cubbies)' },
+      left: [
+        { type: 'rod', y: 198 },
+        { type: 'trouser_rack', y: 112 },
+        { type: 'shelf', y: 69 },
+        { type: 'drawer', y0: 53, h: 15 },
+        { type: 'drawer', y0: 33, h: 19 },
+        { type: 'drawer', y0: 10, h: 22 },
+      ],
+      cornerRod: [198, 104],
+      cornerTopShelf: null,
+      cornerShelves: [175, 142, 109, 76, 43],
+      right: [
+        { type: 'shelf', y: 175 },
+        { type: 'shelf', y: 142 },
+        { type: 'shelf', y: 109 },
+        { type: 'shelf', y: 76 },
+        { type: 'shelf', y: 43 },
+      ]
+    },
+    {
+      id: 'v12_boutique_tray',
+      group: 'more',
+      badge: 'Boutique',
+      name: '12. Boutique Left (Felt Watch Tray + Glass Šuflíky)',
+      short: 'Glass top shelf + felt watch/jewelry pull-out + 3 glass-front šuflíky',
+      desc: 'Hotel dressing-room left bay: tempered glass display shelf over a divided light-grey felt tray for watches/sunglasses/belts, 3 glass-front white šuflíky below, warm LED glow, and pure open poličky along the right side.',
+      defaultLeds: true,
+      hardware: 'chrome',
+      bridgeOverDoor: false,
+      summary: { left: 'Rail, glass + felt tray + 3 glass šuflíky', corner: 'Double chrome rails + LED', right: 'Only LED-lit poličky (6 + 6)' },
+      left: [
+        { type: 'rod', y: 198 },
+        { type: 'glass_shelf', y: 96 },
+        { type: 'felt_tray', y0: 78, h: 7, felt: 'light' },
+        { type: 'glass_drawer', y0: 57, h: 18 },
+        { type: 'glass_drawer', y0: 35, h: 19 },
+        { type: 'glass_drawer', y0: 12, h: 20 },
+      ],
+      cornerRod: [198, 104],
+      cornerTopShelf: null,
+      cornerShelves: [175, 142, 109, 76, 43],
+      right: [
+        { type: 'shelf', y: 175 },
+        { type: 'shelf', y: 142 },
+        { type: 'shelf', y: 109 },
+        { type: 'shelf', y: 76 },
+        { type: 'shelf', y: 43 },
+      ]
+    },
+    {
+      id: 'v13_display_niche',
+      group: 'more',
+      badge: 'Display Niche',
+      name: '13. Right Eye-Level Display Niche + Poličky',
+      short: 'Tall 68 cm lit showcase niche right next to the door for bags/perfumes',
+      desc: 'Breaks up the shelf grid on the far-right wall with a tall 68 cm eye-level open niche (great for everyday bag, perfumes, watch stand, or folded stacks) lit with warm LEDs, flanked by clean poličky above & below and 4 left šuflíky.',
+      defaultLeds: true,
+      hardware: 'silver',
+      bridgeOverDoor: false,
+      summary: { left: 'Polička, rail + 4 šuflíky', corner: 'Double hanging rails', right: '6 mid poličky + tall lit display niche' },
+      left: [
+        { type: 'shelf', y: 184 },
+        { type: 'rod', y: 176 },
+        { type: 'shelf', y: 82 },
+        { type: 'drawer', y0: 68, h: 13 },
+        { type: 'drawer', y0: 51, h: 16 },
+        { type: 'drawer', y0: 32, h: 18 },
+        { type: 'drawer', y0: 10, h: 21 },
+      ],
+      cornerRod: [198, 104],
+      cornerTopShelf: null,
+      cornerShelves: [175, 142, 109, 76, 43],
+      right: [
+        { type: 'shelf', y: 178 },
+        { type: 'shelf', y: 148 },
+        { type: 'shelf', y: 80 },
+        { type: 'shelf', y: 45 },
+      ]
+    },
+    {
+      id: 'v14_all_folded_left',
+      group: 'more',
+      badge: 'Max Folded',
+      name: '14. Deep Sweater Poličky Left + Corner Hang Only',
+      short: 'Deep 75×58 cm shelves above 4 left šuflíky — all hanging tucked in corner',
+      desc: 'If you fold most clothes (hoodies, sweaters, towels, bedding): turns the deep 75×58 cm left bay into 3 huge deep poličky over 4 wide šuflíky, puts all hanging cleanly on double corner rails, and keeps pure slim poličky on the right.',
+      defaultLeds: false,
+      hardware: 'silver',
+      bridgeOverDoor: false,
+      summary: { left: '3 deep wide poličky + 4 šuflíky', corner: 'Double hanging rails', right: 'Only poličky (6 + 6 cubbies)' },
+      left: [
+        { type: 'shelf', y: 176 },
+        { type: 'shelf', y: 145 },
+        { type: 'shelf', y: 114 },
+        { type: 'shelf', y: 82 },
+        { type: 'drawer', y0: 68, h: 13 },
+        { type: 'drawer', y0: 51, h: 16 },
+        { type: 'drawer', y0: 32, h: 18 },
+        { type: 'drawer', y0: 10, h: 21 },
+      ],
+      cornerRod: [198, 104],
+      cornerTopShelf: null,
+      cornerShelves: [175, 142, 109, 76, 43],
+      right: [
+        { type: 'shelf', y: 175 },
+        { type: 'shelf', y: 142 },
+        { type: 'shelf', y: 109 },
+        { type: 'shelf', y: 76 },
+        { type: 'shelf', y: 43 },
+      ]
+    },
+    {
+      id: 'v15_white_black',
+      group: 'more',
+      badge: 'White + Black',
+      name: '15. Modern White Wood + Matte Black Hardware',
+      short: 'White wood + black rails, black drawer pulls, smoked glass & warm LEDs',
+      desc: 'Architectural high-contrast upgrade on your exact white-wood build: matte-black hanging rods, slim black bar pulls on the 4 left šuflíky, smoked glass shelf above the drawers, warm LED lighting, and pure crisp white poličky on the right.',
+      defaultLeds: true,
+      hardware: 'black',
+      bridgeOverDoor: false,
+      summary: { left: 'Black rail, smoked glass + 4 black-pull šuflíky', corner: 'Double black rails + LED', right: 'Only LED-lit white poličky (6 + 6)' },
+      left: [
+        { type: 'shelf', y: 184 },
+        { type: 'rod', y: 176 },
+        { type: 'smoked_glass_shelf', y: 82 },
+        { type: 'drawer', y0: 68, h: 13, pull: 'black' },
+        { type: 'drawer', y0: 51, h: 16, pull: 'black' },
+        { type: 'drawer', y0: 32, h: 18, pull: 'black' },
+        { type: 'drawer', y0: 10, h: 21, pull: 'black' },
+      ],
+      cornerRod: [198, 104],
+      cornerTopShelf: null,
+      cornerShelves: [175, 142, 109, 76, 43],
+      right: [
+        { type: 'shelf', y: 175 },
+        { type: 'shelf', y: 142 },
+        { type: 'shelf', y: 109 },
+        { type: 'shelf', y: 76 },
+        { type: 'shelf', y: 43 },
+      ]
+    },
+    {
+      id: 'v16_luggage_corner',
+      group: 'more',
+      badge: 'Luggage Bay',
+      name: '16. Open Corner Floor (Suitcases / Vacuum / Gym)',
+      short: 'Single high corner rod leaves huge open floor below + 5 left šuflíky',
+      desc: 'Practical daily-life trick: removes the lower corner rod so the deep 58×110 cm corner floor stays completely open for large rolling suitcases, vacuum cleaner, or sports bags—while keeping 5 left šuflíky, upper hanging, and 6+6 right poličky.',
+      defaultLeds: false,
+      hardware: 'silver',
+      bridgeOverDoor: false,
+      summary: { left: 'Rail + 5 graduated šuflíky', corner: 'High rod + open luggage floor', right: 'Only poličky (6 + 6 cubbies)' },
+      left: [
+        { type: 'rod', y: 198 },
+        { type: 'shelf', y: 94 },
+        { type: 'drawer', y0: 81, h: 12 },
+        { type: 'drawer', y0: 68, h: 12 },
+        { type: 'drawer', y0: 51, h: 16 },
+        { type: 'drawer', y0: 34, h: 16 },
+        { type: 'drawer', y0: 10, h: 23 },
+      ],
+      cornerRod: [198],
+      cornerTopShelf: null,
+      cornerShelves: [175, 142, 109, 76, 43],
+      right: [
+        { type: 'shelf', y: 175 },
+        { type: 'shelf', y: 142 },
+        { type: 'shelf', y: 109 },
+        { type: 'shelf', y: 76 },
+        { type: 'shelf', y: 43 },
+      ]
+    },
+    {
+      id: 'v17_dream_combo',
+      group: 'more',
+      badge: 'Full Package',
+      name: '17. Dream Combo (Over-Door + Trouser Rack + Shoe Wall + LED)',
+      short: 'Over-door 50 cm top box + left trouser rack & 3 šuflíky + right shoes & lit poličky',
+      desc: 'Brings together every specialty feature cleanly: bridged 50 cm L/R top box over the door, left shirt rail + pull-out trouser rack + 3 deep šuflíky, double corner hang, and right-side LED-lit poličky over 3 angled doorway shoe trays.',
+      defaultLeds: true,
+      hardware: 'chrome',
+      bridgeOverDoor: true,
+      summary: { left: 'Rail, trouser rack + 3 šuflíky', corner: 'Double chrome rails + LED', right: 'Lit poličky, 3 shoe trays + over-door' },
+      left: [
+        { type: 'rod', y: 198 },
+        { type: 'trouser_rack', y: 112 },
+        { type: 'shelf', y: 69 },
+        { type: 'drawer', y0: 53, h: 15 },
+        { type: 'drawer', y0: 33, h: 19 },
+        { type: 'drawer', y0: 10, h: 22 },
+      ],
+      cornerRod: [198, 104],
+      cornerTopShelf: null,
+      cornerShelves: [175, 142, 109, 76, 43],
+      right: [
+        { type: 'shelf', y: 175 },
+        { type: 'shelf', y: 142 },
+        { type: 'shelf', y: 109 },
+        { type: 'shelf', y: 76 },
+        { type: 'shoe_shelf', y: 54 },
+        { type: 'shoe_shelf', y: 34 },
+        { type: 'shoe_shelf', y: 14 },
+      ]
+    },
+    {
+      id: 'v18_airy_gallery',
+      group: 'more',
+      badge: 'Airy Minimal',
+      name: '18. Airy Gallery (Tall 42 cm Poličky + Over-Door)',
+      short: 'Spacious architectural 42 cm open cubbies on right + 3 deep left šuflíky',
+      desc: 'Minimalist high-end look with fewer, taller 42 cm open poličky (5 generous gallery-style cubbies per column so it never looks cluttered), 3 deep left šuflíky under long hanging, double corner rails, and the over-door 50 cm L/R top box.',
+      defaultLeds: false,
+      hardware: 'silver',
+      bridgeOverDoor: true,
+      summary: { left: 'Long rail + 3 deep šuflíky', corner: 'Double hanging rails', right: 'Airy 42 cm poličky (5 + 5) + over-door' },
+      left: [
+        { type: 'rod', y: 198 },
+        { type: 'shelf', y: 69 },
+        { type: 'drawer', y0: 53, h: 15 },
+        { type: 'drawer', y0: 33, h: 19 },
+        { type: 'drawer', y0: 10, h: 22 },
+      ],
+      cornerRod: [198, 104],
+      cornerTopShelf: null,
+      cornerShelves: [170, 130, 90, 50],
+      right: [
+        { type: 'shelf', y: 170 },
+        { type: 'shelf', y: 130 },
+        { type: 'shelf', y: 90 },
+        { type: 'shelf', y: 50 },
       ]
     }
   ];
@@ -1153,14 +1439,16 @@
           // Recessed drawer box on soft-close side runners
           opaque.addBox(x0 + 2.2, y0 + 0.4, z0 + 1.0, x1 - 2.3, y1 - 1.2, z1 - 1.0, COLORS.WHITE_INNER, { inner: true, ao: 0.92 });
           if (item.type === 'drawer') {
-            // Crisp handleless drawer front with recessed top finger-pull groove (J-pull)
-            opaque.addBox(x1 - 2.1, y0, z0 + 0.4, x1, y1 - 1.6, z1 - 0.4, COLORS.WHITE_DRAW);
-            opaque.addBox(x1 - 2.1, y1 - 1.6, z0 + 0.4, x1 - 0.6, y1, z1 - 0.4, COLORS.WHITE_BACK, { edges: false, ao: 0.80 });
-            const zm = (z0 + z1) / 2;
-            opaque.addBox(x1 - 0.7, y1 - 1.5, zm - 9.0, x1 + 0.05, y1 - 0.3, zm + 9.0, COLORS.SWITCH_BASE, { edges: false, ao: 0.75 });
             if (item.pull === 'black') {
-              const ym = (y0 + y1) / 2;
-              opaque.addBox(x1, ym - 0.7, zm - 7, x1 + 2.0, ym + 0.7, zm + 7, COLORS.BLACK, { edges: false });
+              opaque.addBox(x1 - 2.1, y0, z0 + 0.4, x1, y1, z1 - 0.4, COLORS.WHITE_DRAW);
+              const zm = (z0 + z1) / 2, ym = (y0 + y1) / 2;
+              opaque.addBox(x1, ym - 0.7, zm - 7.5, x1 + 2.0, ym + 0.7, zm + 7.5, COLORS.BLACK, { edges: false });
+            } else {
+              // Crisp handleless drawer front with recessed top finger-pull groove (J-pull)
+              opaque.addBox(x1 - 2.1, y0, z0 + 0.4, x1, y1 - 1.6, z1 - 0.4, COLORS.WHITE_DRAW);
+              opaque.addBox(x1 - 2.1, y1 - 1.6, z0 + 0.4, x1 - 0.6, y1, z1 - 0.4, COLORS.WHITE_BACK, { edges: false, ao: 0.80 });
+              const zm = (z0 + z1) / 2;
+              opaque.addBox(x1 - 0.7, y1 - 1.5, zm - 9.0, x1 + 0.05, y1 - 0.3, zm + 9.0, COLORS.SWITCH_BASE, { edges: false, ao: 0.75 });
             }
           } else {
             opaque.addBox(x1 - 2.0, y0, z0 + 0.3, x1, y0 + 2.8, z1 - 0.3, COLORS.WHITE_DRAW);
@@ -1188,21 +1476,37 @@
             trans.addBox(x0 + 3.2, y0 + 2.8, z1 - 1.2, x1 - 3.2, y1 - 2.8, z1 - 0.4, COLORS.GLASS);
           }
         }
-      } else if (item.type === 'felt_tray' && !isLeft) {
+      } else if (item.type === 'felt_tray') {
         const y0 = item.y0, y1 = item.y0 + item.h, pullOut = 10;
         const fc = item.felt === 'dark' ? COLORS.FELT_DARK : COLORS.FELT_LIGHT;
-        opaque.addBox(x0 + 0.5, y0, z0 + 4, x1 - 0.5, y0 + 1.2, z1 + pullOut, COLORS.WHITE_DRAW);
-        opaque.addBox(x0 + 0.5, y0, z1 + pullOut - 1.4, x1 - 0.5, y1, z1 + pullOut, COLORS.WHITE_DRAW);
-        opaque.addBox(x0 + 0.5, y0, z0 + 4, x0 + 2.0, y1, z1 + pullOut, COLORS.WHITE_DRAW);
-        opaque.addBox(x1 - 2.0, y0, z0 + 4, x1 - 0.5, y1, z1 + pullOut, COLORS.WHITE_DRAW);
-        opaque.addBox(x0 + 2.0, y0 + 1.2, z0 + 5, x1 - 2.0, y0 + 1.8, z1 + pullOut - 1.4, fc, { edges: false });
-        for (let i = 1; i <= 3; i++) {
-          const xi = x0 + 2 + ((x1 - x0 - 4) * i) / 4;
-          opaque.addBox(xi - 0.4, y0 + 1.8, z0 + 6, xi + 0.4, y1 - 1.2, z1 + pullOut - 1.8, fc, { edges: false });
-        }
-        for (let j = 1; j <= 2; j++) {
-          const zj = z0 + 6 + ((z1 + pullOut - z0 - 8) * j) / 3;
-          opaque.addBox(x0 + 2, y0 + 1.8, zj - 0.4, x1 - 2, y1 - 1.2, zj + 0.4, fc, { edges: false });
+        if (isLeft) {
+          opaque.addBox(x0 + 4, y0, z0 + 0.5, x1 + pullOut, y0 + 1.2, z1 - 0.5, COLORS.WHITE_DRAW);
+          opaque.addBox(x1 + pullOut - 1.4, y0, z0 + 0.5, x1 + pullOut, y1, z1 - 0.5, COLORS.WHITE_DRAW);
+          opaque.addBox(x0 + 4, y0, z0 + 0.5, x1 + pullOut, y1, z0 + 2.0, COLORS.WHITE_DRAW);
+          opaque.addBox(x0 + 4, y0, z1 - 2.0, x1 + pullOut, y1, z1 - 0.5, COLORS.WHITE_DRAW);
+          opaque.addBox(x0 + 5, y0 + 1.2, z0 + 2.0, x1 + pullOut - 1.4, y0 + 1.8, z1 - 2.0, fc, { edges: false });
+          for (let i = 1; i <= 4; i++) {
+            const zi = z0 + 2 + ((z1 - z0 - 4) * i) / 5;
+            opaque.addBox(x0 + 6, y0 + 1.8, zi - 0.4, x1 + pullOut - 1.8, y1 - 1.2, zi + 0.4, fc, { edges: false });
+          }
+          for (let j = 1; j <= 2; j++) {
+            const xj = x0 + 6 + ((x1 + pullOut - x0 - 8) * j) / 3;
+            opaque.addBox(xj - 0.4, y0 + 1.8, z0 + 2, xj + 0.4, y1 - 1.2, z1 - 2, fc, { edges: false });
+          }
+        } else {
+          opaque.addBox(x0 + 0.5, y0, z0 + 4, x1 - 0.5, y0 + 1.2, z1 + pullOut, COLORS.WHITE_DRAW);
+          opaque.addBox(x0 + 0.5, y0, z1 + pullOut - 1.4, x1 - 0.5, y1, z1 + pullOut, COLORS.WHITE_DRAW);
+          opaque.addBox(x0 + 0.5, y0, z0 + 4, x0 + 2.0, y1, z1 + pullOut, COLORS.WHITE_DRAW);
+          opaque.addBox(x1 - 2.0, y0, z0 + 4, x1 - 0.5, y1, z1 + pullOut, COLORS.WHITE_DRAW);
+          opaque.addBox(x0 + 2.0, y0 + 1.2, z0 + 5, x1 - 2.0, y0 + 1.8, z1 + pullOut - 1.4, fc, { edges: false });
+          for (let i = 1; i <= 3; i++) {
+            const xi = x0 + 2 + ((x1 - x0 - 4) * i) / 4;
+            opaque.addBox(xi - 0.4, y0 + 1.8, z0 + 6, xi + 0.4, y1 - 1.2, z1 + pullOut - 1.8, fc, { edges: false });
+          }
+          for (let j = 1; j <= 2; j++) {
+            const zj = z0 + 6 + ((z1 + pullOut - z0 - 8) * j) / 3;
+            opaque.addBox(x0 + 2, y0 + 1.8, zj - 0.4, x1 - 2, y1 - 1.2, zj + 0.4, fc, { edges: false });
+          }
         }
       } else if (item.type === 'basket' && !isLeft) {
         const y0 = item.y0, y1 = item.y0 + item.h, bc = COLORS.MESH;
@@ -1678,13 +1982,14 @@
 
   function renderVariationLists() {
     const customEl = document.getElementById('custom-list');
+    const moreEl = document.getElementById('more-list');
     for (const v of VARIATIONS) {
       const btn = document.createElement('button');
       btn.dataset.id = v.id;
       btn.className = 'var-btn';
       btn.innerHTML = `<div class="var-name">${v.name}</div><div class="var-short">${v.short}</div>`;
       btn.addEventListener('click', () => selectVariation(v.id));
-      customEl.appendChild(btn);
+      (v.group === 'more' ? moreEl : customEl).appendChild(btn);
     }
   }
 
