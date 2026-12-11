@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>White Corner Wardrobe — 3D Viewer (185.5 × 160.4 × 201.2 cm)</title>
+  <style>
+    :root {
+      --bg: #f6f5f2;
+      --card: #ffffff;
+      --border: #e4e4e7;
+      --fg: #18181b;
+      --muted: #71717a;
+      --primary: #18181b;
+      --primary-fg: #ffffff;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; height: 100%; width: 100%; overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg); color: var(--fg); font-size: 14px;
+    }
+    body { display: flex; flex-direction: column; height: 100dvh; }
+    header {
+      flex-shrink: 0; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 8px; padding: 10px 14px;
+      border-bottom: 1px solid var(--border); background: var(--card);
+    }
+    .title-wrap { min-width: 0; }
+    .title { margin: 0; font-size: 14px; font-weight: 650; line-height: 1.25; }
+    .subtitle { margin: 2px 0 0; font-size: 12px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .btn {
+      appearance: none; border: 1px solid var(--border); background: var(--bg); color: var(--fg);
+      padding: 5px 10px; border-radius: 7px; font-size: 12px; font-weight: 500;
+      cursor: pointer; transition: all 120ms ease; white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--primary); }
+    .btn.active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+
+    .workspace { flex: 1; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+    .viewport { position: relative; flex: 1; min-height: 48%; background: #ebe9e4; overflow: hidden; user-select: none; }
+    canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+    #glCanvas { cursor: grab; }
+    #glCanvas:active { cursor: grabbing; }
+    #hudCanvas { position: absolute; inset: 0; pointer-events: none; }
+
+    .hint-badge {
+      position: absolute; top: 10px; left: 10px; padding: 5px 9px; border-radius: 7px;
+      background: rgba(255,255,255,0.86); backdrop-filter: blur(6px);
+      border: 1px solid var(--border); font-size: 12px; color: var(--muted); pointer-events: none;
+    }
+    .cam-bar {
+      position: absolute; bottom: 10px; left: 10px; right: 10px; max-width: fit-content;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 5px;
+      background: rgba(255,255,255,0.92); backdrop-filter: blur(6px);
+      border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    }
+    .cam-btn { border-color: transparent; background: transparent; padding: 5px 9px; }
+
+    .sidebar {
+      flex-shrink: 0; display: flex; flex-direction: column; min-height: 0;
+      height: 46%; max-height: 46%; border-top: 1px solid var(--border); background: var(--card);
+    }
+    .list-scroll { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 12px; }
+    .list-scroll::-webkit-scrollbar { width: 6px; }
+    .list-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+    .group-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 7px; }
+    .group-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .group-count { font-size: 11px; color: var(--muted); }
+    .var-grid { display: grid; grid-template-columns: 1fr; gap: 6px; }
+    .var-btn {
+      text-align: left; width: 100%; padding: 8px 10px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--fg);
+      cursor: pointer; transition: all 140ms ease;
+    }
+    .var-btn:hover { border-color: var(--primary); }
+    .var-btn.active { border-color: var(--primary); background: rgba(24,24,27,0.08); box-shadow: inset 0 0 0 1px var(--primary); }
+    .var-name { font-size: 13px; font-weight: 600; line-height: 1.3; }
+    .var-short { font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.3; }
+
+    .detail-box {
+      flex-shrink: 0; border-top: 1px solid var(--border); background: var(--bg);
+      padding: 10px 12px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .detail-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .detail-title { margin: 0; font-size: 13px; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .detail-badge { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: var(--card); border: 1px solid var(--border); color: var(--muted); }
+    .detail-desc { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.4; }
+    .detail-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding-top: 2px; }
+    .detail-cell { padding: 6px 7px; border-radius: 7px; background: var(--card); border: 1px solid var(--border); }
+    .detail-cell-k { font-size: 11px; color: var(--muted); }
+    .detail-cell-v { font-size: 12px; font-weight: 500; margin-top: 2px; line-height: 1.25; }
+
+    .divider { border-top: 1px solid var(--border); padding-top: 10px; }
+
+    @media (min-width: 600px) and (max-width: 959px) {
+      .var-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 960px) {
+      .workspace { flex-direction: row; }
+      .sidebar { width: 360px; height: auto; max-height: none; border-top: 0; border-left: 1px solid var(--border); }
+    }
+    @media (max-width: 599px) {
+      .hint-badge { display: none; }
+      .detail-desc { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="title-wrap">
+      <h1 class="title">White Corner Wardrobe 3D</h1>
+      <p class="subtitle">185.5 × 160.4 × 201.2 cm · 60.4 cm deep · White Wood</p>
+    </div>
+    <div class="toolbar">
+      <button id="btn-dims" class="btn active">Dimensions</button>
+      <button id="btn-leds" class="btn">Warm LEDs</button>
+      <button id="btn-doors" class="btn">Doors: Open</button>
+      <button id="btn-obj" class="btn" title="Download 3D .OBJ mesh scaled in centimeters">Export .OBJ</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <main class="viewport">
+      <canvas id="glCanvas"></canvas>
+      <canvas id="hudCanvas"></canvas>
+      <div class="hint-badge">Drag to orbit · Scroll / pinch to zoom · Right-drag to pan</div>
+      <div class="cam-bar">
+        <button data-cam="default" class="btn cam-btn active">3/4 View</button>
+        <button data-cam="left" class="btn cam-btn">Left Bay</button>
+        <button data-cam="corner" class="btn cam-btn">Corner</button>
+        <button data-cam="right" class="btn cam-btn">Right Bay</button>
+        <button data-cam="top" class="btn cam-btn">Top Plan</button>
+      </div>
+    </main>
+
+    <aside class="sidebar">
+      <div class="list-scroll">
+        <div>
+          <div class="group-head">
+            <span class="group-title">Simple Layouts</span>
+            <span class="group-count">7 options</span>
+          </div>
+          <div id="simple-list" class="var-grid"></div>
+        </div>
+        <div class="divider">
+          <div class="group-head">
+            <span class="group-title">Styled Upgrades</span>
+            <span class="group-count">3 options</span>
+          </div>
+          <div id="styled-list" class="var-grid"></div>
+        </div>
+      </div>
+
+      <div class="detail-box">
+        <div class="detail-head">
+          <h2 id="detail-title" class="detail-title">—</h2>
+          <span id="detail-badge" class="detail-badge">Simple</span>
+        </div>
+        <p id="detail-desc" class="detail-desc"></p>
+        <div id="detail-sections" class="detail-grid"></div>
+      </div>
+    </aside>
+  </div>
+
+<script>
+(() => {
+  const DIM = {
+    LEFT_W: 185.5,
+    RIGHT_W: 160.4,
+    H: 201.2,
+    D: 58.0,
+    TOTAL_D: 60.4,
+    T: 1.8,
+    PLINTH: 7.5,
+    LEFT_Z0: 110.5,
+    CORNER_TOWER_X0: 74.0,
+    RIGHT_X0: 110.4,
+  };
+  const Y_BOT = DIM.PLINTH + DIM.T;
+  const Y_TOP = DIM.H - DIM.T;
+
+  const VARIATIONS = [
+    {
+      id: 'simple_original',
+      group: 'simple',
+      name: '1. White Original',
+      short: 'Exact original layout in crisp white wood',
+      desc: 'Keeps the exact interior from the original plan—converted to clean matte white wood as a baseline.',
+      defaultLeds: false,
+      hardware: 'silver',
+      summary: { left: 'Rail + 2 shelves', corner: 'Mid rail + 4 shelves', right: '4 shelves, 3 drawers, basket' },
+      left: [
+        { type: 'rod', y: 191 },
+        { type: 'shelf', y: 74 },
+        { type: 'shelf', y: 40 },
+      ],
+      cornerRod: [108],
+      cornerTopShelf: null,
+      cornerShelves: [158, 120, 82, 44],
+      right: [
+        { type: 'shelf', y: 170 },
+        { type: 'shelf', y: 142 },
+        { type: 'shelf', y: 114 },
+        { type: 'shelf', y: 86 },
+        { type: 'drawer', y0: 68, h: 16 },
+        { type: 'drawer', y0: 50, h: 16 },
+        { type: 'drawer', y0: 32, h: 16 },
+        { type: 'basket', y0: 14, h: 16 },
+      ]
+    },
+    {
+      id: 'simple_shelves_drawers',
+      group: 'simple',
+      name: '2. Clean Shelves + 4 Drawers',
+      short: 'Folded-first simplicity with corner hanging',
+      desc: 'Maximum folded storage with evenly spaced white shelves on the left and 4 clean flat-front drawers on the right, leaving the corner for hanging.',
+      defaultLeds: false,
+      hardware: 'silver',
+      summary: { left: '5 clean shelves', corner: 'Tall rail + 4 shelves', right: '4 shelves + 4 drawers' },
+      left: [
+        { type: 'shelf', y: 166 },
+        { type: 'shelf', y: 134 },
+        { type: 'shelf', y: 102 },
+        { type: 'shelf', y: 70 },
+        { type: 'shelf', y: 38 },
+      ],
+      cornerRod: [188],
+      cornerTopShelf: null,
+      cornerShelves: [160, 122, 84, 46],
+      right: [
+        { type: 'shelf', y: 172 },
+        { type: 'shelf', y: 144 },
+        { type: 'shelf', y: 116 },
+        { type: 'shelf', y: 88 },
+        { type: 'drawer', y0: 70, h: 16 },
+        { type: 'drawer', y0: 52, h: 16 },
+        { type: 'drawer', y0: 34, h: 16 },
+        { type: 'drawer', y0: 16, h: 16 },
+      ]
+    },
+    {
+      id: 'simple_balanced',
+      group: 'simple',
+      name: '3. Everyday Balanced',
+      short: 'Hanging + 2 drawers left, shelves + 4 drawers right',
+      desc: 'Clean all-rounder for everyday clothes: tall hanging over 2 wide drawers on the left, corner hanging + shelves, and 4 drawers on the right.',
+      defaultLeds: false,
+      hardware: 'silver',
+      summary: { left: 'Shelf, rail + 2 drawers', corner: 'Top shelf, mid rail + 4 shelves', right: '4 shelves + 4 drawers' },
+      left: [
+        { type: 'shelf', y: 170 },
+        { type: 'rod', y: 162 },
+        { type: 'shelf', y: 48 },
+        { type: 'drawer', y0: 30, h: 16 },
+        { type: 'drawer', y0: 12, h: 16 },
+      ],
+      cornerRod: [158],
+      cornerTopShelf: 168,
+      cornerShelves: [160, 122, 84, 46],
+      right: [
+        { type: 'shelf', y: 172 },
+        { type: 'shelf', y: 144 },
+        { type: 'shelf', y: 116 },
+        { type: 'shelf', y: 88 },
+        { type: 'drawer', y0: 70, h: 16 },
+        { type: 'drawer', y0: 52, h: 16 },
+        { type: 'drawer', y0: 34, h: 16 },
+        { type: 'drawer', y0: 16, h: 16 },
+      ]
+    },
+    {
+      id: 'simple_double_hang',
+      group: 'simple',
+      name: '4. Double Hanging Everywhere',
+      short: 'Max shirts, tees & jackets with zero fuss',
+      desc: 'Simple two-tier hanging in both the left bay and corner—great for hanging shirts, jackets, and trousers instead of folding.',
+      defaultLeds: false,
+      hardware: 'silver',
+      summary: { left: 'Double hanging rails', corner: 'Double rails + 4 shelves', right: '4 shelves + 3 drawers' },
+      left: [
+        { type: 'rod', y: 188 },
+        { type: 'shelf', y: 102 },
+        { type: 'rod', y: 94 },
+      ],
+      cornerRod: [188, 98],
+      cornerTopShelf: null,
+      cornerShelves: [160, 122, 84, 46],
+      right: [
+        { type: 'shelf', y: 170 },
+        { type: 'shelf', y: 140 },
+        { type: 'shelf', y: 110 },
+        { type: 'shelf', y: 80 },
+        { type: 'drawer', y0: 62, h: 16 },
+        { type: 'drawer', y0: 44, h: 16 },
+        { type: 'drawer', y0: 26, h: 16 },
+      ]
+    },
+    {
+      id: 'simple_shoes_hanging',
+      group: 'simple',
+      name: '5. Simple Hanging + Shoes',
+      short: 'Clean coat rail over flat shoe shelves',
+      desc: 'Simple white flat shelves at the bottom left for daily shoes and boots, long hanging above, and clean drawers + shelves on the right.',
+      defaultLeds: false,
+      hardware: 'silver',
+      summary: { left: 'Top shelf, rail + 2 shoe shelves', corner: 'Mid rail + 4 shelves', right: '3 shelves + 4 drawers' },
+      left: [
+        { type: 'shelf', y: 172 },
+        { type: 'rod', y: 164 },
+        { type: 'shelf', y: 54 },
+        { type: 'shelf', y: 32 },
+      ],
+      cornerRod: [168],
+      cornerTopShelf: 176,
+      cornerShelves: [160, 122, 84, 46],
+      right: [
+        { type: 'shelf', y: 166 },
+        { type: 'shelf', y: 134 },
+        { type: 'shelf', y: 102 },
+        { type: 'shelf', y: 84 },
+        { type: 'drawer', y0: 66, h: 16 },
+        { type: 'drawer', y0: 48, h: 16 },
+        { type: 'drawer', y0: 30, h: 16 },
+        { type: 'drawer', y0: 12, h: 16 },
+      ]
+    },
+    {
+      id: 'simple_minimalist',
+      group: 'simple',
+      name: '6. Scandinavian Minimalist',
+      short: 'Max hanging + sleek handleless drawers',
+      desc: 'Ultra-clean, symmetrical white layout: hanging across all three bays with 6 handleless drawers tucked cleanly at the base.',
+      defaultLeds: false,
+      hardware: 'silver',
+      summary: { left: 'Top shelf, coat rail + 2 drawers', corner: 'Double rails + 4 shelves', right: 'Top shelf, rail + 4 drawers' },
+      left: [
+        { type: 'shelf', y: 172 },
+        { type: 'rod', y: 164 },
+        { type: 'shelf', y: 48 },
+        { type: 'drawer', y0: 30, h: 16 },
+        { type: 'drawer', y0: 12, h: 16 },
+      ],
+      cornerRod: [190, 100],
+      cornerTopShelf: null,
+      cornerShelves: [160, 122, 84, 46],
+      right: [
+        { type: 'shelf', y: 172 },
+        { type: 'rod', y: 164 },
+        { type: 'shelf', y: 84 },
+        { type: 'drawer', y0: 66, h: 16 },
+        { type: 'drawer', y0: 48, h: 16 },
+        { type: 'drawer', y0: 30, h: 16 },
+        { type: 'drawer', y0: 12, h: 16 },
+      ]
+    },
+    {
+      id: 'simple_drawers_heavy',
+      group: 'simple',
+      name: '7. Drawers Heavy (8 Drawers)',
+      short: '4 wide drawers left + 4 drawers right',
+      desc: 'Keeps everything hidden and tidy with 8 total matte-white drawers across both straight sections while keeping hanging space above and in the corner.',
+      defaultLeds: false,
+      hardware: 'silver',
+      summary: { left: 'Upper rail + 4 wide drawers', corner: 'Tall rail + 4 shelves', right: '4 shelves + 4 drawers' },
+      left: [
+        { type: 'rod', y: 188 },
+        { type: 'shelf', y: 84 },
+        { type: 'drawer', y0: 66, h: 16 },
+        { type: 'drawer', y0: 48, h: 16 },
+        { type: 'drawer', y0: 30, h: 16 },
+        { type: 'drawer', y0: 12, h: 16 },
+      ],
+      cornerRod: [188],
+      cornerTopShelf: null,
+      cornerShelves: [160, 122, 84, 46],
+      right: [
+        { type: 'shelf', y: 172 },
+        { type: 'shelf', y: 144 },
+        { type: 'shelf', y: 116 },
+        { type: 'shelf', y: 84 },
+        { type: 'drawer', y0: 66, h: 16 },
+        { type: 'drawer', y0: 48, h: 16 },
+        { type: 'drawer', y0: 30, h: 16 },
+        { type: 'drawer', y0: 12, h: 16 },
+      ]
+    },
+    {
+      id: 'styled_boutique',
+      group: 'styled',
+      name: '8. Boutique Glass & Warm LEDs',
+      short: 'Glass-front drawers, felt tray & warm lighting',
+      desc: 'Hotel dressing-room feel: double chrome rails, tempered glass shelf over a divided felt organizer tray, 3 glass-front drawers, and warm LED strips.',
+      defaultLeds: true,
+      hardware: 'chrome',
+      summary: { left: 'Double chrome rails + LED', corner: 'Tall rail + 4 LED shelves', right: 'Glass shelf, tray + 3 glass drawers' },
+      left: [
+        { type: 'rod', y: 189 },
+        { type: 'rod', y: 100 },
+      ],
+      cornerRod: [189],
+      cornerTopShelf: null,
+      cornerShelves: [160, 122, 84, 46],
+      right: [
+        { type: 'shelf', y: 170 },
+        { type: 'shelf', y: 142 },
+        { type: 'glass_shelf', y: 114 },
+        { type: 'felt_tray', y0: 94, h: 7, felt: 'light' },
+        { type: 'glass_drawer', y0: 74, h: 17 },
+        { type: 'glass_drawer', y0: 54, h: 17 },
+        { type: 'glass_drawer', y0: 34, h: 17 },
+      ]
+    },
+    {
+      id: 'styled_organizer',
+      group: 'styled',
+      name: '9. Max Organizer (Shoes & Trousers)',
+      short: 'Pull-out trouser rack, angled shoes & mesh baskets',
+      desc: 'Dedicated organizers for every category: trouser rack, 3 angled shoe trays, 3 solid drawers, and 2 ventilated mesh baskets.',
+      defaultLeds: false,
+      hardware: 'white',
+      summary: { left: 'Rail, trouser rack + 3 shoe trays', corner: 'Top shelf, mid rail + 4 shelves', right: '3 shelves, 3 drawers + 2 mesh baskets' },
+      left: [
+        { type: 'shelf', y: 174 },
+        { type: 'rod', y: 166 },
+        { type: 'trouser_rack', y: 92 },
+        { type: 'shoe_shelf', y: 60 },
+        { type: 'shoe_shelf', y: 38 },
+        { type: 'shoe_shelf', y: 16 },
+      ],
+      cornerRod: [110],
+      cornerTopShelf: 172,
+      cornerShelves: [160, 122, 84, 46],
+      right: [
+        { type: 'shelf', y: 172 },
+        { type: 'shelf', y: 146 },
+        { type: 'shelf', y: 120 },
+        { type: 'shelf', y: 98 },
+        { type: 'drawer', y0: 80, h: 16 },
+        { type: 'drawer', y0: 62, h: 16 },
+        { type: 'drawer', y0: 44, h: 16 },
+        { type: 'basket', y0: 27, h: 15 },
+        { type: 'basket', y0: 10, h: 15 },
+      ]
+    },
+    {
+      id: 'styled_architectural',
+      group: 'styled',
+      name: '10. White & Matte Black Contrast',
+      short: 'White wood + black rails, pulls & vertical LEDs',
+      desc: 'Crisp matte-white carcass accented with matte-black hanging rods, black trouser rack, slim black drawer pulls, smoked glass, and warm LEDs.',
+      defaultLeds: true,
+      hardware: 'black',
+      summary: { left: 'Black rail, trouser rack + 2 shelves', corner: 'Black rail + 4 LED shelves', right: 'Smoked glass, tray, 3 drawers, 2 shoe trays' },
+      left: [
+        { type: 'rod', y: 188 },
+        { type: 'trouser_rack', y: 100 },
+        { type: 'shelf', y: 56 },
+        { type: 'shelf', y: 30 },
+      ],
+      cornerRod: [188],
+      cornerTopShelf: null,
+      cornerShelves: [160, 122, 84, 46],
+      right: [
+        { type: 'shelf', y: 172 },
+        { type: 'shelf', y: 144 },
+        { type: 'smoked_glass_shelf', y: 112 },
+        { type: 'felt_tray', y0: 98, h: 7, felt: 'dark' },
+        { type: 'drawer', y0: 79, h: 16, pull: 'black' },
+        { type: 'drawer', y0: 61, h: 16, pull: 'black' },
+        { type: 'drawer', y0: 43, h: 16, pull: 'black' },
+        { type: 'shoe_shelf', y: 27, black: true },
+        { type: 'shoe_shelf', y: 12, black: true },
+      ]
+    }
+  ];
+
+  const state = {
+    varId: 'simple_original',
+    showDims: true,
+    ledsOn: false,
+    doorMode: 0,
+    yaw: 0.72,
+    pitch: 0.31,
+    dist: 410,
+    target: [68, 96, 82],
+    tYaw: 0.72,
+    tPitch: 0.31,
+    tDist: 410,
+    tTarget: [68, 96, 82],
+  };
+
+  const CAM_PRESETS = {
+    default: { yaw: 0.72, pitch: 0.31, dist: 410, target: [68, 96, 82] },
+    left:    { yaw: 1.48, pitch: 0.12, dist: 270, target: [35, 100, 145] },
+    corner:  { yaw: 0.78, pitch: 0.16, dist: 255, target: [45, 102, 55] },
+    right:   { yaw: 0.08, pitch: 0.12, dist: 270, target: [120, 100, 35] },
+    top:     { yaw: 0.78, pitch: 1.38, dist: 380, target: [76, 60, 86] },
+  };
+
+  const glCanvas = document.getElementById('glCanvas');
+  const hudCanvas = document.getElementById('hudCanvas');
+  const hudCtx = hudCanvas.getContext('2d');
+  const gl = glCanvas.getContext('webgl', { antialias: true, alpha: false });
+  if (!gl) {
+    document.body.innerHTML = '<div style="padding:24px;font-family:sans-serif">WebGL is unavailable in this browser.</div>';
+    return;
+  }
+  const extUint = gl.getExtension('OES_element_index_uint');
+
+  function compileShader(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+  function createProgram(vsSrc, fsSrc) {
+    const p = gl.createProgram();
+    gl.attachShader(p, compileShader(gl.VERTEX_SHADER, vsSrc));
+    gl.attachShader(p, compileShader(gl.FRAGMENT_SHADER, fsSrc));
+    gl.linkProgram(p);
+    return p;
+  }
+
+  const mainProg = createProgram(`
+    attribute vec3 aPos;
+    attribute vec3 aNorm;
+    attribute vec2 aUv;
+    attribute vec4 aCol;
+    attribute float aAo;
+    attribute float aEmissive;
+    uniform mat4 uVP;
+    varying vec3 vPos;
+    varying vec3 vNorm;
+    varying vec2 vUv;
+    varying vec4 vCol;
+    varying float vAo;
+    varying float vEmissive;
+    void main() {
+      vPos = aPos; vNorm = aNorm; vUv = aUv; vCol = aCol; vAo = aAo; vEmissive = aEmissive;
+      gl_Position = uVP * vec4(aPos, 1.0);
+    }
+  `, `
+    precision mediump float;
+    varying vec3 vPos;
+    varying vec3 vNorm;
+    varying vec2 vUv;
+    varying vec4 vCol;
+    varying float vAo;
+    varying float vEmissive;
+    uniform sampler2D uTex;
+    uniform float uUseTex;
+    uniform float uLedsOn;
+    uniform vec3 uCamPos;
+    void main() {
+      vec3 N = normalize(vNorm);
+      vec3 baseCol = vCol.rgb;
+      if (uUseTex > 0.5) baseCol *= texture2D(uTex, vUv).rgb;
+      vec3 keyDir  = normalize(vec3(0.55, 0.85, 0.65));
+      vec3 fillDir = normalize(vec3(-0.6, 0.35, 0.5));
+      vec3 rimDir  = normalize(vec3(0.2, 0.3, -0.9));
+      float diffKey  = max(dot(N, keyDir), 0.0);
+      float diffFill = max(dot(N, fillDir), 0.0);
+      float diffRim  = max(dot(N, rimDir), 0.0);
+      float hemi = N.y * 0.5 + 0.5;
+      vec3 ambient = mix(vec3(0.58, 0.56, 0.53), vec3(0.76, 0.76, 0.75), hemi);
+      vec3 light = ambient * 0.68
+                 + vec3(1.0, 0.99, 0.96) * diffKey * 0.36
+                 + vec3(0.90, 0.93, 0.98) * diffFill * 0.14
+                 + vec3(0.95, 0.95, 0.94) * diffRim * 0.07;
+      float ao = vAo;
+      if (uUseTex > 0.5) {
+        bool underL = (vPos.x < 61.0 && vPos.z < 188.0);
+        bool underR = (vPos.x < 163.0 && vPos.z < 61.0);
+        if (underL || underR) {
+          ao *= 0.72;
+        } else {
+          float dL = max(max(vPos.x - 58.0, 0.0), max(vPos.z - 185.5, 0.0));
+          float dR = max(max(vPos.z - 58.0, 0.0), max(vPos.x - 160.4, 0.0));
+          float d = min(dL, dR);
+          ao *= mix(0.84, 1.0, smoothstep(0.0, 26.0, d));
+        }
+      }
+      vec3 V = normalize(uCamPos - vPos);
+      vec3 H = normalize(keyDir + V);
+      float spec = pow(max(dot(N, H), 0.0), 36.0) * (vCol.a < 0.99 ? 0.45 : 0.06);
+      vec3 ledBounce = vec3(0.0);
+      if (uLedsOn > 0.5 && uUseTex < 0.5 && vPos.y > 6.0 && vPos.y < 200.5) {
+        bool insideL = (vPos.x > 0.5 && vPos.x < 57.5 && vPos.z > 0.5 && vPos.z < 184.5);
+        bool insideR = (vPos.x > 0.5 && vPos.x < 159.5 && vPos.z > 0.5 && vPos.z < 57.5);
+        if (insideL || insideR) {
+          float topGlow = smoothstep(70.0, 198.0, vPos.y);
+          ledBounce = vec3(1.0, 0.84, 0.56) * 0.20 * (0.25 + 0.75 * topGlow);
+        }
+      }
+      vec3 col = baseCol * (light * ao + ledBounce) + vec3(spec);
+      if (vEmissive > 0.5) col = uLedsOn > 0.5 ? vec3(1.0, 0.93, 0.76) : vec3(0.82, 0.82, 0.80);
+      gl_FragColor = vec4(col, vCol.a);
+    }
+  `);
+
+  const lineProg = createProgram(`
+    attribute vec3 aPos;
+    uniform mat4 uVP;
+    void main() { gl_Position = uVP * vec4(aPos, 1.0); }
+  `, `
+    precision mediump float;
+    uniform vec4 uColor;
+    void main() { gl_FragColor = uColor; }
+  `);
+
+  function createHerringboneTexture() {
+    const size = 512;
+    const c = document.createElement('canvas');
+    c.width = size; c.height = size;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#c89e6e';
+    ctx.fillRect(0, 0, size, size);
+    ctx.save();
+    ctx.translate(size / 2, size / 2);
+    ctx.rotate(Math.PI / 4);
+    const tones = ['#cfa675', '#c59965', '#d6b183', '#be915c', '#cca270', '#d1aa7c'];
+    for (let row = -20; row < 20; row++) {
+      for (let col = -20; col < 20; col++) {
+        const isH = ((row + col) & 1) === 0;
+        const bx = col * 32, by = row * 32;
+        for (let k = 0; k < 2; k++) {
+          ctx.fillStyle = tones[(Math.abs(row * 7 + col * 13 + k * 5)) % tones.length];
+          if (isH) {
+            ctx.fillRect(bx, by + k * 16, 64, 15.2);
+            ctx.fillStyle = 'rgba(110, 72, 32, 0.06)';
+            ctx.fillRect(bx, by + k * 16 + 4, 64, 2);
+            ctx.fillRect(bx, by + k * 16 + 10, 64, 1.5);
+          } else {
+            ctx.fillRect(bx + k * 16, by, 15.2, 64);
+            ctx.fillStyle = 'rgba(110, 72, 32, 0.06)';
+            ctx.fillRect(bx + k * 16 + 4, by, 2, 64);
+            ctx.fillRect(bx + k * 16 + 10, by, 1.5, 64);
+          }
+        }
+      }
+    }
+    ctx.restore();
+    const tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    return tex;
+  }
+  const floorTex = createHerringboneTexture();
+
+  class MeshBuilder {
+    constructor() {
+      this.pos = []; this.norm = []; this.uv = []; this.col = [];
+      this.ao = []; this.em = []; this.idx = []; this.lines = [];
+      this.objVerts = []; this.objFaces = [];
+    }
+    pushQuad(p0, p1, p2, p3, n, col, ao = 1.0, em = 0.0, uvs = [[0,0],[1,0],[1,1],[0,1]], recordObj = true) {
+      const base = this.pos.length / 3;
+      const pts = [p0, p1, p2, p3];
+      for (let i = 0; i < 4; i++) {
+        this.pos.push(pts[i][0], pts[i][1], pts[i][2]);
+        this.norm.push(n[0], n[1], n[2]);
+        this.uv.push(uvs[i][0], uvs[i][1]);
+        this.col.push(col[0], col[1], col[2], col[3] ?? 1.0);
+        this.ao.push(ao);
+        this.em.push(em);
+      }
+      this.idx.push(base, base + 1, base + 2, base, base + 2, base + 3);
+      if (recordObj) {
+        const ob = this.objVerts.length + 1;
+        for (let i = 0; i < 4; i++) this.objVerts.push(pts[i]);
+        this.objFaces.push([ob, ob + 1, ob + 2, ob + 3]);
+      }
+    }
+    addLine(a, b) { this.lines.push(a[0], a[1], a[2], b[0], b[1], b[2]); }
+    addBox(x0, y0, z0, x1, y1, z1, col, opts = {}) {
+      const ao = opts.ao ?? 1.0, em = opts.em ?? 0.0, edges = opts.edges ?? true, rec = opts.obj ?? true, uvScale = opts.uvScale ?? 0;
+      const aoBot = ao * (opts.inner ? 0.88 : 0.96), aoTop = ao;
+      this.pushQuad([x1,y0,z1],[x1,y0,z0],[x1,y1,z0],[x1,y1,z1], [1,0,0], col, aoTop, em, undefined, rec);
+      this.pushQuad([x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0], [-1,0,0], col, aoTop, em, undefined, rec);
+      const topUv = uvScale ? [[x0/uvScale,z0/uvScale],[x1/uvScale,z0/uvScale],[x1/uvScale,z1/uvScale],[x0/uvScale,z1/uvScale]] : undefined;
+      this.pushQuad([x0,y1,z1],[x1,y1,z1],[x1,y1,z0],[x0,y1,z0], [0,1,0], col, aoTop, em, topUv, rec);
+      this.pushQuad([x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1], [0,-1,0], col, aoBot, em, undefined, rec);
+      this.pushQuad([x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1], [0,0,1], col, aoTop, em, undefined, rec);
+      this.pushQuad([x1,y0,z0],[x0,y0,z0],[x0,y1,z0],[x1,y1,z0], [0,0,-1], col, aoTop, em, undefined, rec);
+      if (edges) {
+        const c000=[x0,y0,z0], c100=[x1,y0,z0], c101=[x1,y0,z1], c001=[x0,y0,z1];
+        const c010=[x0,y1,z0], c110=[x1,y1,z0], c111=[x1,y1,z1], c011=[x0,y1,z1];
+        this.addLine(c000,c100); this.addLine(c100,c101); this.addLine(c101,c001); this.addLine(c001,c000);
+        this.addLine(c010,c110); this.addLine(c110,c111); this.addLine(c111,c011); this.addLine(c011,c010);
+        this.addLine(c000,c010); this.addLine(c100,c110); this.addLine(c101,c111); this.addLine(c001,c011);
+      }
+    }
+    addTiltedBox(cx, cy, cz, sx, sy, sz, tiltAxis, angleRad, col, rec = true) {
+      const hx = sx / 2, hy = sy / 2, hz = sz / 2;
+      const ca = Math.cos(angleRad), sa = Math.sin(angleRad);
+      const xf = (x, y, z) => tiltAxis === 'z'
+        ? [cx + x * ca - y * sa, cy + x * sa + y * ca, cz + z]
+        : [cx + x, cy + y * ca - z * sa, cz + y * sa + z * ca];
+      const nf = (nx, ny, nz) => tiltAxis === 'z'
+        ? [nx * ca - ny * sa, nx * sa + ny * ca, nz]
+        : [nx, ny * ca - nz * sa, ny * sa + nz * ca];
+      const v = (x, y, z) => xf(x * hx, y * hy, z * hz);
+      this.pushQuad(v(1,-1,1), v(1,-1,-1), v(1,1,-1), v(1,1,1), nf(1,0,0), col, 0.96, 0, undefined, rec);
+      this.pushQuad(v(-1,-1,-1), v(-1,-1,1), v(-1,1,1), v(-1,1,-1), nf(-1,0,0), col, 0.96, 0, undefined, rec);
+      this.pushQuad(v(-1,1,1), v(1,1,1), v(1,1,-1), v(-1,1,-1), nf(0,1,0), col, 0.98, 0, undefined, rec);
+      this.pushQuad(v(-1,-1,-1), v(1,-1,-1), v(1,-1,1), v(-1,-1,1), nf(0,-1,0), col, 0.88, 0, undefined, rec);
+      this.pushQuad(v(-1,-1,1), v(1,-1,1), v(1,1,1), v(-1,1,1), nf(0,0,1), col, 0.96, 0, undefined, rec);
+      this.pushQuad(v(1,-1,-1), v(-1,-1,-1), v(-1,1,-1), v(1,1,-1), nf(0,0,-1), col, 0.96, 0, undefined, rec);
+      const corners = [v(-1,-1,-1), v(1,-1,-1), v(1,-1,1), v(-1,-1,1), v(-1,1,-1), v(1,1,-1), v(1,1,1), v(-1,1,1)];
+      for (const [a,b] of [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]]) this.addLine(corners[a], corners[b]);
+    }
+    addRod(axis, a0, a1, u, v, r, col, segs = 10) {
+      for (let i = 0; i < segs; i++) {
+        const t0 = (i / segs) * Math.PI * 2, t1 = ((i + 1) / segs) * Math.PI * 2;
+        const c0 = Math.cos(t0), s0 = Math.sin(t0), c1 = Math.cos(t1), s1 = Math.sin(t1);
+        const nm = [(c0 + c1) * 0.5, (s0 + s1) * 0.5];
+        if (axis === 'z') {
+          this.pushQuad([u+r*c0, v+r*s0, a0], [u+r*c1, v+r*s1, a0], [u+r*c1, v+r*s1, a1], [u+r*c0, v+r*s0, a1], [nm[0], nm[1], 0], col, 0.98);
+        } else {
+          this.pushQuad([a0, u+r*s0, v+r*c0], [a1, u+r*s0, v+r*c0], [a1, u+r*s1, v+r*c1], [a0, u+r*s1, v+r*c1], [0, nm[1], nm[0]], col, 0.98);
+        }
+      }
+    }
+    upload() {
+      const mk = (arr, target, type) => {
+        const b = gl.createBuffer();
+        gl.bindBuffer(target, b);
+        gl.bufferData(target, new type(arr), gl.STATIC_DRAW);
+        return b;
+      };
+      return {
+        pos: mk(this.pos, gl.ARRAY_BUFFER, Float32Array),
+        norm: mk(this.norm, gl.ARRAY_BUFFER, Float32Array),
+        uv: mk(this.uv, gl.ARRAY_BUFFER, Float32Array),
+        col: mk(this.col, gl.ARRAY_BUFFER, Float32Array),
+        ao: mk(this.ao, gl.ARRAY_BUFFER, Float32Array),
+        em: mk(this.em, gl.ARRAY_BUFFER, Float32Array),
+        idx: mk(this.idx, gl.ELEMENT_ARRAY_BUFFER, extUint ? Uint32Array : Uint16Array),
+        count: this.idx.length,
+        lines: mk(this.lines, gl.ARRAY_BUFFER, Float32Array),
+        lineCount: this.lines.length / 3,
+        objVerts: this.objVerts,
+        objFaces: this.objFaces,
+      };
+    }
+  }
+
+  const COLORS = {
+    WHITE:        [0.955, 0.955, 0.948, 1.0],
+    WHITE_INNER:  [0.935, 0.935, 0.928, 1.0],
+    WHITE_BACK:   [0.905, 0.905, 0.898, 1.0],
+    WHITE_DRAW:   [0.968, 0.968, 0.962, 1.0],
+    SILVER:       [0.64,  0.65,  0.67,  1.0],
+    CHROME:       [0.78,  0.79,  0.81,  1.0],
+    BLACK:        [0.16,  0.16,  0.17,  1.0],
+    FELT_LIGHT:   [0.76,  0.75,  0.73,  1.0],
+    FELT_DARK:    [0.34,  0.34,  0.36,  1.0],
+    MESH:         [0.86,  0.86,  0.85,  1.0],
+    GLASS:        [0.78,  0.88,  0.90,  0.34],
+    SMOKED_GLASS: [0.26,  0.29,  0.32,  0.42],
+    DOOR_GLASS:   [0.85,  0.90,  0.92,  0.24],
+    WALL:         [0.925, 0.922, 0.908, 1.0],
+    FLOOR_TINT:   [1.0,   1.0,   1.0,   1.0],
+    LED:          [1.0,   0.92,  0.74,  1.0],
+  };
+
+  let sceneMeshes = null;
+
+  function buildScene() {
+    const v = VARIATIONS.find(x => x.id === state.varId) || VARIATIONS[0];
+    const hwColor = v.hardware === 'black' ? COLORS.BLACK
+                  : v.hardware === 'chrome' ? COLORS.CHROME
+                  : v.hardware === 'white' ? COLORS.WHITE
+                  : COLORS.SILVER;
+
+    const floorMesh = new MeshBuilder();
+    const opaque = new MeshBuilder();
+    const trans = new MeshBuilder();
+
+    floorMesh.addBox(-90, -2, -90, 340, 0, 340, COLORS.FLOOR_TINT, { edges: false, obj: false, uvScale: 92 });
+    opaque.addBox(-4, 0, -4, 0, 265, 340, COLORS.WALL, { edges: false, obj: false, ao: 0.96 });
+    opaque.addBox(-4, 0, -4, 340, 265, 0, COLORS.WALL, { edges: false, obj: false, ao: 0.99 });
+
+    const T = DIM.T, D = DIM.D, H = DIM.H, P = DIM.PLINTH;
+
+    // Left Straight Unit
+    opaque.addBox(0, 0, 185.5 - T, D, H, 185.5, COLORS.WHITE);
+    opaque.addBox(0, 0, DIM.LEFT_Z0, D, H, DIM.LEFT_Z0 + T, COLORS.WHITE);
+    opaque.addBox(0, H - T, DIM.LEFT_Z0, D, H, 185.5, COLORS.WHITE);
+    opaque.addBox(0, P, DIM.LEFT_Z0 + T, D, P + T, 185.5 - T, COLORS.WHITE_INNER);
+    opaque.addBox(D - 2.5, 0, DIM.LEFT_Z0 + T, D - 0.5, P, 185.5 - T, COLORS.WHITE);
+    opaque.addBox(0, P, DIM.LEFT_Z0, 1.0, H, 185.5, COLORS.WHITE_BACK, { edges: false, ao: 0.88 });
+
+    // Corner Unit
+    opaque.addBox(0, H - T, 0, DIM.RIGHT_X0, H, D, COLORS.WHITE);
+    opaque.addBox(0, H - T, D, D, H, DIM.LEFT_Z0, COLORS.WHITE);
+    opaque.addBox(0, P, 0, DIM.RIGHT_X0, P + T, D, COLORS.WHITE_INNER);
+    opaque.addBox(0, P, D, D, P + T, DIM.LEFT_Z0, COLORS.WHITE_INNER);
+    opaque.addBox(D - 2.5, 0, D, D - 0.5, P, DIM.LEFT_Z0, COLORS.WHITE);
+    opaque.addBox(D, 0, D - 2.5, DIM.RIGHT_X0, P, D - 0.5, COLORS.WHITE);
+    opaque.addBox(0, P, 0, 1.0, H, DIM.LEFT_Z0, COLORS.WHITE_BACK, { edges: false, ao: 0.85 });
+    opaque.addBox(0, P, 0, DIM.RIGHT_X0, H, 1.0, COLORS.WHITE_BACK, { edges: false, ao: 0.86 });
+    opaque.addBox(DIM.CORNER_TOWER_X0, P + T, 1.0, DIM.CORNER_TOWER_X0 + T, H - T, D, COLORS.WHITE_INNER);
+    opaque.addBox(DIM.RIGHT_X0 - T, 0, 0, DIM.RIGHT_X0, H, D, COLORS.WHITE);
+
+    // Right Straight Unit
+    opaque.addBox(DIM.RIGHT_X0, 0, 0, DIM.RIGHT_X0 + T, H, D, COLORS.WHITE);
+    opaque.addBox(DIM.RIGHT_W - T, 0, 0, DIM.RIGHT_W, H, D, COLORS.WHITE);
+    opaque.addBox(DIM.RIGHT_X0, H - T, 0, DIM.RIGHT_W, H, D, COLORS.WHITE);
+    opaque.addBox(DIM.RIGHT_X0 + T, P, 0, DIM.RIGHT_W - T, P + T, D, COLORS.WHITE_INNER);
+    opaque.addBox(DIM.RIGHT_X0 + T, 0, D - 2.5, DIM.RIGHT_W - T, P, D - 0.5, COLORS.WHITE);
+    opaque.addBox(DIM.RIGHT_X0, P, 0, DIM.RIGHT_W, H, 1.0, COLORS.WHITE_BACK, { edges: false, ao: 0.88 });
+
+    const LZ0 = DIM.LEFT_Z0 + T + 0.1, LZ1 = DIM.LEFT_W - T - 0.1;
+    const drawBayItem = (bay, item) => {
+      const isLeft = bay === 'left';
+      const x0 = isLeft ? 1.2 : DIM.RIGHT_X0 + T + 0.1;
+      const x1 = isLeft ? D - 0.6 : DIM.RIGHT_W - T - 0.1;
+      const z0 = isLeft ? LZ0 : 1.2;
+      const z1 = isLeft ? LZ1 : D - 0.6;
+
+      if (item.type === 'shelf') {
+        opaque.addBox(x0, item.y, z0, x1, item.y + T, z1, COLORS.WHITE_INNER, { inner: true });
+      } else if (item.type === 'glass_shelf' || item.type === 'smoked_glass_shelf') {
+        trans.addBox(x0 + 0.3, item.y, z0 + 0.3, x1 - 0.3, item.y + 0.9, z1 - 0.3, item.type === 'smoked_glass_shelf' ? COLORS.SMOKED_GLASS : COLORS.GLASS);
+      } else if (item.type === 'rod') {
+        if (isLeft) {
+          opaque.addRod('z', z0, z1, 31, item.y, 1.3, hwColor);
+          opaque.addBox(29, item.y - 2, z0, 33, item.y + 2, z0 + 1.4, hwColor, { edges: false });
+          opaque.addBox(29, item.y - 2, z1 - 1.4, 33, item.y + 2, z1, hwColor, { edges: false });
+        } else {
+          opaque.addRod('x', x0, x1, item.y, 31, 1.3, hwColor);
+          opaque.addBox(x0, item.y - 2, 29, x0 + 1.4, item.y + 2, 33, hwColor, { edges: false });
+          opaque.addBox(x1 - 1.4, item.y - 2, 29, x1, item.y + 2, 33, hwColor, { edges: false });
+        }
+      } else if (item.type === 'drawer' || item.type === 'glass_drawer') {
+        const y0 = item.y0, y1 = item.y0 + item.h;
+        if (isLeft) {
+          opaque.addBox(x0 + 2, y0, z0 + 0.8, x1 - 2.2, y1 - 1, z1 - 0.8, COLORS.WHITE_INNER, { inner: true, ao: 0.93 });
+          if (item.type === 'drawer') {
+            opaque.addBox(x1 - 2.0, y0, z0 + 0.3, x1, y1, z1 - 0.3, COLORS.WHITE_DRAW);
+            if (item.pull === 'black') {
+              const zm = (z0 + z1) / 2, ym = (y0 + y1) / 2;
+              opaque.addBox(x1, ym - 0.7, zm - 7, x1 + 2.0, ym + 0.7, zm + 7, COLORS.BLACK, { edges: false });
+            }
+          } else {
+            opaque.addBox(x1 - 2.0, y0, z0 + 0.3, x1, y0 + 2.8, z1 - 0.3, COLORS.WHITE_DRAW);
+            opaque.addBox(x1 - 2.0, y1 - 2.8, z0 + 0.3, x1, y1, z1 - 0.3, COLORS.WHITE_DRAW);
+            opaque.addBox(x1 - 2.0, y0 + 2.8, z0 + 0.3, x1, y1 - 2.8, z0 + 3.2, COLORS.WHITE_DRAW);
+            opaque.addBox(x1 - 2.0, y0 + 2.8, z1 - 3.2, x1, y1 - 2.8, z1 - 0.3, COLORS.WHITE_DRAW);
+            trans.addBox(x1 - 1.2, y0 + 2.8, z0 + 3.2, x1 - 0.4, y1 - 2.8, z1 - 3.2, COLORS.GLASS);
+          }
+        } else {
+          opaque.addBox(x0 + 0.8, y0, z0 + 2, x1 - 0.8, y1 - 1, z1 - 2.2, COLORS.WHITE_INNER, { inner: true, ao: 0.93 });
+          if (item.type === 'drawer') {
+            opaque.addBox(x0 + 0.3, y0, z1 - 2.0, x1 - 0.3, y1, z1, COLORS.WHITE_DRAW);
+            if (item.pull === 'black') {
+              const xm = (x0 + x1) / 2, ym = (y0 + y1) / 2;
+              opaque.addBox(xm - 6.5, ym - 0.65, z1, xm + 6.5, ym + 0.65, z1 + 1.8, COLORS.BLACK, { edges: false });
+            }
+          } else {
+            opaque.addBox(x0 + 0.3, y0, z1 - 2.0, x1 - 0.3, y0 + 2.8, z1, COLORS.WHITE_DRAW);
+            opaque.addBox(x0 + 0.3, y1 - 2.8, z1 - 2.0, x1 - 0.3, y1, z1, COLORS.WHITE_DRAW);
+            opaque.addBox(x0 + 0.3, y0 + 2.8, z1 - 2.0, x0 + 3.2, y1 - 2.8, z1, COLORS.WHITE_DRAW);
+            opaque.addBox(x1 - 3.2, y0 + 2.8, z1 - 2.0, x1 - 0.3, y1 - 2.8, z1, COLORS.WHITE_DRAW);
+            trans.addBox(x0 + 3.2, y0 + 2.8, z1 - 1.2, x1 - 3.2, y1 - 2.8, z1 - 0.4, COLORS.GLASS);
+          }
+        }
+      } else if (item.type === 'felt_tray' && !isLeft) {
+        const y0 = item.y0, y1 = item.y0 + item.h, pullOut = 10;
+        const fc = item.felt === 'dark' ? COLORS.FELT_DARK : COLORS.FELT_LIGHT;
+        opaque.addBox(x0 + 0.5, y0, z0 + 4, x1 - 0.5, y0 + 1.2, z1 + pullOut, COLORS.WHITE_DRAW);
+        opaque.addBox(x0 + 0.5, y0, z1 + pullOut - 1.4, x1 - 0.5, y1, z1 + pullOut, COLORS.WHITE_DRAW);
+        opaque.addBox(x0 + 0.5, y0, z0 + 4, x0 + 2.0, y1, z1 + pullOut, COLORS.WHITE_DRAW);
+        opaque.addBox(x1 - 2.0, y0, z0 + 4, x1 - 0.5, y1, z1 + pullOut, COLORS.WHITE_DRAW);
+        opaque.addBox(x0 + 2.0, y0 + 1.2, z0 + 5, x1 - 2.0, y0 + 1.8, z1 + pullOut - 1.4, fc, { edges: false });
+        for (let i = 1; i <= 3; i++) {
+          const xi = x0 + 2 + ((x1 - x0 - 4) * i) / 4;
+          opaque.addBox(xi - 0.4, y0 + 1.8, z0 + 6, xi + 0.4, y1 - 1.2, z1 + pullOut - 1.8, fc, { edges: false });
+        }
+        for (let j = 1; j <= 2; j++) {
+          const zj = z0 + 6 + ((z1 + pullOut - z0 - 8) * j) / 3;
+          opaque.addBox(x0 + 2, y0 + 1.8, zj - 0.4, x1 - 2, y1 - 1.2, zj + 0.4, fc, { edges: false });
+        }
+      } else if (item.type === 'basket' && !isLeft) {
+        const y0 = item.y0, y1 = item.y0 + item.h, bc = COLORS.MESH;
+        opaque.addBox(x0 + 1.2, y0, z0 + 3, x1 - 1.2, y0 + 1.2, z1 - 1.5, bc);
+        opaque.addBox(x0 + 1.2, y1 - 1.2, z1 - 2.5, x1 - 1.2, y1, z1 - 1.2, bc);
+        opaque.addBox(x0 + 1.2, y1 - 1.2, z0 + 3, x0 + 2.4, y1, z1 - 1.2, bc);
+        opaque.addBox(x1 - 2.4, y1 - 1.2, z0 + 3, x1 - 1.2, y1, z1 - 1.2, bc);
+        for (let k = 0; k < 4; k++) {
+          const yk = y0 + 2.5 + k * ((item.h - 4) / 3.5);
+          opaque.addBox(x0 + 1.4, yk, z1 - 2.1, x1 - 1.4, yk + 0.65, z1 - 1.4, bc, { edges: false });
+        }
+        for (let k = 0; k <= 4; k++) {
+          const xk = x0 + 1.6 + k * ((x1 - x0 - 3.2) / 4);
+          opaque.addBox(xk - 0.35, y0, z1 - 2.1, xk + 0.35, y1, z1 - 1.4, bc, { edges: false });
+        }
+      } else if (item.type === 'trouser_rack' && isLeft) {
+        const rc = hwColor, y = item.y;
+        opaque.addBox(x0 + 4, y, z0 + 1.5, x1 + 6, y + 1.6, z0 + 3.2, rc);
+        opaque.addBox(x0 + 4, y, z1 - 3.2, x1 + 6, y + 1.6, z1 - 1.5, rc);
+        for (let i = 0; i < 8; i++) {
+          const xi = x0 + 8 + i * ((x1 - x0 - 6) / 7);
+          opaque.addRod('z', z0 + 3.0, z1 - 3.0, xi, y + 0.8, 0.75, rc, 8);
+        }
+      } else if (item.type === 'shoe_shelf') {
+        const sc = item.black ? COLORS.BLACK : COLORS.WHITE_DRAW, y = item.y;
+        if (isLeft) {
+          opaque.addTiltedBox((x0 + x1) / 2, y + 4, (z0 + z1) / 2, x1 - x0 - 4, 1.3, z1 - z0 - 1.5, 'z', -0.26, sc);
+          opaque.addBox(x1 - 3.2, y - 2.8, z0 + 0.8, x1 - 1.6, y + 1.2, z1 - 0.8, sc);
+        } else {
+          opaque.addTiltedBox((x0 + x1) / 2, y + 3.5, (z0 + z1) / 2, x1 - x0 - 1.5, 1.3, z1 - z0 - 4, 'x', 0.26, sc);
+          opaque.addBox(x0 + 0.8, y - 2.5, z1 - 3.2, x1 - 0.8, y + 1.2, z1 - 1.6, sc);
+        }
+      }
+    };
+
+    for (const item of v.left) drawBayItem('left', item);
+    if (v.cornerTopShelf) {
+      opaque.addBox(1.2, v.cornerTopShelf, 1.2, DIM.CORNER_TOWER_X0 - 0.1, v.cornerTopShelf + T, D, COLORS.WHITE_INNER, { inner: true });
+      opaque.addBox(1.2, v.cornerTopShelf, D, D, v.cornerTopShelf + T, DIM.LEFT_Z0 - 0.1, COLORS.WHITE_INNER, { inner: true });
+    }
+    for (const ry of v.cornerRod) {
+      opaque.addRod('z', 2.0, DIM.LEFT_Z0 - 0.5, 31, ry, 1.3, hwColor);
+      opaque.addBox(29, ry - 2, 1.2, 33, ry + 2, 2.8, hwColor, { edges: false });
+      opaque.addBox(29, ry - 2, DIM.LEFT_Z0 - 1.6, 33, ry + 2, DIM.LEFT_Z0, hwColor, { edges: false });
+    }
+    for (const sy of v.cornerShelves) {
+      opaque.addBox(DIM.CORNER_TOWER_X0 + T + 0.1, sy, 1.2, DIM.RIGHT_X0 - T - 0.1, sy + T, D - 0.6, COLORS.WHITE_INNER, { inner: true });
+    }
+    for (const item of v.right) drawBayItem('right', item);
+
+    if (state.ledsOn) {
+      opaque.addBox(D - 4.5, Y_TOP - 1.2, LZ0 + 2, D - 2.5, Y_TOP, LZ1 - 2, COLORS.LED, { edges: false, em: 1.0, obj: false });
+      opaque.addBox(D - 4.5, Y_TOP - 1.2, 4, D - 2.5, Y_TOP, DIM.LEFT_Z0 - 2, COLORS.LED, { edges: false, em: 1.0, obj: false });
+      opaque.addBox(DIM.CORNER_TOWER_X0 + 3, Y_TOP - 1.2, D - 4.5, DIM.RIGHT_X0 - 3, Y_TOP, D - 2.5, COLORS.LED, { edges: false, em: 1.0, obj: false });
+      opaque.addBox(DIM.RIGHT_X0 + 3, Y_TOP - 1.2, D - 4.5, DIM.RIGHT_W - 3, Y_TOP, D - 2.5, COLORS.LED, { edges: false, em: 1.0, obj: false });
+      for (const sy of v.cornerShelves) {
+        opaque.addBox(DIM.CORNER_TOWER_X0 + 3, sy - 0.9, D - 4.2, DIM.RIGHT_X0 - 3, sy, D - 2.6, COLORS.LED, { edges: false, em: 1.0, obj: false });
+      }
+      if (v.id === 'styled_architectural') {
+        opaque.addBox(D - 2.6, Y_BOT + 4, LZ0 + 0.4, D - 1.2, Y_TOP - 2, LZ0 + 1.8, COLORS.LED, { edges: false, em: 1.0, obj: false });
+        opaque.addBox(DIM.RIGHT_X0 + T + 0.4, Y_BOT + 4, D - 2.6, DIM.RIGHT_X0 + T + 1.8, Y_TOP - 2, D - 1.2, COLORS.LED, { edges: false, em: 1.0, obj: false });
+      }
+    }
+
+    if (state.doorMode > 0) {
+      const targetMesh = state.doorMode === 1 ? trans : opaque;
+      const dc = state.doorMode === 1 ? COLORS.DOOR_GLASS : COLORS.WHITE_DRAW;
+      const dThick = 2.0;
+      targetMesh.addBox(D + 0.2, 0.5, DIM.LEFT_Z0 + 0.3, D + 0.2 + dThick, H - 0.5, DIM.LEFT_Z0 + 49.7, dc);
+      targetMesh.addBox(D + 0.2, 0.5, DIM.LEFT_Z0 + 50.2, D + 0.2 + dThick, H - 0.5, DIM.LEFT_W - 0.3, dc);
+      targetMesh.addBox(D + 0.2, 0.5, D + 0.3, D + 0.2 + dThick, H - 0.5, DIM.LEFT_Z0 - 0.3, dc);
+      targetMesh.addBox(D + 0.3, 0.5, D + 0.2, DIM.RIGHT_X0 - 0.3, H - 0.5, D + 0.2 + dThick, dc);
+      targetMesh.addBox(DIM.RIGHT_X0 + 0.3, 0.5, D + 0.2, DIM.RIGHT_W - 0.3, H - 0.5, D + 0.2 + dThick, dc);
+    }
+
+    sceneMeshes = { floor: floorMesh.upload(), opaque: opaque.upload(), trans: trans.upload() };
+  }
+
+  function mat4Perspective(fovy, aspect, near, far) {
+    const f = 1 / Math.tan(fovy / 2), nf = 1 / (near - far);
+    return new Float32Array([f/aspect,0,0,0, 0,f,0,0, 0,0,(far+near)*nf,-1, 0,0,(2*far*near)*nf,0]);
+  }
+  function mat4LookAt(eye, center, up) {
+    let zx = eye[0]-center[0], zy = eye[1]-center[1], zz = eye[2]-center[2];
+    let len = Math.hypot(zx, zy, zz) || 1; zx /= len; zy /= len; zz /= len;
+    let xx = up[1]*zz - up[2]*zy, xy = up[2]*zx - up[0]*zz, xz = up[0]*zy - up[1]*zx;
+    len = Math.hypot(xx, xy, xz) || 1; xx /= len; xy /= len; xz /= len;
+    const yx = zy*xz - zz*xy, yy = zz*xx - zx*xz, yz = zx*xy - zy*xx;
+    return new Float32Array([
+      xx, yx, zx, 0, xy, yy, zy, 0, xz, yz, zz, 0,
+      -(xx*eye[0]+xy*eye[1]+xz*eye[2]), -(yx*eye[0]+yy*eye[1]+yz*eye[2]), -(zx*eye[0]+zy*eye[1]+zz*eye[2]), 1
+    ]);
+  }
+  function mat4Mul(a, b) {
+    const out = new Float32Array(16);
+    for (let c = 0; c < 4; c++)
+      for (let r = 0; r < 4; r++)
+        out[c*4+r] = a[r]*b[c*4] + a[4+r]*b[c*4+1] + a[8+r]*b[c*4+2] + a[12+r]*b[c*4+3];
+    return out;
+  }
+  function project(pt, vp, w, h) {
+    const [x,y,z] = pt;
+    const cx = vp[0]*x + vp[4]*y + vp[8]*z + vp[12];
+    const cy = vp[1]*x + vp[5]*y + vp[9]*z + vp[13];
+    const cw = vp[3]*x + vp[7]*y + vp[11]*z + vp[15];
+    if (cw <= 0.001) return null;
+    return [(cx/cw*0.5 + 0.5)*w, (1 - (cy/cw*0.5 + 0.5))*h];
+  }
+
+  function bindMesh(prog, mesh) {
+    const bind = (name, buf, size) => {
+      const loc = gl.getAttribLocation(prog, name);
+      if (loc < 0) return;
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0);
+    };
+    bind('aPos', mesh.pos, 3); bind('aNorm', mesh.norm, 3); bind('aUv', mesh.uv, 2);
+    bind('aCol', mesh.col, 4); bind('aAo', mesh.ao, 1); bind('aEmissive', mesh.em, 1);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, mesh.idx);
+  }
+
+  function drawLines(mesh, vp, color) {
+    if (!mesh.lineCount) return;
+    gl.useProgram(lineProg);
+    gl.uniformMatrix4fv(gl.getUniformLocation(lineProg, 'uVP'), false, vp);
+    gl.uniform4fv(gl.getUniformLocation(lineProg, 'uColor'), color);
+    const loc = gl.getAttribLocation(lineProg, 'aPos');
+    gl.bindBuffer(gl.ARRAY_BUFFER, mesh.lines);
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 3, gl.FLOAT, false, 0, 0);
+    gl.drawArrays(gl.LINES, 0, mesh.lineCount);
+  }
+
+  function drawDimLine(ctx, vp, w, h, pA, pB, label) {
+    const a = project(pA, vp, w, h), b = project(pB, vp, w, h);
+    if (!a || !b) return;
+    ctx.strokeStyle = 'rgba(25,25,25,0.82)';
+    ctx.lineWidth = 1.25;
+    ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+    const dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy) || 1;
+    const nx = -dy/len*4, ny = dx/len*4;
+    ctx.beginPath();
+    ctx.moveTo(a[0]-nx, a[1]-ny); ctx.lineTo(a[0]+nx, a[1]+ny);
+    ctx.moveTo(b[0]-nx, b[1]-ny); ctx.lineTo(b[0]+nx, b[1]+ny);
+    ctx.stroke();
+    const mx = (a[0]+b[0])/2, my = (a[1]+b[1])/2;
+    ctx.font = '600 12px ui-monospace, SFMono-Regular, Menlo, monospace';
+    const pw = ctx.measureText(label).width + 12, ph = 20;
+    ctx.fillStyle = '#18181b';
+    ctx.beginPath(); ctx.roundRect(mx - pw/2, my - ph/2, pw, ph, 4); ctx.fill();
+    ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(label, mx, my + 0.5);
+  }
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = glCanvas.clientWidth, h = glCanvas.clientHeight;
+    if (glCanvas.width !== Math.round(w * dpr) || glCanvas.height !== Math.round(h * dpr)) {
+      glCanvas.width = Math.round(w * dpr);
+      glCanvas.height = Math.round(h * dpr);
+      hudCanvas.width = Math.round(w * dpr);
+      hudCanvas.height = Math.round(h * dpr);
+      hudCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+  }
+
+  function render() {
+    resize();
+    const k = 0.14;
+    state.yaw += (state.tYaw - state.yaw) * k;
+    state.pitch += (state.tPitch - state.pitch) * k;
+    state.dist += (state.tDist - state.dist) * k;
+    for (let i = 0; i < 3; i++) state.target[i] += (state.tTarget[i] - state.target[i]) * k;
+
+    const cp = Math.cos(state.pitch), sp = Math.sin(state.pitch);
+    const sy = Math.sin(state.yaw), cy = Math.cos(state.yaw);
+    const eye = [
+      state.target[0] + state.dist * cp * sy,
+      Math.max(12, state.target[1] + state.dist * sp),
+      state.target[2] + state.dist * cp * cy,
+    ];
+
+    const w = glCanvas.clientWidth, h = glCanvas.clientHeight;
+    gl.viewport(0, 0, glCanvas.width, glCanvas.height);
+    gl.clearColor(0.92, 0.915, 0.90, 1.0);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.enable(gl.DEPTH_TEST);
+    gl.enable(gl.CULL_FACE);
+
+    const proj = mat4Perspective(38 * Math.PI / 180, w / Math.max(h, 1), 5, 2200);
+    const view = mat4LookAt(eye, state.target, [0, 1, 0]);
+    const vp = mat4Mul(proj, view);
+
+    gl.useProgram(mainProg);
+    gl.uniformMatrix4fv(gl.getUniformLocation(mainProg, 'uVP'), false, vp);
+    gl.uniform3fv(gl.getUniformLocation(mainProg, 'uCamPos'), eye);
+    gl.uniform1f(gl.getUniformLocation(mainProg, 'uLedsOn'), state.ledsOn ? 1.0 : 0.0);
+    gl.enable(gl.POLYGON_OFFSET_FILL);
+    gl.polygonOffset(1.0, 1.0);
+    gl.disable(gl.BLEND);
+    gl.depthMask(true);
+
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, floorTex);
+    gl.uniform1i(gl.getUniformLocation(mainProg, 'uTex'), 0);
+    gl.uniform1f(gl.getUniformLocation(mainProg, 'uUseTex'), 1.0);
+    bindMesh(mainProg, sceneMeshes.floor);
+    gl.drawElements(gl.TRIANGLES, sceneMeshes.floor.count, extUint ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT, 0);
+
+    gl.uniform1f(gl.getUniformLocation(mainProg, 'uUseTex'), 0.0);
+    bindMesh(mainProg, sceneMeshes.opaque);
+    gl.drawElements(gl.TRIANGLES, sceneMeshes.opaque.count, extUint ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT, 0);
+    gl.disable(gl.POLYGON_OFFSET_FILL);
+
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    gl.depthMask(false);
+    drawLines(sceneMeshes.opaque, vp, [0.42, 0.42, 0.44, 0.34]);
+
+    if (sceneMeshes.trans.count > 0) {
+      gl.useProgram(mainProg);
+      gl.uniformMatrix4fv(gl.getUniformLocation(mainProg, 'uVP'), false, vp);
+      gl.uniform1f(gl.getUniformLocation(mainProg, 'uUseTex'), 0.0);
+      gl.disable(gl.CULL_FACE);
+      bindMesh(mainProg, sceneMeshes.trans);
+      gl.drawElements(gl.TRIANGLES, sceneMeshes.trans.count, extUint ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT, 0);
+      gl.enable(gl.CULL_FACE);
+      drawLines(sceneMeshes.trans, vp, [0.25, 0.38, 0.42, 0.45]);
+    }
+    gl.depthMask(true);
+
+    hudCtx.clearRect(0, 0, w, h);
+    if (state.showDims) {
+      drawDimLine(hudCtx, vp, w, h, [0, DIM.H + 10, 0], [0, DIM.H + 10, DIM.LEFT_W], '185.5');
+      drawDimLine(hudCtx, vp, w, h, [0, DIM.H + 10, 0], [DIM.RIGHT_W, DIM.H + 10, 0], '160.4');
+      drawDimLine(hudCtx, vp, w, h, [0, 0, DIM.LEFT_W + 10], [0, DIM.H, DIM.LEFT_W + 10], '201.2');
+      drawDimLine(hudCtx, vp, w, h, [DIM.RIGHT_W + 10, 0, 0], [DIM.RIGHT_W + 10, DIM.H, 0], '201.2');
+      drawDimLine(hudCtx, vp, w, h, [0, 0, DIM.LEFT_W + 8], [DIM.TOTAL_D, 0, DIM.LEFT_W + 8], '60.4');
+      drawDimLine(hudCtx, vp, w, h, [DIM.RIGHT_W + 8, 0, 0], [DIM.RIGHT_W + 8, 0, DIM.TOTAL_D], '60.4');
+    }
+    requestAnimationFrame(render);
+  }
+
+  // Orbit + Pan + Wheel + Mobile Pinch-to-Zoom
+  const pointers = new Map();
+  let dragMode = 'orbit', lastX = 0, lastY = 0, prevPinch = null;
+
+  glCanvas.addEventListener('contextmenu', e => e.preventDefault());
+  glCanvas.addEventListener('pointerdown', e => {
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    glCanvas.setPointerCapture(e.pointerId);
+    if (pointers.size === 1) {
+      dragMode = (e.button === 2 || e.shiftKey) ? 'pan' : 'orbit';
+      lastX = e.clientX; lastY = e.clientY;
+    } else if (pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      prevPinch = Math.hypot(a.x - b.x, a.y - b.y);
+    }
+    document.querySelectorAll('.cam-btn').forEach(b => b.classList.remove('active'));
+  });
+  glCanvas.addEventListener('pointermove', e => {
+    if (!pointers.has(e.pointerId)) return;
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (prevPinch && d > 0) {
+        state.tDist = Math.max(150, Math.min(720, state.tDist * (prevPinch / d)));
+      }
+      prevPinch = d;
+      return;
+    }
+    if (pointers.size === 1) {
+      const dx = e.clientX - lastX, dy = e.clientY - lastY;
+      lastX = e.clientX; lastY = e.clientY;
+      if (dragMode === 'orbit') {
+        state.tYaw -= dx * 0.008;
+        state.tPitch = Math.max(-0.08, Math.min(1.45, state.tPitch + dy * 0.008));
+      } else {
+        const panScale = state.tDist * 0.0014;
+        const rx = Math.cos(state.tYaw), rz = -Math.sin(state.tYaw);
+        state.tTarget[0] -= dx * rx * panScale;
+        state.tTarget[2] -= dx * rz * panScale;
+        state.tTarget[1] += dy * panScale;
+      }
+    }
+  });
+  const endPointer = e => {
+    pointers.delete(e.pointerId);
+    if (pointers.size < 2) prevPinch = null;
+    if (pointers.size === 1) {
+      const [p] = [...pointers.values()];
+      lastX = p.x; lastY = p.y;
+    }
+    try { glCanvas.releasePointerCapture(e.pointerId); } catch {}
+  };
+  glCanvas.addEventListener('pointerup', endPointer);
+  glCanvas.addEventListener('pointercancel', endPointer);
+  glCanvas.addEventListener('wheel', e => {
+    e.preventDefault();
+    state.tDist = Math.max(150, Math.min(720, state.tDist * (1 + e.deltaY * 0.0012)));
+  }, { passive: false });
+
+  function selectVariation(id) {
+    state.varId = id;
+    const v = VARIATIONS.find(x => x.id === id);
+    state.ledsOn = !!v.defaultLeds;
+    document.getElementById('btn-leds').classList.toggle('active', state.ledsOn);
+    document.querySelectorAll('.var-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.id === id));
+    document.getElementById('detail-title').textContent = v.name;
+    document.getElementById('detail-badge').textContent = v.group === 'simple' ? 'Simple' : 'Styled';
+    document.getElementById('detail-desc').textContent = v.desc;
+    document.getElementById('detail-sections').innerHTML = `
+      <div class="detail-cell"><div class="detail-cell-k">Left (75 cm)</div><div class="detail-cell-v">${v.summary.left}</div></div>
+      <div class="detail-cell"><div class="detail-cell-k">Corner</div><div class="detail-cell-v">${v.summary.corner}</div></div>
+      <div class="detail-cell"><div class="detail-cell-k">Right (50 cm)</div><div class="detail-cell-v">${v.summary.right}</div></div>
+    `;
+    buildScene();
+  }
+
+  function renderVariationLists() {
+    const simpleEl = document.getElementById('simple-list');
+    const styledEl = document.getElementById('styled-list');
+    for (const v of VARIATIONS) {
+      const btn = document.createElement('button');
+      btn.dataset.id = v.id;
+      btn.className = 'var-btn';
+      btn.innerHTML = `<div class="var-name">${v.name}</div><div class="var-short">${v.short}</div>`;
+      btn.addEventListener('click', () => selectVariation(v.id));
+      (v.group === 'simple' ? simpleEl : styledEl).appendChild(btn);
+    }
+  }
+
+  document.getElementById('btn-dims').addEventListener('click', e => {
+    state.showDims = !state.showDims;
+    e.target.classList.toggle('active', state.showDims);
+  });
+  document.getElementById('btn-leds').addEventListener('click', e => {
+    state.ledsOn = !state.ledsOn;
+    e.target.classList.toggle('active', state.ledsOn);
+    buildScene();
+  });
+  document.getElementById('btn-doors').addEventListener('click', e => {
+    state.doorMode = (state.doorMode + 1) % 3;
+    e.target.textContent = ['Doors: Open', 'Doors: Glass', 'Doors: Closed'][state.doorMode];
+    e.target.classList.toggle('active', state.doorMode > 0);
+    buildScene();
+  });
+  document.querySelectorAll('.cam-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const p = CAM_PRESETS[btn.dataset.cam];
+      state.tYaw = p.yaw; state.tPitch = p.pitch; state.tDist = p.dist;
+      state.tTarget = [...p.target];
+      document.querySelectorAll('.cam-btn').forEach(b => b.classList.toggle('active', b === btn));
+    });
+  });
+  document.getElementById('btn-obj').addEventListener('click', () => {
+    const v = VARIATIONS.find(x => x.id === state.varId);
+    let out = `# White Corner Wardrobe 3D — ${v.name}\n# Units: centimeters (185.5 x 160.4 x 201.2 cm)\no WhiteCornerWardrobe\n`;
+    let offset = 0;
+    for (const part of [sceneMeshes.opaque, sceneMeshes.trans]) {
+      for (const p of part.objVerts) out += `v ${p[0].toFixed(2)} ${p[1].toFixed(2)} ${p[2].toFixed(2)}\n`;
+      for (const f of part.objFaces) out += `f ${f[0]+offset} ${f[1]+offset} ${f[2]+offset} ${f[3]+offset}\n`;
+      offset += part.objVerts.length;
+    }
+    const blob = new Blob([out], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = `white-wardrobe-${v.id}.obj`; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+
+  renderVariationLists();
+  selectVariation('simple_original');
+  requestAnimationFrame(render);
+})();
+</script>
+</body>
+</html>
