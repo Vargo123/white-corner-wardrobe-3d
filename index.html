@@ -221,7 +221,7 @@
   <header>
     <div class="title-wrap">
       <h1 class="title">White Corner Wardrobe — Your Room 3D</h1>
-      <p id="header-sub" class="subtitle">Custom: Left 185.5×60.4 · Right 169.4×40.4 (0.6 cm to switch) · 210 + 50 Top Box</p>
+      <p id="header-sub" class="subtitle">Custom: Left 185.5×60.4 · Right 169.4×40.4 (0.6 cm to switch) · 200 Main + 60 Top Box</p>
     </div>
     <div class="toolbar">
       <button id="btn-clothes" class="btn" title="Show sample clothes, folded stacks & shoes inside">👕 Clothes</button>
@@ -424,10 +424,11 @@
             <div class="cust-row">
               <span class="cust-label">Height split</span>
               <select id="c-height" class="cust-select">
-                <option value="0">210 Main + 50 Top Box</option>
-                <option value="1">220 Main + 40 Top Box</option>
-                <option value="2">236 cm (1-Piece)</option>
-                <option value="3">201 cm (PAX)</option>
+                <option value="0">200 Main + 60 Top Box</option>
+                <option value="1">210 Main + 50 Top Box</option>
+                <option value="2">220 Main + 40 Top Box</option>
+                <option value="3">236 cm (1-Piece)</option>
+                <option value="4">200 cm (No Top Box)</option>
               </select>
             </div>
             <div class="cust-row">
@@ -554,16 +555,17 @@
   ];
 
   const HEIGHT_MODES = [
+    { id: '200_sep', label: 'Height: 200 + 60 Top Box', mainH: 200.0, totalH: 260.0, separateTop: true },
     { id: '210_sep', label: 'Height: 210 + 50 Top Box', mainH: 210.0, totalH: 260.0, separateTop: true },
     { id: '220_sep', label: 'Height: 220 + 40 Top Box', mainH: 220.0, totalH: 260.0, separateTop: true },
     { id: '236',     label: 'Height: 236 cm (1-Piece)', mainH: 236.4, totalH: 236.4, separateTop: false },
-    { id: '201',     label: 'Height: 201 cm (PAX)',     mainH: 201.2, totalH: 201.2, separateTop: false },
+    { id: '200',     label: 'Height: 200 cm (No Top)',  mainH: 200.0, totalH: 200.0, separateTop: false },
   ];
 
   const DIM = {
     LEFT_W: 185.5,
     RIGHT_W: 169.4,
-    MAIN_H: 210.0,
+    MAIN_H: 200.0,
     H: 260.0,
     SEPARATE_TOP: true,
     D: 58.0,
@@ -589,24 +591,24 @@
       id: 'final_m2_clean',
       group: 'mix',
       badge: '★ Your Pick',
-      name: '★ FINAL PICK — M2 Clean (8 Aligned Šuflíky, No Over-Door)',
-      short: '4 left + 4 mid aligned šuflíky, 185cm corner coats, doorway poličky, 50cm L/R top box stops at 169.4 cm',
-      desc: 'Your chosen design: 8 symmetrically aligned šuflíky (4 wide left + 4 slim middle, both capped at 82 cm), 116 cm left hanging rail, full 185 cm long-coat corner drop + luggage floor, 100% open poličky next to the door (169.4 cm, 0.6 cm before switch), and the separate 50 cm L/R top box stopping cleanly flush at 169.4 cm (nothing over the room door).',
+      name: '★ FINAL PICK — M2 Clean (200 Main + 60 Top Box, No Over-Door)',
+      short: '200cm main (8 aligned šuflíky, 178cm corner coats, doorway poličky) + 60cm L/R top box flush at 169.4 cm',
+      desc: 'Your final build: main wardrobe capped at 200 cm (lines up cleanly with the 202 cm door!), 8 symmetrically aligned šuflíky (4 wide left + 4 slim middle at 82 cm), 106 cm left hanging rail, full 178 cm long-coat corner drop + floor, 100% open poličky next to the door (169.4 cm, 0.6 cm before switch), and a spacious 60 cm separate L/R top cabinet (200–260 cm) stopping flush at 169.4 cm.',
       defaultLeds: false,
       hardware: 'silver',
       bridgeOverDoor: false,
-      summary: { left: '116cm rail + 4 wide šuflíky', corner: '185cm long coats + floor', right: 'Mid: 4 šuflíky · Door: poličky' },
+      summary: { left: '106cm rail + 4 wide šuflíky', corner: '178cm long coats + floor', right: 'Mid: 4 šuflíky · Door: 6 poličky' },
       left: [
-        { type: 'rod', y: 198 },
+        { type: 'rod', y: 190 },
         { type: 'shelf', y: 82 },
         { type: 'drawer', y0: 68, h: 13 },
         { type: 'drawer', y0: 51, h: 16 },
         { type: 'drawer', y0: 32, h: 18 },
         { type: 'drawer', y0: 10, h: 21 },
       ],
-      cornerRod: [198],
+      cornerRod: [190],
       cornerTopShelf: null,
-      cornerShelves: [176, 145, 114, 82],
+      cornerShelves: [169, 140, 111, 82],
       midDrawers: [
         { type: 'drawer', y0: 68, h: 13 },
         { type: 'drawer', y0: 51, h: 16 },
@@ -614,11 +616,11 @@
         { type: 'drawer', y0: 10, h: 21 },
       ],
       right: [
-        { type: 'shelf', y: 175 },
-        { type: 'shelf', y: 142 },
-        { type: 'shelf', y: 109 },
-        { type: 'shelf', y: 76 },
-        { type: 'shelf', y: 43 },
+        { type: 'shelf', y: 168 },
+        { type: 'shelf', y: 136 },
+        { type: 'shelf', y: 104 },
+        { type: 'shelf', y: 72 },
+        { type: 'shelf', y: 40 },
       ]
     },
     {
