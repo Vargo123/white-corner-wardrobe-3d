@@ -221,7 +221,7 @@
   <header>
     <div class="title-wrap">
       <h1 class="title">White Corner Wardrobe — Your Room 3D</h1>
-      <p id="header-sub" class="subtitle">Custom: Left 185.5×60.4 · Right 166.4×40.4 (3.6 cm to switch) · Full Ceiling 260 cm</p>
+      <p id="header-sub" class="subtitle">Custom: Left 185.5×60.4 · Right 169.4×40.4 (0.6 cm to switch) · 210 + 50 Top Box</p>
     </div>
     <div class="toolbar">
       <button id="btn-clothes" class="btn" title="Show sample clothes, folded stacks & shoes inside">👕 Clothes</button>
@@ -444,9 +444,9 @@
             <div>
               <div class="cust-row">
                 <span class="cust-label">Right length (max 170 switch)</span>
-                <span id="c-rlen-val" class="cust-val">166.4 cm</span>
+                <span id="c-rlen-val" class="cust-val">169.4 cm</span>
               </div>
-              <input id="c-rlen" class="cust-range" type="range" min="160" max="168" step="0.4" value="166.4" />
+              <input id="c-rlen" class="cust-range" type="range" min="160" max="170" step="0.2" value="169.4" />
             </div>
           </div>
 
@@ -529,9 +529,9 @@
   const FIT_MODES = [
     {
       id: 'slim_custom',
-      label: 'Fit: Slim-Right 166.4×38',
+      label: 'Fit: Slim-Right 169.4×38',
       leftW: 185.5,
-      rightW: 166.4,   // +6 cm longer than 160.4 -> 3.6 cm gap before 170 cm switch!
+      rightW: 169.4,   // +3 cm closer to switch -> 0.6 cm gap before 170 cm switch!
       dL: 58.0,        // Full 58 cm depth on left for coat hangers
       dR: 38.0,        // Slim 38 cm depth on right (20 cm less depth by door!)
       towerX0: 58.0,   // Full 50 cm wide middle-right bay (no cramped 36 cm tower!)
@@ -562,7 +562,7 @@
 
   const DIM = {
     LEFT_W: 185.5,
-    RIGHT_W: 166.4,
+    RIGHT_W: 169.4,
     MAIN_H: 210.0,
     H: 260.0,
     SEPARATE_TOP: true,
@@ -1366,7 +1366,7 @@
       bridgeOverDoor: false,
       hardware: 'silver',
       rightDepth: 38.0,
-      rightLen: 166.4,
+      rightLen: 169.4,
     },
     fitIdx: 0,
     heightIdx: 0,
@@ -2888,7 +2888,7 @@
   });
   document.getElementById('btn-cust-reset').addEventListener('click', () => {
     state.custom.rightDepth = 38.0;
-    state.custom.rightLen = 166.4;
+    state.custom.rightLen = 169.4;
     state.heightIdx = 0;
     state.targetDrawerPull = 0;
     selectVariation(state.varId);
